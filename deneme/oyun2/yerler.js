@@ -8,7 +8,7 @@ function sirikSVG(n, dugum){ let s = `<rect x="-4.5" y="-236" width="9" height="
   for (let i = 0; i < n; i++) s += simitYan(-18 - i * 21);
   if (dugum) s += `<g class="dugum" transform="translate(0 -236)"><circle r="22" fill="transparent"/><path d="M0 0 C-18 -14 -22 4 -4 2 M0 0 C18 -14 22 4 4 2" fill="none" stroke="#e03131" stroke-width="5" stroke-linecap="round"/><circle r="5" fill="#e03131"/></g>`;
   return s; }
-const simitUst = r => `<circle r="${r}" fill="#c9823b" stroke="#8a5420" stroke-width="2.5"/><circle r="${r * .38}" fill="#efd9b4" stroke="#8a5420" stroke-width="2"/>${Array.from({ length: 7 }, (_, i) => { const a = i * 0.9; return `<ellipse cx="${Math.cos(a) * r * .7}" cy="${Math.sin(a) * r * .7}" rx="2.4" ry="1.3" fill="#fff4d6" transform="rotate(${a * 57} ${Math.cos(a) * r * .7} ${Math.sin(a) * r * .7})"/>`; }).join('')}`;
+const simitUst = r => `<image href="oyun2/k/simit.webp" x="${-r * 1.22}" y="${-r * 1.3}" width="${r * 2.44}" height="${r * 2.44}"/>`;
 YER.firin = {
   id: 'firin', ad: 'Simitçi Fırını', ders: 'Matematik', beceri: 'Onluk ve birlik, 100\'e kadar sayılar', ikon: '🥯', renk: '#e07a1f', harita: { x: 380, y: 455 },
   hikaye: 'Ayı Usta sabahtan beri simit pişiriyor. Simitleri onar onar sırıklara diziyor. Siparişleri hazırlamasına yardım et.',
@@ -195,7 +195,7 @@ YER.saat = {
       ${[[0, 300, 200, '#f6a6a6'], [200, 360, 170, '#ffd59e'], [830, 330, 190, '#a8d8ea'], [1020, 290, 200, '#c3b1e1']].map(([x, y, w, c]) => `<rect x="${x}" y="${y}" width="${w}" height="${760 - y}" fill="${c}" stroke="#8a6a4a" stroke-width="3"/><path d="M${x - 10} ${y + 4} L${x + w / 2} ${y - 60} L${x + w + 10} ${y + 4} Z" fill="#b5533c"/>${[0, 1, 2, 3].map(i => `<rect x="${x + 28 + (i % 2) * (w - 96)}" y="${y + 40 + Math.floor(i / 2) * 110}" width="40" height="56" rx="6" fill="${gece ? '#ffe066' : '#d8f0ff'}" stroke="#8a6a4a" stroke-width="3"/>`).join('')}`).join('')}
       <rect x="-3000" y="660" width="7200" height="600" fill="#cfc6b8"/>${Array.from({ length: 30 }, (_, i) => `<rect x="${(i % 15) * 84 - 20 + (Math.floor(i / 15)) * 42}" y="${672 + Math.floor(i / 15) * 40}" width="72" height="30" rx="8" fill="#bdb3a3"/>`).join('')}
       <image href="oyun2/s/saat.webp" x="-240" y="0" width="1680" height="760" preserveAspectRatio="xMidYMax slice"/>${gece ? '<rect x="-3000" y="-400" width="7200" height="1600" fill="#0b1640" opacity=".5"/>' : ''}<rect x="460" y="150" width="280" height="610" fill="#e8d3b0" stroke="#9c7b55" stroke-width="5"/><path d="M440 154 L600 10 L760 154 Z" fill="#3a86ff" stroke="#1d4e89" stroke-width="4"/><rect x="545" y="60" width="110" height="90" rx="50" fill="#5b3c1e"/>
-      <g id="can" transform="translate(600 72)"><path d="M-30 50 Q-30 0 0 0 Q30 0 30 50 Z" fill="#f4a100" stroke="#b45309" stroke-width="3"/><circle cy="54" r="7" fill="#b45309"/></g>
+      <g id="can" transform="translate(600 72)"><image href="oyun2/k/can.webp" x="-34" y="-2" width="68" height="68"/></g>
       <rect x="560" y="640" width="80" height="120" rx="40" fill="#8a5a2b"/>
       <circle cx="${cx}" cy="${cy}" r="${RR + 14}" fill="#c9a26b" stroke="#8a6a4a" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="${RR}" fill="#fffdf6" stroke="#1d4e89" stroke-width="5"/>
       ${Array.from({ length: 60 }, (_, i) => { const a = i * Math.PI / 30, r1 = i % 5 ? RR - 10 : RR - 18; return `<line x1="${cx + r1 * Math.sin(a)}" y1="${cy - r1 * Math.cos(a)}" x2="${cx + (RR - 4) * Math.sin(a)}" y2="${cy - (RR - 4) * Math.cos(a)}" stroke="#1d4e89" stroke-width="${i % 5 ? 2 : 4}"/>`; }).join('')}

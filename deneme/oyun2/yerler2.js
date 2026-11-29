@@ -75,7 +75,7 @@ YER.pazar = {
 
 /* ===================== 7) FİDANLIK: eş gruplar, ritmik sayma, çarpma ===================== */
 const fidan = (r) => `<g><path d="M0 0 C0 -14 0 -22 0 -30" stroke="#3f8f3f" stroke-width="4" fill="none"/><path d="M0 -18 C-16 -30 -26 -22 -24 -14 C-14 -10 -6 -12 0 -18 Z" fill="#5cb85c"/><path d="M0 -26 C14 -40 26 -32 24 -24 C14 -18 6 -20 0 -26 Z" fill="#7ccc63"/>${r ? `<circle cy="-34" r="9" fill="${r}"/><circle cy="-34" r="4" fill="#ffd23f"/>` : ''}</g>`;
-const saksiSVG = `<path d="M-62 -20 L62 -20 L48 70 L-48 70 Z" fill="#d9774a" stroke="#9c4a26" stroke-width="4"/><rect x="-70" y="-34" width="140" height="22" rx="6" fill="#e58b5d" stroke="#9c4a26" stroke-width="4"/><ellipse cy="-30" rx="58" ry="8" fill="#6b4226"/>`;
+const saksiSVG = `<image href="oyun2/k/bos-saksi.webp" x="-84" y="-98" width="168" height="168"/>`;
 YER.fidanlik = {
   id: 'fidanlik', ad: 'Fidanlık', ders: 'Matematik', beceri: 'Eş gruplar, ritmik sayma ve çarpma', ikon: '🌱', renk: '#2e8b57', harita: { x: 200, y: 590 },
   hikaye: 'Bahçıvan Kurbağa bahar için fidan dikiyor. Saksılara ve tarhlara eşit sayıda fidan dikmesine yardım et. Eşit gruplar çarpmanın sırrıdır.',
