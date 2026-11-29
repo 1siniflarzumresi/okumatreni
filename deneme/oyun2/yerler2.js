@@ -26,9 +26,9 @@ YER.pazar = {
     const yigin = cesit.map((v, i) => [v, 180 + i * (lvl === 2 || cesit.length === 5 ? 200 : 260)]);
     const arka = () => `<defs><linearGradient id="pGok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e6f6ff"/></linearGradient></defs>
       <rect x="-3000" y="-400" width="7200" height="1600" fill="url(#pGok)"/>${bulut(900, 150, .7)}<path d="M-3000 330 Q300 260 600 300 Q900 340 4200 280 L4200 1200 L-3000 1200 Z" fill="#a9df86"/>
-      ${Array.from({ length: 22 }, (_, i) => `<path d="M${-120 + i * 70} 0 h70 v96 a35 35 0 0 1 -70 0 Z" fill="${i % 2 ? '#fff' : '#e03131'}"/>`).join('')}<rect x="-3000" y="-400" width="7200" height="402" fill="#e03131"/>
-      <rect x="40" y="96" width="14" height="260" fill="#8b5a2b"/><rect x="1146" y="96" width="14" height="260" fill="#8b5a2b"/>
-      ${lvl === 2 ? `<g transform="translate(640 330)">${resimK('sincap', 180)}</g>` : `<g transform="translate(660 340)">${resimK('tilki', 200)}</g>`}
+      <image href="oyun2/s/pazar.webp" x="-240" y="0" width="1680" height="760" preserveAspectRatio="xMidYMid slice"/>
+      
+      ${lvl === 2 ? `<g transform="translate(640 330)">${resK('findik-sincap', 200)}</g>` : `<g transform="translate(660 340)">${resK('tilki-teyze', 230)}</g>`}
       ${sec.map(([r], i) => `<g transform="translate(${90 + i * 165} 240)"><rect width="150" height="100" rx="6" fill="#c98d55" stroke="#8b5a2b" stroke-width="4"/><line x1="0" y1="50" x2="150" y2="50" stroke="#8b5a2b" stroke-width="3"/>${[0, 1, 2].map(j => `<image href="${R(r)}" x="${8 + j * 44}" y="${-30 + (j % 2) * 8}" width="${i === 1 ? 64 : 56}" height="${i === 1 ? 64 : 56}"/>`).join('')}</g>`).join('')}
       <g transform="translate(330 120)"><line x1="0" y1="-30" x2="0" y2="0" stroke="#5b3c1e" stroke-width="3"/><rect x="-96" y="0" width="192" height="104" rx="12" fill="#fffdf6" stroke="#f4a100" stroke-width="4"/><text y="34" text-anchor="middle" class="ttkb" font-size="24">1 kilo ${esc(uad)}</text><text y="84" text-anchor="middle" class="ttkb" font-size="46" fill="#c0392b">${fiyat} TL</text></g>
       <rect x="-3000" y="340" width="7200" height="20" fill="#8b5a2b"/><rect x="40" y="356" width="1120" height="240" fill="#c98d55" stroke="#8b5a2b" stroke-width="4"/>${[0, 1, 2, 3].map(i => `<line x1="40" y1="${404 + i * 52}" x2="1160" y2="${404 + i * 52}" stroke="#b07a3c" stroke-width="3"/>`).join('')}
@@ -83,10 +83,7 @@ YER.fidanlik = {
   bina(){ return `${golge(0, 4, 90)}<path d="M-80 0 L-80 -80 L0 -140 L80 -80 L80 0 Z" fill="#dff5e8" stroke="#2e8b57" stroke-width="4"/><path d="M-80 -80 L80 -80 M0 -140 L0 0 M-40 -110 L-40 0 M40 -110 L40 0" stroke="#2e8b57" stroke-width="3"/>${[-55, -15, 25, 62].map((x, i) => `<g transform="translate(${x} -6) scale(.7)">${fidan(i % 2 ? '#f2546b' : null)}</g>`).join('')}`; },
   gorev(lvl, k, ctx){
     const arka = () => `<defs><linearGradient id="fiGok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#f0fbff"/></linearGradient></defs>
-      <rect x="-3000" y="-400" width="7200" height="1600" fill="url(#fiGok)"/>${Array.from({ length: 9 }, (_, i) => `<line x1="${i * 150}" y1="0" x2="${i * 150}" y2="300" stroke="#fff" stroke-width="10" opacity=".7"/>`).join('')}<path d="M-3000 0 L600 -10 L4200 0" stroke="#fff" stroke-width="14" opacity=".7"/>
-      <rect x="-3000" y="290" width="7200" height="40" fill="#8bc34a"/>${Array.from({ length: 30 }, (_, i) => `<rect x="${-200 + i * 56}" y="250" width="16" height="80" rx="3" fill="#e9d7b6" stroke="#b08a5a" stroke-width="2"/>`).join('')}<rect x="-3000" y="270" width="7200" height="10" fill="#e9d7b6"/>
-      <rect x="-3000" y="330" width="7200" height="900" fill="#a1754f"/>${Array.from({ length: 40 }, (_, i) => `<ellipse cx="${(i * 97) % 1300 - 40}" cy="${360 + (i * 53) % 380}" rx="${6 + i % 5}" ry="3" fill="#8a6040"/>`).join('')}
-      <g transform="translate(1100 720)">${resimK('kurbaga', 170)}</g>`;
+      <image href="oyun2/s/fidanlik.webp" x="-240" y="0" width="1680" height="760" preserveAspectRatio="xMidYMid slice"/><g transform="translate(1100 720)">${resK('bahcivan-kurbaga', 210)}</g>`;
     if (lvl === 0) {
       const n = k < 3 ? rint(2, 4) : rint(3, 5), m = k < 3 ? rint(2, 4) : rint(3, 5), N = n * m, sak = Array(n).fill(0); let soruAcik = false;
       const sx = i => 480 - (n - 1) * 95 + i * 190, sy = 560;
@@ -161,10 +158,7 @@ YER.pastane = {
   seviyeler: [['İki eşit parça', 'Pastayı iki arkadaşa eşit böl: yarım.'], ['Dört eşit parça', 'Dört arkadaşa eşit böl: çeyrek.'], ['Sipariş tabakları', 'Yarım, çeyrek ve bütün siparişlerini ver.']],
   bina(){ return `${golge(0, 4, 90)}<rect x="-78" y="-104" width="156" height="104" fill="#ffeef0" stroke="#c2577a" stroke-width="3"/>${Array.from({ length: 6 }, (_, i) => `<path d="M${-90 + i * 30} -130 h30 v20 a15 15 0 0 1 -30 0 Z" fill="${i % 2 ? '#fff' : '#f2546b'}"/>`).join('')}<rect x="-90" y="-134" width="180" height="10" fill="#c2577a"/><rect x="-60" y="-86" width="70" height="50" rx="6" fill="#bfe6ff" stroke="#c2577a" stroke-width="3"/><g transform="translate(-25 -52) scale(.16)">${pastaSVG('daire', 100)}</g><rect x="24" y="-70" width="36" height="70" fill="#8a5a2b"/>`; },
   gorev(lvl, k, ctx){
-    const arka = () => `<rect x="-3000" y="-400" width="7200" height="1600" fill="#ffeef0"/>${Array.from({ length: 30 }, (_, i) => `<path d="M${-200 + i * 60} 0 h60 v70 a30 30 0 0 1 -60 0 Z" fill="${i % 2 ? '#fff' : '#f9a8b8'}"/>`).join('')}<rect x="-3000" y="-400" width="7200" height="402" fill="#f9a8b8"/>
-      ${[0, 1].map(r => `<rect x="40" y="${130 + r * 110}" width="300" height="12" fill="#c2577a"/>${[0, 1, 2].map(i => `<g transform="translate(${95 + i * 95} ${118 + r * 110}) scale(.2)">${pastaSVG(['daire', 'kare', 'dikdortgen'][(i + r) % 3], 100)}</g>`).join('')}`).join('')}
-      <rect x="-3000" y="560" width="7200" height="30" fill="#c2577a"/><rect x="-3000" y="590" width="7200" height="700" fill="#fbd3dc"/>
-      <g transform="translate(1100 560)">${resimK('fil', 190)}</g>`;
+    const arka = () => `<image href="oyun2/s/pastane.webp" x="-240" y="0" width="1680" height="760" preserveAspectRatio="xMidYMid slice"/><g transform="translate(1100 700)">${resK('pastaci-fil', 240)}</g>`;
     if (lvl < 2) {
       const sek = pick(k < 2 ? ['daire', 'kare'] : ['daire', 'kare', 'dikdortgen']), R0 = 150, [W, H] = pastaOlcu(sek, R0), cx = 600, cy = 360;
       const kisi = lvl === 0 ? 2 : 4, dost = shuffle(['kedi', 'kopek', 'tavuk', 'kuzu', 'ordek', 'tilki', 'maymun', 'zebra']).slice(0, kisi);
