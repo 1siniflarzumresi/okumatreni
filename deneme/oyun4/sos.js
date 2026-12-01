@@ -12,7 +12,7 @@ const HAK = [['Okula gidip eğitim almak', 'Hak'], ['Ödevlerini zamanında yapm
 const ISTEK = [['Montu küçülen Kaan için kışlık mont', 'İhtiyaç'], ['Arkadaşında gördüğü pahalı oyuncak', 'İstek'], ['Sıcak bir günde içme suyu', 'İhtiyaç'], ['Ayakkabısı yeni olan Ece için markalı ayakkabı', 'İstek'],
   ['Defteri biten Mert için yeni defter', 'İhtiyaç'], ['Yeni çıkan bilgisayar oyunu', 'İstek'], ['Hastalanan Zeynep için doktorun yazdığı ilaç', 'İhtiyaç'], ['Odasında üç topu olan Emir için dördüncü top', 'İstek']];
 YER.ankara = {
-  id: 'ankara', ad: 'Ankara Zaman Şeridi', ders: 'Sosyal Bilgiler', beceri: 'Kronoloji, haklar ve sorumluluklar, ihtiyaç ve istek', ikon: '🏛️', renk: '#c92a2a', harita: { x: 570, y: 335 },
+  id: 'ankara', ad: 'Ankara Zaman Şeridi', ders: 'Sosyal Bilgiler', beceri: 'Kronoloji, haklar ve sorumluluklar, ihtiyaç ve istek', ikon: '🏛️', renk: '#c92a2a', harita: { x: 445, y: 350 },
   hikaye: 'Tarihçi Ankara Keçisi müzede bir zaman şeridi hazırlıyor. Olayları oluş sırasına diz, hakları ve sorumlulukları ayır, ihtiyaçları isteklerden ayırt et.',
   seviyeler: [['Zaman şeridi', 'Olayları sırala.'], ['Hak mı, sorumluluk mu?', 'Haklarımız ve görevlerimiz.'], ['İhtiyaç mı, istek mi?', 'Bilinçli seçim.']],
   bina(){ return yakinBina('ankara', '🏛️', '#c92a2a'); },
@@ -41,7 +41,7 @@ const AFET = [['Derste deprem başladı.', 'Sıranın yanına çök, başını k
   ['Binada yangın çıktı, koridorda duman var.', 'Eğilerek ve ağzını kapatarak çıkışa yürü.', ['Asansöre bin.', 'Dolaba saklan.']], ['Deprem bitti, sarsıntı durdu.', 'Sakin bir şekilde toplanma alanına git.', ['Hemen eve dönüp eşya al.', 'Binanın içinde bekle.']],
   ['Ailen afet çantası hazırlıyor.', 'Su, el feneri ve ilk yardım malzemesi koy.', ['Oyun konsolu koy.', 'Ağır kitaplar koy.']], ['Karla kaplı dağda çığ uyarı levhası var.', 'Levhaya uyup güvenli yoldan git.', ['Yamaçta yüksek sesle oyna.', 'Yalnız başına tırman.']]];
 YER.erzurum = {
-  id: 'erzurum', ad: 'Erzurum Harita Odası', ders: 'Sosyal Bilgiler', beceri: 'Yönler, yeryüzü şekilleri, afetler', ikon: '🧭', renk: '#5c7cfa', harita: { x: 1030, y: 360 },
+  id: 'erzurum', ad: 'Erzurum Harita Odası', ders: 'Sosyal Bilgiler', beceri: 'Yönler, yeryüzü şekilleri, afetler', ikon: '🧭', renk: '#5c7cfa', harita: { x: 1084, y: 225 },
   hikaye: 'Haritacı Kartal kaledeki harita odasında çalışıyor. Pusulayla yön bul, haritadaki yeryüzü şekillerini tanı, afetlerde doğru davranışı seç.',
   seviyeler: [['Yön bul', 'Ana ve ara yönler.'], ['Yeryüzü şekli', 'Ova, plato, vadi, yarımada, körfez, ada.'], ['Afete hazırım', 'Doğru davranış.']],
   bina(){ return yakinBina('erzurum', '🧭', '#5c7cfa'); },

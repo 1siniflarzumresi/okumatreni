@@ -21,7 +21,7 @@ const DEYIM = [['Öğretmen konuşurken bütün sınıf ona kulak verdi.', 'kula
   ['Annem markete giderken kardeşime göz kulak olmamı istedi.', 'göz kulak olmak', 'korumak, gözetmek'], ['Sahneye çıkınca heyecandan dili tutuldu.', 'dili tutulmak', 'şaşırıp konuşamamak'],
   ['Kardeşim sebze yemeğine burun kıvırdı.', 'burun kıvırmak', 'beğenmemek'], ['Babam gazeteye şöyle bir göz attı.', 'göz atmak', 'kısaca bakmak']];
 YER.efes = {
-  id: 'efes', ad: 'Efes Kütüphanesi', ders: 'Türkçe', beceri: 'Gerçek, mecaz, terim anlam; atasözü; deyim', ikon: '📜', renk: '#7048e8', harita: { x: 150, y: 400 },
+  id: 'efes', ad: 'Efes Kütüphanesi', ders: 'Türkçe', beceri: 'Gerçek, mecaz, terim anlam; atasözü; deyim', ikon: '📜', renk: '#7048e8', harita: { x: 95, y: 395 },
   hikaye: 'Kütüphaneci Baykuş eski kitaplardan cümleler okuyor. Sözcüğün hangi anlamda kullanıldığını bul, duruma uygun atasözünü ve deyimin anlamını seç.',
   seviyeler: [['Anlamı bul', 'Gerçek, mecaz, terim.'], ['Atasözü seç', 'Durumu anlatan atasözü.'], ['Deyimin anlamı', 'Cümleden anlamı çıkar.']],
   bina(){ return yakinBina('efes', '📜', '#7048e8'); },
@@ -54,7 +54,7 @@ const SIRA = [['Defne tohumları saksıya ekti.', 'Tohumları her gün suladı.'
   ['Mert uçurtmasının parçalarını topladı.', 'Çıtaları ipe bağladı.', 'Kâğıdı çıtalara yapıştırdı.', 'Uçurtmayı rüzgârlı bir günde uçurdu.'],
   ['Zeynep yere düşmüş bir cüzdan buldu.', 'İçindeki kimlik kartına baktı.', 'Cüzdanı karakola götürdü.', 'Cüzdanın sahibi ona teşekkür etti.']];
 YER.safranbolu = {
-  id: 'safranbolu', ad: 'Safranbolu Matbaası', ders: 'Türkçe', beceri: 'Noktalama, yazım, olay sıralama', ikon: '🖨️', renk: '#c2255c', harita: { x: 470, y: 205 },
+  id: 'safranbolu', ad: 'Safranbolu Matbaası', ders: 'Türkçe', beceri: 'Noktalama, yazım, olay sıralama', ikon: '🖨️', renk: '#c2255c', harita: { x: 641, y: 195 },
   hikaye: 'Matbaacı Kirpi yarınki gazeteyi basacak. Eksik işaretleri koy, doğru yazılmış cümleyi seç, karışan olayları sıraya diz.',
   seviyeler: [['İşareti koy', 'Nokta, soru, ünlem.'], ['Doğru yazım', 'Büyük harf, de/da, ki, mi.'], ['Olayları sırala', 'Önce ne oldu?']],
   bina(){ return yakinBina('safranbolu', '🖨️', '#c2255c'); },
@@ -86,7 +86,7 @@ const AYIR = [['demir tozu ile kum', 'Mıknatısla', 'Mıknatıs demir tozunu ç
 const BESIN = [['ekmek', 'Karbonhidrat'], ['patates', 'Karbonhidrat'], ['yumurta', 'Protein'], ['et', 'Protein'], ['zeytin', 'Yağ'], ['ceviz', 'Yağ'], ['limon', 'Vitamin'], ['mandalina', 'Vitamin'], ['sut', 'Protein'], ['muz', 'Karbonhidrat']];
 const BESIN_AD = { sut: 'süt' };
 YER.pamukkale = {
-  id: 'pamukkale', ad: 'Pamukkale Laboratuvarı', ders: 'Fen Bilimleri', beceri: 'Hâl değişimi, karışım ayırma, besinler', ikon: '🧪', renk: '#1098ad', harita: { x: 310, y: 470 },
+  id: 'pamukkale', ad: 'Pamukkale Laboratuvarı', ders: 'Fen Bilimleri', beceri: 'Hâl değişimi, karışım ayırma, besinler', ikon: '🧪', renk: '#1098ad', harita: { x: 260, y: 470 },
   hikaye: 'Bilim insanı Van Kedisi travertenlerin yanındaki laboratuvarda deney yapıyor. Hâl değişimlerini adlandır, karışımları ayır, besinleri içeriğine göre sınıflandır.',
   seviyeler: [['Hâl değişimi', 'Erime, donma, buharlaşma, yoğuşma.'], ['Karışımı ayır', 'Eleme, süzme, mıknatıs.'], ['Besin dedektifi', 'Besin içerikleri.']],
   bina(){ return yakinBina('pamukkale', '🧪', '#1098ad'); },
@@ -127,7 +127,7 @@ const KIRLI = [['Gece sokak lambaları yukarıya, gökyüzüne doğru ışık sa
   ['Okulun yanındaki yolda araçlar sürekli korna çalıyor.', 'Yolun kenarına ağaç dikmek ve korna uyarı levhası koymak', ['Okulun camlarını açık tutmak', 'Daha çok araç geçmesini sağlamak']],
   ['Evde gündüz bile bütün ışıklar açık.', 'Güneş ışığından yararlanıp gereksiz ışıkları kapatmak', ['Daha güçlü ampuller takmak', 'Perdeleri hep kapalı tutmak']]];
 YER.karadeniz = {
-  id: 'karadeniz', ad: 'Karadeniz Atölyesi', ders: 'Fen Bilimleri', beceri: 'Elektrik devresi, mıknatıs, ışık ve ses kirliliği', ikon: '💡', renk: '#2f9e44', harita: { x: 840, y: 250 },
+  id: 'karadeniz', ad: 'Karadeniz Atölyesi', ders: 'Fen Bilimleri', beceri: 'Elektrik devresi, mıknatıs, ışık ve ses kirliliği', ikon: '💡', renk: '#2f9e44', harita: { x: 865, y: 233 },
   hikaye: 'Mühendis Kunduz çay bahçelerinin yanındaki atölyede çalışıyor. Devreye bak, ampul yanar mı bul; mıknatısı dene; ışık ve ses kirliliğine çözüm seç.',
   seviyeler: [['Ampul yanar mı?', 'Basit elektrik devresi.'], ['Mıknatıs çeker mi?', 'Mıknatısın çektiği maddeler.'], ['Çözüm bul', 'Işık ve ses kirliliği.']],
   bina(){ return yakinBina('karadeniz', '💡', '#2f9e44'); },

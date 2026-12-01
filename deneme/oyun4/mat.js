@@ -1,12 +1,12 @@
 // Balon Yolculuğu — Matematik durakları: İstanbul Rıhtımı, Kapadokya Balonları, Antalya Bahçesi, Konya Çarşısı
 "use strict";
-const yakinBina = (id, ikon, renk) => `${golge(0, 2, 60)}<g class="yb"><circle cy="-58" r="52" fill="#fff" stroke="${renk}" stroke-width="5"/><text y="-40" text-anchor="middle" font-size="52">${ikon}</text></g><image href="oyun4/k/bina-${id}.webp" x="-72" y="-138" width="144" height="144" onload="const y=this.parentNode.querySelector('.yb');if(y)y.remove()" onerror="this.remove()"/>`;
+const yakinBina = (id, ikon, renk) => `${golge(0, 2, 60)}<g class="yb"><circle cy="-58" r="52" fill="#fff" stroke="${renk}" stroke-width="5"/><text y="-40" text-anchor="middle" font-size="52">${ikon}</text></g><image href="oyun4/k/bina-${id}.webp" x="-60" y="-116" width="120" height="120" onload="const y=this.parentNode.querySelector('.yb');if(y)y.remove()" onerror="this.remove()"/>`;
 
 /* ===================== 1) İSTANBUL RIHTIMI: büyük sayılar, yuvarlama, sıralama ===================== */
 const BASAMAK = ['On binler', 'Binler', 'Yüzler', 'Onlar', 'Birler'];
 const gemiS = (yuk, renk = '#1d4e89') => `<g>${NES('gemi-kargo', 230, 0, -30, 'oyun3/r/gemi-yan.webp')}<path d="M-100 -10 L100 -10 L84 34 L-84 34 Z" fill="${renk}" opacity="0" /><g transform="translate(0 -96)"><rect x="-74" y="-26" width="148" height="48" rx="10" fill="#fffdf6" stroke="${renk}" stroke-width="3"/><text y="12" text-anchor="middle" class="ttkb" font-size="32" fill="#1f2a24">${fN(yuk)}</text></g></g>`;
 YER.istanbul = {
-  id: 'istanbul', ad: 'İstanbul Rıhtımı', ders: 'Matematik', beceri: 'Büyük sayılar, yuvarlama, sıralama', ikon: '⚓', renk: '#1d4e89', harita: { x: 250, y: 240 },
+  id: 'istanbul', ad: 'İstanbul Rıhtımı', ders: 'Matematik', beceri: 'Büyük sayılar, yuvarlama, sıralama', ikon: '⚓', renk: '#1d4e89', harita: { x: 85, y: 163 },
   hikaye: 'Martı Kaptan rıhtımda gemileri karşılıyor. Yük fişlerindeki sayıları kur, gemileri en yakın iskeleye yanaştır, yükleri büyükten küçüğe sırala.',
   seviyeler: [['Sayıyı kur', 'Okunuşu verilen sayıyı basamaklara yaz.'], ['En yakın iskele', 'Onluğa, yüzlüğe yuvarla.'], ['Yükleri sırala', 'Büyükten küçüğe, küçükten büyüğe.']],
   bina(){ return yakinBina('istanbul', '⚓', '#1d4e89'); },
@@ -53,7 +53,7 @@ YER.istanbul = {
 /* ===================== 2) KAPADOKYA BALONLARI: bölme (kalanlı), kısa yoldan çarpma, problem ===================== */
 const balonS = (n, renk) => `<g>${NES('sicak-hava-balonu', 150, 0, -80, 'oyun2/r/balon.webp')}<g opacity="0">${'.'}</g><rect x="-34" y="-6" width="68" height="40" rx="6" fill="#b07a3a" stroke="#7a4a26" stroke-width="3"/>${Array.from({ length: n }, (_, i) => `<circle cx="${-24 + (i % 5) * 12}" cy="${2 + Math.floor(i / 5) * 12}" r="5" fill="${renk || '#e8590c'}"/>`).join('')}</g>`;
 YER.kapadokya = {
-  id: 'kapadokya', ad: 'Kapadokya Balonları', ders: 'Matematik', beceri: 'Bölme, kısa yoldan çarpma, problem', ikon: '🎈', renk: '#e8590c', harita: { x: 760, y: 440 },
+  id: 'kapadokya', ad: 'Kapadokya Balonları', ders: 'Matematik', beceri: 'Bölme, kısa yoldan çarpma, problem', ikon: '🎈', renk: '#e8590c', harita: { x: 660, y: 440 },
   hikaye: 'Balon Ustası Tilki sabah uçuşlarını hazırlıyor. Yolcuları balonlara eşit bindir, artanları beklet, kısa yoldan çarparak hesap yap.',
   seviyeler: [['Eşit bindir', 'Bölme ve kalan.'], ['Kısa yoldan çarp', '10, 100 ve 5 ile çarpma.'], ['Uçuş planı', 'İki adımlı problem.']],
   bina(){ return yakinBina('kapadokya', '🎈', '#e8590c'); },
@@ -99,7 +99,7 @@ YER.kapadokya = {
 const portakal = (x, y, r = 26, sec) => `<g transform="translate(${x} ${y})">${NES('portakal', r * 2.4, 0, 0, 'oyun2/r/mandalina.webp')}${sec ? `<circle r="${r + 6}" fill="none" stroke="#12b886" stroke-width="5"/>` : ''}</g>`;
 const serit2 = (a, b, x, y, w, renk) => `<g transform="translate(${x} ${y})">${Array.from({ length: b }, (_, i) => `<rect x="${i * w / b}" y="0" width="${w / b}" height="56" fill="${i < a ? renk : '#fffdf6'}" stroke="#7a4a26" stroke-width="3"/>`).join('')}</g>`;
 YER.antalya = {
-  id: 'antalya', ad: 'Antalya Bahçesi', ders: 'Matematik', beceri: 'Kesirler: çokluğun kesri, karşılaştırma, işlem', ikon: '🍊', renk: '#f08c00', harita: { x: 430, y: 625 },
+  id: 'antalya', ad: 'Antalya Bahçesi', ders: 'Matematik', beceri: 'Kesirler: çokluğun kesri, karşılaştırma, işlem', ikon: '🍊', renk: '#f08c00', harita: { x: 345, y: 605 },
   hikaye: 'Bahçıvan Caretta portakal topluyor. Portakalları eş gruplara ayır, kesir kadarını sepete koy, kesirleri karşılaştır.',
   seviyeler: [['Kesir kadarını topla', 'Bir çokluğun kesri.'], ['Hangisi büyük?', 'Kesirleri karşılaştır.'], ['Sepet hesabı', 'Paydaları eşit kesirlerle toplama, çıkarma.']],
   bina(){ return yakinBina('antalya', '🍊', '#f08c00'); },
@@ -141,7 +141,7 @@ YER.antalya = {
 const kgYaz = g => [Math.floor(g / 1000) ? `${Math.floor(g / 1000)} kg` : '', g % 1000 ? `${g % 1000} g` : ''].filter(Boolean).join(' ');
 const LYaz = m => [Math.floor(m / 1000) ? `${Math.floor(m / 1000)} L` : '', m % 1000 ? `${m % 1000} mL` : ''].filter(Boolean).join(' ');
 YER.konya = {
-  id: 'konya', ad: 'Konya Çarşısı', ders: 'Matematik', beceri: 'Tartma, sıvı ölçme, alan', ikon: '⚖️', renk: '#9c36b5', harita: { x: 560, y: 510 },
+  id: 'konya', ad: 'Konya Çarşısı', ders: 'Matematik', beceri: 'Tartma, sıvı ölçme, alan', ikon: '⚖️', renk: '#9c36b5', harita: { x: 490, y: 525 },
   hikaye: 'Esnaf Ayı çarşıda müşterilere hizmet ediyor. Teraziyi dengele, sürahiyi doldur, kilimlerin alanını bul.',
   seviyeler: [['Teraziyi dengele', 'Kilogram ve gram.'], ['Sürahiyi doldur', 'Litre ve mililitre.'], ['Kilimin alanı', 'Birim karelerle alan.']],
   bina(){ return yakinBina('konya', '⚖️', '#9c36b5'); },
