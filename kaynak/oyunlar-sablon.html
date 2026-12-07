@@ -348,6 +348,10 @@ a.game{text-decoration:none}
 .rfok:disabled{opacity:.4;cursor:default}
 .kulewrap #fb{position:absolute;left:50%;top:12%;transform:translateX(-50%);width:max-content;max-width:88%;background:rgba(255,255,255,.93);border-radius:16px;padding:6px 16px;box-shadow:0 3px 0 rgba(0,0,0,.08);pointer-events:none;min-height:0}
 .kulewrap #fb:empty{display:none}
+.oycum{font-size:clamp(30px,4.2vw,46px);font-weight:700;color:#1E2464;background:#FFFFFF;border:3px solid #1E2464;border-radius:18px;padding:8px 22px;margin:0 auto 10px;text-align:center;max-width:96%;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.oycum:empty{display:none}
+.oyit.sel{filter:drop-shadow(0 0 6px #E3051B) drop-shadow(0 0 2px #E3051B)}
+.oySVG,.syrSVG{touch-action:none;user-select:none;-webkit-user-select:none}
 @media (max-height:520px){.stage-bar{padding-top:4px;padding-bottom:4px}.stage-bar h2{display:none}.instr{margin-top:4px}.instr p{font-size:15px}}
 .kulewrap svg{border:3px solid #1E2464}
 .parkwrap svg,.linewrap svg,.bldwrap svg,.kulewrap svg{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
@@ -629,6 +633,9 @@ footer .wrap{display:flex;flex-direction:column;gap:4px}
         <button class="game g8" data-game="iz"><span class="tag">Yazma</span>
           <div class="art">✍️<span class="kb" style="font-size:44px;opacity:.55">t</span></div>
           <div><h3>Harf İzi</h3><p>Parmağınla harfin üzerinden geç.</p></div></button>
+        <button class="game g6" data-game="okuyap"><span class="tag">Okuduğunu anlama</span>
+          <div class="art"></div>
+          <div><h3>Oku ve Yap</h3><p>Cümleyi oku, ne diyorsa onu yap.</p></div></button>
         <button class="game g4" data-game="balon"><span class="tag">Harf avı</span>
           <div class="art">🎈<span style="font-size:34px">🎈🎈</span></div>
           <div><h3>Harf Balonları</h3><p>Öğrendiğin harfleri balonlarda yakala.</p></div></button>
@@ -668,6 +675,9 @@ footer .wrap{display:flex;flex-direction:column;gap:4px}
         <button class="game g3" data-game="tahmin" data-mat="1.1.7"><span class="tag">Tahmin</span>
           <div class="art"><span style="font-size:34px">🍬🍬</span><span class="kb" style="font-size:34px">≈ ?</span></div>
           <div><h3>Tahmin Et</h3><p>Kavanozda yaklaşık kaç tane var?</p></div></button>
+        <button class="game g7" data-game="sayiyeri" data-mat="1.1.1 1.1.7"><span class="tag">Sayı hissi</span>
+          <div class="art"></div>
+          <div><h3>Sayının Yeri</h3><p>Kuşu teldeki yerine kondur.</p></div></button>
       </div>
       <h3 class="mathgroup">İşlemler ve paralar</h3>
       <div class="games five">
@@ -1133,7 +1143,7 @@ const STRATS = [
 ];
 const FILTERS = [['all','Hepsi'],['on','Ön değerlendirme'],['grup','Grup çalışması'],['yan','Yansıtma'],['oyun','Sitede oyunu var']];
 let FIL = 'all';
-const GNAME = {resfebe:'Resfebe',havuz:'Havuz',kule:'Küp Kuleleri',ciftlik:'Çiftlik Kamyonu',tablo:'Otopark',dogru:'Sayı Doğrusu',agir:'Hangisi Ağır?',sira:'Sıra Kimde?',ritim:'Ritmik Sayma',oruntu:'Örüntü',tahmin:'Tahmin Et',islem:'Ne Oldu?',terazi:'Terazi',ev:'Sayı Evleri',market:'Market',ikiz:'İkizini Bul',olc:'Ölç Bakalım',sekil:'Şekil Avı',veri:'Veri Dedektifi',ilk:'İlk Harf',kelime:'Kelime Kur',hafiza:'Harf Hafızası',iz:'Harf İzi',sepet:'Ses Sepeti',hece:'Hece Ustası',balon:'Harf Balonları',goster:'Sayıyı Göster',kac:'Kaç Tane?',tren:'Sayı Treni',cokaz:'Hangisi Çok?',yon:'Yön Bul'};
+const GNAME = {okuyap:'Oku ve Yap',sayiyeri:'Sayının Yeri',resfebe:'Resfebe',havuz:'Havuz',kule:'Küp Kuleleri',ciftlik:'Çiftlik Kamyonu',tablo:'Otopark',dogru:'Sayı Doğrusu',agir:'Hangisi Ağır?',sira:'Sıra Kimde?',ritim:'Ritmik Sayma',oruntu:'Örüntü',tahmin:'Tahmin Et',islem:'Ne Oldu?',terazi:'Terazi',ev:'Sayı Evleri',market:'Market',ikiz:'İkizini Bul',olc:'Ölç Bakalım',sekil:'Şekil Avı',veri:'Veri Dedektifi',ilk:'İlk Harf',kelime:'Kelime Kur',hafiza:'Harf Hafızası',iz:'Harf İzi',sepet:'Ses Sepeti',hece:'Hece Ustası',balon:'Harf Balonları',goster:'Sayıyı Göster',kac:'Kaç Tane?',tren:'Sayı Treni',cokaz:'Hangisi Çok?',yon:'Yön Bul'};
 function drawStrats(){
   document.getElementById('filters').innerHTML = FILTERS.map(([k,t]) => `<button data-f="${k}" aria-pressed="${k===FIL}">${t}</button>`).join('');
   const list = STRATS.filter(s => FIL==='all' || (FIL==='oyun' ? s.g : s.f.includes(FIL)));
@@ -1237,6 +1247,8 @@ sb.addEventListener('click', e => { const s = e.target.closest('[data-say]'); if
 
 /* exit card */
 const EXIT = {
+  okuyap:['Cümleyi okuyunca ne yapacağımı anlarım.','Üstüne, altına, arasına sözcüklerini ayırt ederim.','Okuduğumu dikkatle yaparım.'],
+  sayiyeri:['Bir sayının yerini uçlardaki sayılara bakarak bulabilirim.','Ortadaki sayı iki ucun tam arasındadır.','Tahminlerim gittikçe yaklaşıyor.'],
   tablo:['Sayıların tablodaki yerini bulabilirim.','Tabloda bir sayının karşısındakini bulabilirim.','Ritmik sayınca tabloda örüntü oluşur.'],
   resfebe:['Bir resmin adına harf ekleyince yeni bir kelime çıkabilir.','Bir kelimeden harf atınca başka bir kelime kalabilir.','Kelimeyi yazarken seslerini sırayla düşündüm.'],
   havuz:['Gelen ve giden eşit olunca su aynı kalır.','Eşi olmayan kovalar suyun ne kadar değiştiğini gösterir.','Suyun başta ne kadar olduğunu bilmesem de gelen ve gideni karşılaştırarak bulabilirim.'],
@@ -2197,7 +2209,7 @@ GAMES.agir = function(){
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function tween(dur, step, done, alive){
   const t0 = performance.now(); dur = RM ? Math.min(dur, 120) : dur;
-  (function f(now){ if (alive && !alive()) return; const t = Math.min(1, (now - t0) / dur); step(t); if (t < 1) requestAnimationFrame(f); else if (done) done(); })(t0);
+  (function f(now){ if (alive && !alive()) return; const t = Math.max(0, Math.min(1, (now - t0) / dur)); step(t); if (t < 1) requestAnimationFrame(f); else if (done) done(); })(t0);
 }
 const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
 // top-view car, 60 x 110, front at the top
@@ -3850,6 +3862,291 @@ GAMES.resfebe = function(arg){
 };
 { const a = document.querySelector('.game[data-game="resfebe"] .art');
   if (a) a.innerHTML = `<svg viewBox="0 0 180 180" width="64" height="64">${RFPIC['at']()}</svg><span style="font-size:34px;font-weight:700">+ ?</span>`; }
+
+/* ---------- Oku ve Yap / Sayının Yeri: hand-painted pictures (kaynak/gorsel-ot) and objects, embedded by derle.py as [src, w, h] ---------- */
+const OTIMG = __OTIMG__;
+const otImg = (id, x, y, w, extra) => { const [src, iw, ih] = OTIMG[id]; return `<image href="${src}" x="${x}" y="${y}" width="${w}" height="${w * ih / iw}" ${extra || ''}/>`; };
+const otH = (id, w) => w * OTIMG[id][2] / OTIMG[id][1];
+// pointer → picture coordinates (works with the stage zoom: the ratio comes from the drawn size)
+const otPt = (svg, e, VW) => { const r = svg.getBoundingClientRect(), f = VW / r.width; return [(e.clientX - r.left) * f, (e.clientY - r.top) * f]; };
+
+/* ---------- Oku ve Yap: the child reads a sentence and does what it says (drag the object to the right place in the room).
+   The robot never reads the sentence; only after two wrong tries it reads it together with the child.
+   Every word of the sentence is made of taught letters. ---------- */
+const OY_NES = [['limon','limon','limonu'],['nar','nar','narı'],['kek','kek','keki'],['simit','simit','simiti'],['lokum','lokum','lokumu'],['mum','mum','mumu'],
+  ['saat','saat','saati'],['elma','elma','elmayı'],['armut','armut','armudu'],['top','top','topu'],['kitap','kitap','kitabı'],['kedi','kedi','kediyi'],['muz','muz','muzu'],
+  ['uzum','üzüm','üzümü'],['cilek','çilek','çileği'],['ceviz','ceviz','cevizi'],['havuc','havuç','havucu'],['bardak','bardak','bardağı'],['fincan','fincan','fincanı'],
+  ['sapka','şapka','şapkayı'],['canta','çanta','çantayı']];
+const OY_REN = [['sarı','#F9C74F'],['mor','#9B5DE5'],['kırmızı','#E3051B'],['yeşil','#43AA8B'],['mavi','#4D96FF'],['pembe','#F15BB5'],['turuncu','#F8961E']];
+const OY_FIIL = ['sürükle', 'koy', 'bırak', 'taşı'];
+function pencilSVG(col){
+  return `<g transform="rotate(-35)"><rect x="-38" y="-9" width="62" height="18" rx="3" fill="${col}" stroke="#2D3748" stroke-width="2.5"/>
+    <rect x="-38" y="-9" width="62" height="6" rx="3" fill="#FFFFFF" opacity=".3"/><rect x="-46" y="-9" width="10" height="18" rx="3" fill="#F4A3A8" stroke="#2D3748" stroke-width="2.5"/>
+    <path d="M24 -9 L44 0 L24 9 Z" fill="#F2D2A9" stroke="#2D3748" stroke-width="2.5" stroke-linejoin="round"/><path d="M37 -3 L44 0 L37 3 Z" fill="#2D3748"/></g>`;
+}
+GAMES.okuyap = function(arg){
+  const L0 = arg || SELL, K = KNOWN(L0), can = s => [...UP(s)].filter(c => /[A-ZÇĞİÖŞÜ]/.test(c)).every(c => K.includes(c));
+  const VW = 1000, VH = 720, FLOOR = 505, S = 112;
+  let alive = true, tm = null, LVL = 1, k = 0, N = 8;
+  const st = {busy: true, reqs: [], items: [], sel: null, wrong: 0, sent: '', L: null};
+  /* ---- landmarks: A masa (left), B kilim / sandalye (middle), C kutu / sepet / kova (right) ---- */
+  const LM = {
+    masa: {gen: 'masanın', ad: 'masa', w: 340, cx: 255, b: FLOOR},
+    kilim: {gen: 'kilimin', ad: 'kilim', w: 290, cx: 590, b: 540},
+    sandalye: {gen: 'sandalyenin', ad: 'sandalye', w: 140, cx: 595, b: FLOOR},
+    kutu: {gen: 'kutunun', ad: 'kutu', w: 215, cx: 862, b: 515, rim: .47},
+    sepet: {gen: 'sepetin', ad: 'sepet', w: 215, cx: 862, b: 515, rim: .24},
+    kova: {gen: 'kovanın', ad: 'kova', w: 180, cx: 862, b: 515, rim: .2}
+  };
+  const box = id => { const m = LM[id], h = otH(id, m.w); return {x: m.cx - m.w / 2, y: m.b - h, w: m.w, h, r: m.cx + m.w / 2, b: m.b}; };
+  // a place: what the sentence says, where it is in the picture, where an object dropped there stands
+  function places(B, C){
+    const a = box('masa'), b = box(B), c = box(C), P = [];
+    P.push({key: 'masa-ust', ek: 'masanın üstüne', de: 'masanın üstünde', hit: [a.x, a.y - 150, a.r, a.y + a.h * .34], snap: x => [Math.min(a.r - 60, Math.max(a.x + 60, x)), a.y + a.h * .2, 1]});
+    P.push({key: 'masa-alt', ek: 'masanın altına', de: 'masanın altında', hit: [a.x + 20, a.y + a.h * .36, a.r - 20, a.b + 30], snap: x => [Math.min(a.r - 70, Math.max(a.x + 70, x)), a.b - 2, .9]});
+    if (B === 'kilim') P.push({key: 'kilim-ust', ek: 'kilimin üstüne', de: 'kilimin üstünde', hit: [b.x - 10, b.y - 120, b.r + 10, b.b + 30], snap: x => [Math.min(b.r - 60, Math.max(b.x + 60, x)), b.y + b.h * .62, 1]});
+    else {
+      P.push({key: 'sandalye-ust', ek: 'sandalyenin üstüne', de: 'sandalyenin üstünde', hit: [b.x - 15, b.y + b.h * .2, b.r + 15, b.y + b.h * .56], snap: () => [b.x + b.w * .5, b.y + b.h * .54, .85]});
+      P.push({key: 'sandalye-alt', ek: 'sandalyenin altına', de: 'sandalyenin altında', hit: [b.x, b.y + b.h * .6, b.r, b.b + 30], snap: () => [b.x + b.w * .55, b.b - 2, .62]});
+    }
+    P.push({key: C + '-ic', ek: LM[C].gen + ' içine', de: LM[C].gen + ' içinde', hit: [c.x, c.y - 140, c.r, c.y + c.h * .6], clip: C, snap: x => [Math.min(c.r - 60, Math.max(c.x + 60, x)), c.y + c.h * LM[C].rim + S * .3, .9]});
+    // between: masa and the middle landmark (sandalye) or masa and the right one (the rug lies between them)
+    const mid = B === 'kilim' ? C : B, m = box(mid);
+    P.push({key: 'ara', ek: `masa ile ${LM[mid].gen} arasına`, de: `masa ile ${LM[mid].gen} arasında`, hit: [a.r + 2, 360, m.x - 2, 575], snap: x => [Math.min(m.x - 50, Math.max(a.r + 50, x)), (B === 'kilim' ? b.y + b.h * .62 : FLOOR + 10), B === 'kilim' ? 1 : .85]});
+    return P.filter(p => can(p.ek));
+  }
+  const atPoint = (P, x, y) => P.filter(p => x >= p.hit[0] && x <= p.hit[2] && y >= p.hit[1] && y <= p.hit[3]);
+  /* ---- what the child can read ---- */
+  const NES = OY_NES.filter(([id, , acc]) => OTIMG[id] && can(acc));
+  const REN = OY_REN.filter(([r]) => can(r + ' kalemi'));
+  const FIIL = OY_FIIL.filter(can);
+  const BS = ['kilim', 'sandalye'].filter(id => can(LM[id].gen)), CS = ['kutu', 'sepet', 'kova'].filter(id => can(LM[id].gen));
+  const probe = BS.length && CS.length ? places(BS[0], CS[0]) : [];
+  if (NES.length < 4 || !FIIL.length || probe.length < 2) {
+    sb.innerHTML = `<p class="q">Oku ve Yap için birkaç harf daha öğrenmeliyiz.</p>`; setInstr('Oku ve Yap için birkaç harf daha öğrenmeliyiz.'); return {};
+  }
+  const IKI = can('iki'), UC = can('üç');
+  /* ---- one round ---- */
+  const cap = s => UP(s[0]) + s.slice(1);
+  function makeRound(){
+    const B = BS[rint(0, BS.length - 1)], C = CS[rint(0, CS.length - 1)], P = places(B, C), fiil = FIIL[rint(0, FIIL.length - 1)];
+    const objs = shuffle(NES), pl = shuffle(P);
+    const mode = LVL === 1 ? 'tek' : LVL === 2 ? (REN.length >= 2 && k % 2 ? 'renk' : 'iki') : (REN.length >= 2 && k % 3 === 2 ? 'sayrenk' : 'say');
+    let reqs = [], tray = [], sent;
+    const img = o => ({kind: 'img', id: o[0], ad: o[1], acc: o[2]});
+    const pen = r => ({kind: 'kalem', id: 'kalem-' + r[0], ad: r[0] + ' kalem', acc: r[0] + ' kalemi', col: r[1]});
+    if (mode === 'tek' || mode === 'iki') {
+      const n = mode === 'tek' ? 1 : 2, ts = objs.slice(0, n), ps = pl.slice(0, n);
+      reqs = ts.map((o, i) => ({id: o[0], ad: o[1], place: ps[i], left: 1, n: 1}));
+      tray = [...ts.map(img), ...objs.slice(n, n + (mode === 'tek' ? 4 : 3)).map(img)];
+      sent = cap(ts.map((o, i) => `${o[2]} ${ps[i].ek}`).join(', ')) + ' ' + fiil + '.';
+    } else if (mode === 'renk') {
+      const rs = shuffle(REN).slice(0, 3), t = rs[0], p = pl[0];
+      reqs = [{id: 'kalem-' + t[0], ad: t[0] + ' kalem', place: p, left: 1, n: 1}];
+      tray = [...rs.map(pen), ...objs.slice(0, 2).map(img)];
+      sent = cap(`${t[0]} kalemi ${p.ek}`) + ' ' + fiil + '.';
+    } else {
+      const q = UC && Math.random() < .4 ? 3 : 2, w = q === 3 ? 'üç' : 'iki', p = pl[0];
+      if (mode === 'sayrenk') { const rs = shuffle(REN).slice(0, 2), t = rs[0];
+        reqs = [{id: 'kalem-' + t[0], ad: t[0] + ' kalem', place: p, left: q, n: q}];
+        tray = [...Array(q + 1).fill(0).map(() => pen(t)), ...Array(2).fill(0).map(() => pen(rs[1]))];
+        sent = cap(`${w} ${t[0]} kalemi ${p.ek}`) + ' ' + fiil + '.';
+      } else { const o = objs[0];
+        reqs = [{id: o[0], ad: o[1], place: p, left: q, n: q}];
+        tray = [...Array(q + 1).fill(0).map(() => img(o)), ...objs.slice(1, 3).map(img)];
+        sent = cap(`${w} ${o[2]} ${p.ek}`) + ' ' + fiil + '.';
+      }
+    }
+    if (!can(sent)) return null;
+    return {B, C, P, reqs, tray: shuffle(tray), sent};
+  }
+  /* ---- drawing ---- */
+  function itemSVG(it){
+    return it.kind === 'img' ? `<image href="${OTIMG[it.id][0]}" x="${-S / 2}" y="${-S}" width="${S}" height="${S}"/>`
+      : `<g transform="translate(0 ${-S / 2})">${pencilSVG(it.col)}</g>`;
+  }
+  const trayPos = i => { const n = st.items.length, gap = Math.min(160, 920 / n); return [VW / 2 - gap * (n - 1) / 2 + gap * i, 706]; };
+  function scene(R){
+    const lm = ['masa', R.B, R.C].map(id => { const b = box(id); return `<g data-lm="${id}">${otImg(id, b.x, b.y, b.w)}</g>`; }).join('');
+    const c = box(R.C), clipY = c.y + c.h * LM[R.C].rim;
+    return `<svg viewBox="0 0 ${VW} ${VH}" class="kuleSVG oySVG" role="img" aria-label="Oyun odası">
+      <defs><clipPath id="oyClip"><rect x="${c.x - 60}" y="-400" width="${c.w + 120}" height="${clipY + 400}"/></clipPath>
+        <linearGradient id="oyTray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9C48F"/><stop offset="1" stop-color="#C99A5B"/></linearGradient></defs>
+      ${otImg('oda', 0, 0, VW)}
+      <rect x="0" y="556" width="${VW}" height="${VH - 556}" fill="url(#oyTray)"/><rect x="0" y="558" width="${VW}" height="8" fill="#A97A40" opacity=".6"/>
+      ${lm}<g id="oyIc" clip-path="url(#oyClip)"></g><g id="oyOn"></g><g id="oyTr"></g><g id="oyDr"></g><g id="krev"></g>
+    </svg>`;
+  }
+  function drawItem(it){
+    let g = document.getElementById('oyi' + it.n);
+    if (!g) { g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.id = 'oyi' + it.n; g.setAttribute('class', 'oyit'); g.innerHTML = itemSVG(it); }
+    const host = it.done ? (it.clip ? 'oyIc' : 'oyOn') : it.drag ? 'oyDr' : 'oyTr';
+    if (g.parentNode !== document.getElementById(host)) document.getElementById(host).appendChild(g);
+    g.setAttribute('transform', `translate(${it.x} ${it.y}) scale(${it.s || 1})`);
+    g.classList.toggle('sel', st.sel === it); g.style.cursor = it.done ? 'default' : 'grab';
+  }
+  /* ---- play ---- */
+  function play(){
+    if (k >= N) return levelDone();
+    let R = null; for (let i = 0; i < 40 && !R; i++) R = makeRound();
+    if (!R) { LVL = 1; R = makeRound(); }
+    st.R = R; st.reqs = R.reqs; st.sent = R.sent; st.wrong = 0; st.sel = null; st.busy = false;
+    st.items = R.tray.map((t, i) => ({...t, n: i}));
+    sb.innerHTML = `${progBar(N, k)}<div class="oycum kb" id="oycum">${esc(R.sent)}</div><div class="kulewrap">${scene(R)}<div class="feedback" id="fb"></div></div>`;
+    st.items.forEach((it, i) => { [it.x, it.y] = trayPos(i); it.hx = it.x; it.hy = it.y; drawItem(it); });
+    setInstr(k === 0 ? (LVL === 1 ? 'Cümleyi oku. Ne diyorsa onu yap. Aşağıdaki rafta duranları sürükleyerek yerine koy.' : LVL === 2 ? 'Seviye 2. Cümleyi dikkatle oku, bütün işleri yap.' : 'Seviye 3. Cümleyi dikkatle oku. Kaç tane istiyor?') : 'Yeni cümleyi oku.');
+    bind();
+  }
+  const back = it => { const [x0, y0, s0] = [it.x, it.y, it.s || 1]; it.drag = false; st.sel = null;
+    tween(320, t => { it.x = x0 + (it.hx - x0) * ease(t); it.y = y0 + (it.hy - y0) * ease(t); it.s = s0 + (1 - s0) * t; drawItem(it); }, null, () => alive); };
+  const wrong = (it, t) => { sBad(); st.wrong++; back(it);
+    if (st.wrong === 2) { FB('Birlikte okuyalım.'); sayAfter(st.sent); } else FB(t); };
+  function drop(it, x, y){
+    const here = atPoint(st.R.P, x, y);
+    const req = st.reqs.find(r => r.id === it.id && r.left > 0);
+    if (!here.length) { it.drag = false; return back(it); }
+    if (!req) return wrong(it, st.reqs.some(r => r.id === it.id) ? 'Kaç tane istiyor? Cümleyi bir daha oku.' : 'Cümlede bu yok. Cümleyi bir daha oku.');
+    if (!here.includes(req.place)) return wrong(it, 'Doğru şeyi seçtin. Nereye koyacaksın? Cümleyi bir daha oku.');
+    const p = req.place, [sx, sy, ss] = p.snap(x), off = (req.n - req.left) * 34 * (sx > VW / 2 ? -1 : 1);
+    it.done = true; it.drag = false; it.clip = !!p.clip; st.sel = null; req.left--;
+    const [x0, y0] = [it.x, it.y], tx = Math.min(VW - 40, Math.max(40, sx + off));
+    tween(260, t => { it.x = x0 + (tx - x0) * ease(t); it.y = y0 + (sy - y0) * ease(t); it.s = 1 + (ss - 1) * t; drawItem(it); }, null, () => alive);
+    sPop();
+    if (st.reqs.every(r => !r.left)) {
+      st.busy = true; sOk();
+      const say = st.reqs.map(r => `${r.n > 1 ? (r.n === 3 ? 'Üç ' : 'İki ') + r.ad : cap(r.ad)} ${r.place.de}.`).join(' ');
+      FB('Aferin! ' + say, true); k++; tm = afterSay(play, 1600);
+    }
+  }
+  function bind(){
+    const svg = sb.querySelector('.oySVG'); let drag = null;
+    svg.onpointerdown = e => {
+      if (st.busy) return;
+      const g = e.target.closest('.oyit'), [x, y] = otPt(svg, e, VW);
+      if (g) { const it = st.items[+g.id.slice(3)]; if (it.done) return;
+        e.preventDefault(); drag = {it, x0: x, y0: y, dx: it.x - x, dy: it.y - y, moved: false, id: e.pointerId};
+        it.drag = true; drawItem(it); try { svg.setPointerCapture(e.pointerId); } catch(_){}
+        return; }
+      if (st.sel && !st.sel.done) { const it = st.sel; it.drag = true; drawItem(it); const x0 = it.x, y0 = it.y, ty = y + S * .45;
+        st.busy = true; tween(300, t => { it.x = x0 + (x - x0) * ease(t); it.y = y0 + (ty - y0) * ease(t); drawItem(it); }, () => { st.busy = false; drop(it, x, y); }, () => alive); }
+    };
+    svg.onpointermove = e => { if (!drag || e.pointerId !== drag.id) return; const [x, y] = otPt(svg, e, VW);
+      if (Math.hypot(x - drag.x0, y - drag.y0) > 10) drag.moved = true;
+      if (drag.moved) { drag.it.x = x + drag.dx; drag.it.y = y + drag.dy; drawItem(drag.it); } };
+    const up = e => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; const [x, y] = otPt(svg, e, VW);
+      if (!d.moved) { d.it.drag = false; const was = st.sel === d.it; st.sel = was ? null : d.it; st.items.forEach(drawItem); if (!was) sPop(); return; }
+      drop(d.it, x, y); };
+    svg.onpointerup = up; svg.onpointercancel = e => { if (drag) { const it = drag.it; drag = null; back(it); } };
+  }
+  function levelDone(){
+    LV.open('okuyap', LVL + 1); addStar(); st.busy = true; setInstr(`Harika! Seviye ${LVL} bitti.`);
+    document.getElementById('oycum').textContent = '';
+    celebrate(sb.querySelector('.oySVG'), VW, VH, {title: `Seviye ${LVL} tamam!`, next: `Seviye ${LVL + 1}`, say: LVL < 3 ? `Harika! Seviye ${LVL} bitti. Şimdi Seviye ${LVL + 1} seni bekliyor.` : 'Harika! Okuduğun her şeyi yaptın.'},
+      LVL < 3 ? () => { LVL++; N = 6; k = 0; play(); } : null, () => { sWin(); exitCard('okuyap'); });
+  }
+  // a tiny test hook: solve the current sentence (used by the automatic test)
+  st.coz = () => { for (const r of st.reqs) { let g = 0; while (r.left > 0 && g++ < 5) { const it = st.items.find(x => x.id === r.id && !x.done); if (!it) break; const [x1, y1, x2, y2] = r.place.hit; drop(it, (x1 + x2) / 2, (y1 + y2) / 2); } } };
+  const pic = (l) => `<svg viewBox="0 0 160 90" width="150" height="84">${otImg('masa', 20, 30, 120)}${l === 1 ? otImg('limon', 62, -4, 40) : l === 2 ? otImg('limon', 36, -4, 38) + `<g transform="translate(110 22) scale(.55)">${pencilSVG('#9B5DE5')}</g>` : otImg('nar', 50, 56, 32) + otImg('nar', 80, 56, 32)}</svg>`;
+  levelPick('okuyap', [['Oku ve yerleştir', pic(1)], ['İki iş', pic(2)], ['Kaç tane?', pic(3)]], l => { LVL = l; N = l === 1 ? 8 : 6; k = 0; play(); });
+  return { stop(){ alive = false; clearTimeout(tm); }, st };
+};
+
+/* ---------- Sayının Yeri: a bird carries a number; the child puts it on the wire between two poles (0 and 10, then 0 and 20).
+   Only the two ends are written. After landing the marks appear and the bird hops to the real place: estimation, not counting.
+   Seviye 3: a bird sits on the wire, the child says which number it is. ---------- */
+GAMES.sayiyeri = function(){
+  const VW = 1000, VH = 558, X0 = 92, X1 = 908, WY = 238, BW = 124;
+  let alive = true, tm = null, LVL = 1, k = 0, N = 8, M = 10, list = [];
+  const st = {busy: true, n: 0, bx: 0, by: 0, kus: 'kus1', placed: false};
+  const X = v => X0 + (X1 - X0) * v / M;
+  const BH = BW * OTIMG.kus1[2] / OTIMG.kus1[1];
+  // bird: (x, y) = its feet
+  const bird = (id, x, y, txt, op) => `<g transform="translate(${x - BW * .6} ${y - BH})" ${op ? `opacity="${op}"` : ''}>${otImg(id, 0, 0, BW)}
+    ${txt === '' ? '' : `<circle cx="${BW * .66}" cy="${BH * .64}" r="24" fill="#FFFFFF" stroke="#1E2464" stroke-width="3"/><text x="${BW * .66}" y="${BH * .64 + 11}" text-anchor="middle" font-size="32" fill="#1E2464" style="font-family:TTKB,Lexend,sans-serif;font-weight:700">${txt}</text>`}</g>`;
+  function scene(){
+    const ph = 330, pw = ph * OTIMG.direk[1] / OTIMG.direk[2], top = WY - ph * .07, sw = 118, sh = otH('tabela', sw);
+    const pole = x => otImg('direk', x - pw / 2, top, pw);
+    const sign = (x, t) => `${otImg('tabela', x - sw / 2, 548 - sh, sw)}<text x="${x}" y="${548 - sh + sh * .36}" text-anchor="middle" font-size="58" fill="#1E2464" style="font-family:TTKB,Lexend,sans-serif;font-weight:700">${t}</text>`;
+    return `<svg viewBox="0 0 ${VW} ${VH}" class="kuleSVG syrSVG" role="img" aria-label="İki direk arasında kuş teli">
+      ${otImg('cayir', 0, 0, VW)}${pole(X0)}${pole(X1)}
+      <line x1="${X0}" y1="${WY}" x2="${X1}" y2="${WY}" stroke="#3B3B46" stroke-width="4" stroke-linecap="round"/>
+      <g id="syTick"></g>${sign(X0, 0)}${sign(X1, M)}
+      <rect id="syHit" x="${X0 - 30}" y="${WY - 120}" width="${X1 - X0 + 60}" height="200" fill="transparent"/>
+      <g id="syGhost"></g><g id="syBird"></g><g id="krev"></g></svg>`;
+  }
+  const ticks = (hl) => { document.getElementById('syTick').innerHTML = Array.from({length: M + 1}, (_, i) => `<line x1="${X(i)}" y1="${WY - 10}" x2="${X(i)}" y2="${WY + 10}" stroke="#1E2464" stroke-width="${i % 5 ? 3 : 5}"/>
+    <text x="${X(i)}" y="${WY + 42}" text-anchor="middle" font-size="${i === hl ? 34 : 24}" fill="${i === hl ? '#E3051B' : '#1E2464'}" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" style="font-family:TTKB,Lexend,sans-serif;font-weight:700">${i}</text>`).join(''); };
+  const drawBird = (txt) => { document.getElementById('syBird').innerHTML = bird(st.kus, st.bx, st.by, txt); };
+  function pickList(){
+    if (LVL === 3) { const a = shuffle([1,2,3,4,6,7,8,9]).slice(0, 3).map(n => [10, n]), b = shuffle([2,3,4,6,7,8,9,11,12,13,14,16,17,18]).slice(0, 3).map(n => [20, n]); return shuffle([...a, ...b]); }
+    const pool = LVL === 1 ? [1,2,3,4,5,6,7,8,9] : [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19];
+    return shuffle(pool).slice(0, N).map(n => [LVL === 1 ? 10 : 20, n]);
+  }
+  function play(){
+    if (k >= N) return levelDone();
+    [M, st.n] = list[k]; st.kus = 'kus' + (1 + (k % 6)); st.placed = false; st.busy = false;
+    sb.innerHTML = `${progBar(N, k)}<div class="kulewrap">${scene()}<div class="feedback" id="fb"></div></div>${LVL === 3 ? '<div id="opts"></div>' : ''}`;
+    if (LVL === 3) {
+      st.bx = X(st.n); st.by = WY; drawBird('?');
+      const o = new Set([st.n]); const sp = M === 10 ? 3 : 5; let g = 0;
+      while (o.size < 3 && g++ < 200) { const v = st.n + (Math.random() < .5 ? -1 : 1) * rint(2, sp); if (v > 0 && v < M) o.add(v); }
+      document.getElementById('opts').innerHTML = numBtns(shuffle([...o]));
+      setInstr(k === 0 ? 'Kuşun taşıdığı sayı silinmiş. Teldeki yerine bak. Kuş hangi sayının yerinde? Seç.' : 'Bu kuş hangi sayının yerinde?');
+      document.getElementById('nb').onclick = e => { const b = e.target.closest('.ncard'); if (!b || st.busy) return;
+        if (+b.dataset.n === st.n) { st.busy = true; sOk(); ticks(st.n); drawBird(st.n); FB(`Evet! Kuş ${st.n} sayısının yerinde.`, true); k++; tm = afterSay(play, 1800); }
+        else { sBad(); shake(b); FB(`Uçlardaki 0 ve ${M} sayılarına bak. Kuş hangisine daha yakın?`); } };
+      return;
+    }
+    st.bx = VW / 2; st.by = 528; drawBird(st.n);
+    setInstr(k === 0 ? `Kuş ${st.n} sayısını taşıyor. Telin bir ucunda 0, öbür ucunda ${M} var. ${st.n} sayısının yeri neresi? Kuşu tele sürükle.` : `Şimdi ${st.n} sayısını taşıyan kuşu tele kondur.`);
+    bind();
+  }
+  function land(x){
+    st.busy = true; st.placed = true; const n = st.n, x1 = Math.min(X1, Math.max(X0, x)), v = (x1 - X0) / (X1 - X0) * M, err = Math.abs(v - n);
+    const x0 = st.bx, y0 = st.by;
+    tween(380, t => { st.bx = x0 + (x1 - x0) * ease(t); st.by = y0 + (WY - y0) * ease(t) - Math.sin(Math.PI * t) * 30; drawBird(n); }, () => {
+      const tam = M === 10 ? .5 : .8, yak = M === 10 ? 1.2 : 2;
+      const half = n * 2 === M ? `${n} sayısı tam ortada.` : `${n} sayısı ${n * 2 < M ? 0 : M} sayısına daha yakın.`;
+      setTimeout(() => { if (!alive) return;
+        ticks(n);
+        document.getElementById('syGhost').innerHTML = `<line x1="${x1}" y1="${WY - 70}" x2="${x1}" y2="${WY + 12}" stroke="#E3051B" stroke-width="3" stroke-dasharray="6 5"/>`;
+        if (err <= tam) { sOk(); FB(`Tam yerinde! ${n} burada.`, true); }
+        else { if (err <= yak) { sOk(); FB(`Çok yakın! ${n} sayısının yeri burası.`, true); } else { tone(330, .2, 'triangle', .08); FB(`${n} sayısının yeri burası. ${half}`, true); }
+          const bx = st.bx; tween(500, t => { st.bx = bx + (X(n) - bx) * ease(t); st.by = WY - Math.sin(Math.PI * t) * 40; drawBird(n); }, null, () => alive); }
+        k++; tm = afterSay(play, 2200);
+      }, 250);
+    }, () => alive);
+  }
+  function bind(){
+    const svg = sb.querySelector('.syrSVG'); let drag = null;
+    svg.onpointerdown = e => { if (st.busy || st.placed) return; const [x, y] = otPt(svg, e, VW);
+      if (e.target.closest('#syBird')) { e.preventDefault(); drag = {dx: st.bx - x, dy: st.by - y, id: e.pointerId, x0: x, y0: y, moved: false}; try { svg.setPointerCapture(e.pointerId); } catch(_){} return; }
+      if (e.target.closest('#syHit')) land(x); };
+    svg.onpointermove = e => { if (!drag || e.pointerId !== drag.id) return; const [x, y] = otPt(svg, e, VW);
+      if (Math.hypot(x - drag.x0, y - drag.y0) > 8) drag.moved = true; st.bx = x + drag.dx; st.by = y + drag.dy; drawBird(st.n); };
+    svg.onpointerup = e => { if (!drag || e.pointerId !== drag.id) return; drag = null;
+      if (Math.abs(st.by - WY) < 140 && st.bx > X0 - 60 && st.bx < X1 + 60) return land(st.bx);
+      const x0 = st.bx, y0 = st.by; tween(300, t => { st.bx = x0 + (VW / 2 - x0) * ease(t); st.by = y0 + (528 - y0) * ease(t); drawBird(st.n); }, null, () => alive);
+      if (Math.hypot(st.bx - VW / 2, st.by - 528) > 60) FB('Kuşu tele kondur.'); };
+  }
+  function levelDone(){
+    LV.open('sayiyeri', LVL + 1); addStar(); st.busy = true; setInstr(`Harika! Seviye ${LVL} bitti.`);
+    const o = document.getElementById('opts'); if (o) o.innerHTML = '';
+    celebrate(sb.querySelector('.syrSVG'), VW, VH, {title: `Seviye ${LVL} tamam!`, next: `Seviye ${LVL + 1}`, say: LVL < 3 ? `Harika! Seviye ${LVL} bitti. Şimdi Seviye ${LVL + 1} seni bekliyor.` : 'Harika! Sayıların yerini artık çok iyi biliyorsun.'},
+      LVL < 3 ? () => start(LVL + 1) : null, () => { sWin(); exitCard('sayiyeri'); });
+  }
+  function start(l){ LVL = l; N = l === 3 ? 6 : 8; k = 0; list = pickList(); play(); }
+  st.coz = () => { if (LVL === 3) { const b = sb.querySelector(`.ncard[data-n="${st.n}"]`); if (b) b.click(); } else land(X(st.n)); };
+  const pic = (m, t) => `<svg viewBox="0 0 160 84" width="150" height="80"><line x1="8" y1="40" x2="152" y2="40" stroke="#3B3B46" stroke-width="3"/>
+    <text x="10" y="76" font-size="26" fill="#1E2464" style="font-family:TTKB">0</text><text x="150" y="76" text-anchor="end" font-size="26" fill="#1E2464" style="font-family:TTKB">${m}</text>
+    <g transform="translate(${t === '?' ? 96 : 60} -4) scale(.42)">${otImg('kus' + (m === 10 ? 1 : 3), 0, 0, BW)}</g></svg>`;
+  levelPick('sayiyeri', [['Sıfırdan ona', pic(10)], ['Sıfırdan yirmiye', pic(20)], ['Kuş nerede?', pic(20, '?')]], l => start(l));
+  return { stop(){ alive = false; clearTimeout(tm); }, st };
+};
+{ const a = document.querySelector('.game[data-game="okuyap"] .art');
+  if (a) a.innerHTML = `<svg viewBox="0 0 150 80" width="150" height="80">${otImg('masa', 6, 30, 100)}${otImg('limon', 36, 2, 38)}<path d="M120 18 q-10 -16 -30 -10" stroke="#1E2464" stroke-width="3" fill="none" stroke-dasharray="5 4"/>${otImg('kutu', 104, 36, 46)}</svg>`;
+  const b = document.querySelector('.game[data-game="sayiyeri"] .art');
+  if (b) b.innerHTML = `<svg viewBox="0 0 150 80" width="150" height="80"><line x1="6" y1="40" x2="144" y2="40" stroke="#3B3B46" stroke-width="3"/>${otImg('kus3', 70, 4, 46)}<text x="8" y="74" font-size="24" fill="#1E2464" style="font-family:TTKB">0</text><text x="144" y="74" text-anchor="end" font-size="24" fill="#1E2464" style="font-family:TTKB">10</text></svg>`; }
 
 /* ---------- Harf İzi ---------- */
 GAMES.iz = function(arg){

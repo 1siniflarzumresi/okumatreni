@@ -7,6 +7,18 @@ W = json.loads((K / 'veri' / 'haftalar.json').read_text(encoding='utf-8'))
 s = s.replace('__WEEKS__', json.dumps(W, ensure_ascii=False))
 for k, v in [('FONT', 'font'), ('IB', 'ib'), ('SCHOOL', 'school'), ('PYP', 'pyp')]:
     s = s.replace('__%s__' % k, A[v])
+# Oku ve Yap / Sayının Yeri görselleri: kaynak/gorsel-ot (el boyaması) + oyun nesneleri deneme/oyun2/r
+import base64, struct
+def webp_boyut(b):
+    if b[12:16] == b'VP8X': return 1 + int.from_bytes(b[24:27], 'little'), 1 + int.from_bytes(b[27:30], 'little')
+    if b[12:16] == b'VP8L': v = int.from_bytes(b[21:25], 'little'); return (v & 0x3FFF) + 1, ((v >> 14) & 0x3FFF) + 1
+    return int.from_bytes(b[26:28], 'little') & 0x3FFF, int.from_bytes(b[28:30], 'little') & 0x3FFF
+OTN = ('limon nar kek simit lokum mum saat elma armut top kitap kedi muz uzum cilek ceviz havuc bardak fincan sapka canta').split()
+OT = {}
+for f in sorted((K / 'gorsel-ot').glob('*.webp')) + [K.parent / 'deneme' / 'oyun2' / 'r' / (n + '.webp') for n in OTN]:
+    b = f.read_bytes(); w, h = webp_boyut(b)
+    OT[f.stem] = ['data:image/webp;base64,' + base64.b64encode(b).decode(), w, h]
+s = s.replace('__OTIMG__', json.dumps(OT))
 head, body = s.split('</style>', 1)
 out = ('<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n'
        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
