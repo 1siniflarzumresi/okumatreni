@@ -8,7 +8,7 @@ const KAR = (ad, w, x, y) => `<g transform="translate(${x} ${y})">${golge(0, 2, 
 const NES = (ad, w, x = 0, y = 0, yedek) => `<image href="oyun4/k/${ad}.webp" x="${x - w / 2}" y="${y - w / 2}" width="${w}" height="${w}" onerror="this.onerror=null;${yedek ? `this.setAttribute('href','${yedek}')` : 'this.remove()'}"/>`;
 const RS = (ad, w, x = 0, y = 0) => `<image href="${R(ad)}" x="${x - w / 2}" y="${y - w / 2}" width="${w}" height="${w}"/>`;
 // Seçenek düğmeleri: l = [{t, ok, h}] (h: HTML gösterimi)
-const secT = (l, iyi, kotu) => { eylem(shuffle(l).map(o => `<button class="cta sec3" data-i="${l.indexOf(o)}">${o.h || kes(o.t)}</button>`).join(''));
+const secT = (l, iyi, kotu) => { if (typeof rakamKur === 'function' && rakamUygun(l)) return rakamKur(l, iyi, kotu); eylem(shuffle(l).map(o => `<button class="cta sec3" data-i="${l.indexOf(o)}">${o.h || kes(o.t)}</button>`).join(''));
   $('eylem').querySelectorAll('.sec3').forEach(b => b.onclick = () => { if (KILIT) return; const o = l[+b.dataset.i]; if (o.ok) iyi(o); else { b.disabled = true; kotu(o); } }); };
 const secTiklat = t => { const b = [...$('eylem').querySelectorAll('.sec3')].find(x => x.textContent.replace(/\s+/g, ' ').trim() === t.replace(/\s+/g, ' ').trim()); if (b) b.click(); };
 const sigdir = (t, px, w) => Math.min(px, Math.floor(px * w / Math.max(1, olc(t, px))));

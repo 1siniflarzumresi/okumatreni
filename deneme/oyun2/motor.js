@@ -63,8 +63,8 @@ function surukle(g, o){
   g.addEventListener('pointerdown', e => {
     if (KILIT || (o.izin && !o.izin())) return; e.preventDefault(); e.stopPropagation();
     const p = nokta(e), x0 = +g.dataset.x, y0 = +g.dataset.y, dx = p.x - x0, dy = p.y - y0; let oynadi = false;
-    try { g.setPointerCapture(e.pointerId); } catch(_){}
-    g.parentNode.appendChild(g); g.classList.add('tutuldu'); if (o.basla) o.basla();
+    g.parentNode.appendChild(g); try { g.setPointerCapture(e.pointerId); } catch(_){}
+    g.classList.add('tutuldu'); if (o.basla) o.basla();
     const mv = ev => { const q = nokta(ev); if (!oynadi && Math.hypot(q.x - p.x, q.y - p.y) < 8) return; oynadi = true; konum(g, q.x - dx, q.y - dy); if (o.hareket) o.hareket(q.x, q.y); };
     const up = ev => { g.removeEventListener('pointermove', mv); g.removeEventListener('pointerup', up); g.removeEventListener('pointercancel', up); g.classList.remove('tutuldu');
       const q = nokta(ev);
@@ -132,19 +132,21 @@ const yildizlar = id => KAYIT[id] || [0, 0, 0];
 /* ---------- yerler ve seviye akışı ---------- */
 const YER = {};
 const N_GOREV = 6;
+// Bir seviyedeki görev sayısı: yer isterse seviye başına değiştirir (gorevSay: [6, 3, 6]); yoksa 6
+const NG = () => { const Y = AKTIF && YER[AKTIF.id]; return (Y && Y.gorevSay && Y.gorevSay[AKTIF.lvl]) || N_GOREV; };
 let AKTIF = null;
 function seviyeBasla(id, lvl){
   GEN++; try { speechSynthesis.cancel(); } catch(e){}
   const Y = YER[id]; AKTIF = { id, lvl, k: 0, hata: 0 };
   $('baslik').textContent = `${Y.ad} · ${Y.seviyeler[lvl][0]}`; kartKapat(); $('secim').hidden = true; $('sonuc').hidden = true;
-  bildirimKapat(); ilerleme(N_GOREV, 0); gorevCiz();
+  bildirimKapat(); ilerleme(NG(), 0); gorevCiz();
 }
 function gorevCiz(){ const a = AKTIF; kartKapat(); bildirimKapat(); app.classList.remove('haritada'); eylem(''); sv.innerHTML = ''; KILIT = false; YER[a.id].gorev(a.lvl, a.k, CTX); }
 const CTX = {
   yanlis(t){ AKTIF.hata++; FB(t || 'Bir daha dene.', false); },
   dogru(t, kartHtml, sure, yer){ FB(t || pick(['Aferin!', 'Harika!', 'Çok güzel!', 'Süper!', 'Bravo!']), true); if (kartHtml) kart(kartHtml, yer);
-    AKTIF.k++; ilerleme(N_GOREV, AKTIF.k);
-    afterSay(() => { if (AKTIF.k >= N_GOREV) seviyeBitti(); else gorevCiz(); }, sure || 1800); },
+    AKTIF.k++; ilerleme(NG(), AKTIF.k);
+    afterSay(() => { if (AKTIF.k >= NG()) seviyeBitti(); else gorevCiz(); }, sure || 1800); },
 };
 function seviyeBitti(){
   const { id, lvl, hata } = AKTIF, Y = YER[id], yz = hata <= 1 ? 3 : hata <= 4 ? 2 : 1;

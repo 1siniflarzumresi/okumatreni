@@ -65,14 +65,14 @@ YER.kapadokya = {
         `<g transform="translate(560 620)"><rect x="-300" y="-60" width="600" height="110" rx="18" fill="#fffdf6" stroke="#e8590c" stroke-width="4" opacity=".96"/><text x="-280" y="-30" class="ttkb" font-size="22" fill="#7a3e00">Bekleyen yolcular: ${kalan}</text>${Array.from({ length: kalan }, (_, i) => `<circle cx="${-270 + (i % 26) * 21}" cy="${2 + Math.floor(i / 26) * 22}" r="8" fill="#e8590c"/>`).join('')}</g>` + tilki; };
       ciz();
       setInstr(k === 0 ? `${N} yolcu ${b} balona eşit binecek. Herkese birer bindir düğmesine her basışta her balona bir yolcu biner. Artan yolcu beklesin.` : `${N} yolcuyu ${b} balona eşit bindir.`);
-      const sor = () => { setInstr('Her balona kaç yolcu bindi, kaç yolcu bekliyor?');
-        const yan = [[q, r + 1], [q + 1, r], [q - 1, r + b]].filter(([a, c]) => a > 0 && c >= 0 && !(a === q && c === r));
-        secT([{ t: `${q} yolcu, kalan ${r}`, ok: true }, ...yan.slice(0, 2).map(([a, c]) => ({ t: `${a} yolcu, kalan ${c}` }))],
-          () => ctx.dogru(`Evet! Her balonda ${q} yolcu var, ${r} yolcu bekliyor.`, `${N} ÷ ${b} = <b>${q}</b>${r ? `, kalan <b>${r}</b>` : ''}<small>${b} × ${q}${r ? ` + ${r}` : ''} = ${N}</small>`, 3000, 'sag'),
-          () => ctx.yanlis('Bir balondaki yolcuları say. Sonra bekleyenleri say.')); };
+      const sor = () => { setInstr('Bir balonda kaç yolcu var? Rakam kartlarıyla yaz.');
+        secT([{ t: String(q), ok: true }, { t: String(q + 1) }], () => { sPop(); setInstr('Kaç yolcu bekliyor? Rakam kartlarıyla yaz.');
+          secT([{ t: String(r), ok: true }, { t: String(r + 1) }], () => ctx.dogru(`Evet! Her balonda ${q} yolcu var, ${r} yolcu bekliyor.`, `${N} ÷ ${b} = <b>${q}</b>${r ? `, kalan <b>${r}</b>` : ''}<small>${b} × ${q}${r ? ` + ${r}` : ''} = ${N}</small>`, 3000, 'sag'),
+            () => ctx.yanlis('Aşağıdaki bekleyen yolcuları say.')); },
+          () => ctx.yanlis('Bir balonun sepetindeki yolcuları say.')); };
       eylem('<button class="cta" id="kVer">Herkese birer bindir</button>');
       $('kVer').onclick = () => { if (KILIT || kalan < b) return; ic = ic.map(v => v + 1); kalan -= b; sPop(); ciz(); if (kalan < b) sor(); };
-      if (window.__TEST) window.__coz = () => { while (kalan >= b) $('kVer').click(); zaman(() => secTiklat(`${q} yolcu, kalan ${r}`), 30); };
+      if (window.__TEST) window.__coz = () => { while (kalan >= b) $('kVer').click(); zaman(() => { secTiklat(String(q)); zaman(() => secTiklat(String(r)), 30); }, 30); };
     } else if (lvl === 1) {
       const tip = (AKTIF.k2 || (AKTIF.k2 = shuffle([10, 100, 5, 10, 5, 100])))[k];
       const a = tip === 5 ? rint(6, 24) * 2 : rint(12, 48), d = a * tip, soru = tip === 100 ? `Bir balon şirketi ${a} günde her gün 100 yolcu uçuruyor. Toplam kaç yolcu uçtu?` : tip === 10 ? `Her balonda ${a} yolcu var. 10 balon havalandı. Kaç yolcu uçuyor?` : `Bir balon bileti ${a} lira. 5 bilet kaç lira?`;
