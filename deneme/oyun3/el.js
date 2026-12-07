@@ -94,3 +94,58 @@ elle('bahce', [2, 6, 6], (lvl, k, ctx) => {
   kutulara({ arka: bahceArka(), kar: ayi, kartlar: shuffle(l), kutular: [{ id: 'e', ad: 'Eş parçalar', renk: '#2f9e44' }, { id: 'd', ad: 'Eş değil', renk: '#c92a2a' }], w: 210, h: 180,
     ipucu: c => c.k === 'e' ? 'Bu turtanın parçalarını dikkatle karşılaştır. Hepsi aynı büyüklükte.' : 'Bu turtada bazı parçalar daha büyük.', son: '<b>Eş parçalar</b><small>Bütün eş parçalara bölünürse her parça aynı büyüklükte olur.</small>' }, ctx);
 });
+
+/* Gözlem Kulesi: saatleri yazılı saatlere, süreleri süre kutularına */
+elle('kule', [3, 6, 3], (lvl, k, ctx) => {
+  if (lvl === 0) {
+    const T = []; let g = 0;
+    while (T.length < 3 && g++ < 300) { const h = rint(1, 12), m = k === 0 ? pick([0, 30]) : k === 1 ? pick([0, 15, 30, 45]) : rint(0, 11) * 5, t = h * 60 + m;
+      if (k === 2 && T.length && Math.random() < .6) { const h0 = Math.floor(T[0] / 60); if (!T.some(x => dijital(x) === dijital(h0 * 60 + m))) { T.push(h0 * 60 + m); continue; } }
+      if (!T.some(x => dijital(x) === dijital(t) || (k === 0 && Math.floor(x / 60) === h))) T.push(t); }
+    setInstr(k === 0 ? 'Saatçi Tıkır üç saati karıştırdı. Her saati, gösterdiği saatin yazılı olduğu kutuya sürükle. Kısa kırmızı akrep saati, uzun mavi yelkovan dakikayı gösterir.' : 'Her saati doğru kutuya sürükle. Yelkovanın gösterdiği her rakam 5 dakikadır.');
+    kutulara({ arka: kuleArka(), kartlar: T.map(t => ({ t: '', k: dijital(t), r: `<g transform="scale(.52)">${saatC(t, 150)}</g>` })), kutular: shuffle(T).map((t, i) => ({ id: dijital(t), ad: dijital(t), renk: ['#4c6ef5', '#e8590c', '#2f9e44'][i] })), w: 200, h: 200,
+      ipucu: () => 'Önce kısa kırmızı akrebe bak: hangi rakamda ya da hangi iki rakamın arasında? Sonra uzun mavi yelkovanı 5, 10, 15 diye say.', son: `<b>Saatler</b><small>${T.map(dijital).join(' · ')}</small>` }, ctx); return; }
+  if (lvl === 2) {
+    const D = []; let g = 0;
+    while (D.length < 3 && g++ < 300) { const d = k === 0 ? pick([15, 30, 45, 60]) : k === 1 ? pick([30, 45, 60, 75, 90, 105, 120]) : rint(4, 20) * 5; if (!D.includes(d)) D.push(d); }
+    const B = D.map(() => rint(1, 9) * 60 + rint(0, 11) * 5);
+    const cift = (b, e) => `<g transform="translate(-82 0) scale(.44)">${saatC(b, 150)}</g><text x="0" y="12" text-anchor="middle" font-size="36" fill="#e8590c" class="ttkb">→</text><g transform="translate(82 0) scale(.44)">${saatC(e, 150)}</g>`;
+    setInstr(k === 0 ? 'Üç gözlem yapıldı. Her kartta soldaki saat gözlemin başladığı, sağdaki bittiği saat. Her kartı, gözlemin sürdüğü sürenin kutusuna sürükle.' : 'Her gözlem kartını süresinin kutusuna sürükle.');
+    kutulara({ arka: kuleArka(), kartlar: D.map((d, i) => ({ t: '', k: String(d), r: cift(B[i], B[i] + d) })), kutular: shuffle(D).map((d, i) => ({ id: String(d), ad: sureSoz(d), renk: ['#4c6ef5', '#e8590c', '#2f9e44'][i] })), w: 330, h: 180,
+      ipucu: () => 'Başlangıçtan bitişe kadar önce kaç tam saat geçtiğini, sonra yelkovanın kaç dakika ilerlediğini say. Yelkovanın tam turu 1 saattir.', son: `<b>Süreler</b><small>${D.map((d, i) => `${dijital(B[i])} → ${dijital(B[i] + d)}: ${sureSoz(d)}`).join('<br>')}</small>` }, ctx); return; }
+  return false;
+});
+
+/* Kitap Koyu Seviye 3: doğru yazılmış / düzeltilecek */
+const YAZIM_EK = [['Okulda yeni bir kitaplık var.', 'Okul da yeni bir kitaplık var.', 'Yer bildiren “-da” eki bitişik yazılır.'], ['O da bizimle parka gelsin.', 'Oda bizimle parka gelsin.', '“da” bağlacı ayrı yazılır.'],
+  ['Bu kalem senin mi?', 'Bu kalem seninmi?', 'Soru eki “mi” ayrı yazılır.'], ['Bahçedeki çiçekler açtı.', 'Bahçede ki çiçekler açtı.', '“-ki” eki bitişik yazılır.']];
+elle('koy', [2, 2, 3], (lvl, k, ctx) => {
+  if (lvl !== 2) return false;
+  const l = dilim('y3e', [...YAZIM, ...YAZIM_EK], 4, k), kart = l.map(([d, y, ac], i) => i % 2 ? { t: y, k: 'y', ac } : { t: d, k: 'd', ac });
+  setInstr(k === 0 ? 'Mektupları basmadan önce okuyalım. Doğru yazılmış cümleleri Doğru kutusuna, yazım yanlışı olanları Düzeltilecek kutusuna sürükle.' : 'Cümleleri Doğru ve Düzeltilecek kutularına ayır.');
+  kutulara({ arka: koyArka(), kartlar: shuffle(kart), kutular: [{ id: 'd', ad: 'Doğru', renk: '#2f9e44' }, { id: 'y', ad: 'Düzeltilecek', renk: '#c92a2a' }], w: 400, h: 84,
+    ipucu: c => c.k === 'y' ? `Bu cümlede bir yazım yanlışı var. ${c.ac}` : 'Bu cümle doğru yazılmış. Bitişik ve ayrı yazılan sözcüklere bir daha bak.', son: `<b>Doğru yazım</b><small style="text-align:left">${l.map(([d, , ac]) => `${esc(d)} (${esc(ac)})`).join('<br>')}</small>` }, ctx);
+});
+
+/* Maden Ocağı Seviye 3: numaralı taşları katmanlara, ilk oluşan 1 */
+elle('maden', [2, 2, 3], (lvl, k, ctx) => {
+  if (lvl !== 2) return false;
+  const F = [['balık', '<path d="M-40 0 Q0 -26 40 0 Q0 26 -40 0 Z M40 0 L62 -18 L62 18 Z" fill="#ced4da" stroke="#343a40" stroke-width="3"/>'], ['yaprak', resO('fosil-yaprak', 90)], ['deniz kabuğu', resO('fosil-kabuk', 90)], ['ayak izi', '<g fill="#6b5a4a" stroke="#3b2f2a" stroke-width="2"><ellipse cy="16" rx="22" ry="17"/><path d="M-14 6 Q-34 -22 -30 -34 Q-20 -30 -6 0 Z M-6 0 Q-4 -40 0 -46 Q6 -40 6 0 Z M6 0 Q20 -30 30 -34 Q34 -22 14 6 Z"/></g>']];
+  const n = k === 0 ? 3 : 4, sira = shuffle(F).slice(0, n), renk = ['#e3b47c', '#d9a066', '#b5835a', '#8d6748'].slice(4 - n), hh = n === 3 ? 132 : 108, y0 = n === 3 ? 210 : 196, ry = i => y0 + i * (hh + 6);
+  const yer = Array(n).fill(null), tas = shuffle(Array.from({ length: n }, (_, i) => i + 1)), tx = 1040, ty = j => 210 + j * 112;
+  const dog = i => n - i;   // en alttaki katman (i = n - 1) 1. oluştu
+  const ciz = () => {
+    sv.innerHTML = madenArka() + sira.map(([ad, ic], i) => `<g transform="translate(500 ${ry(i)})"><rect x="-360" y="${-hh / 2}" width="720" height="${hh}" fill="${renk[i]}" stroke="#3b2f2a" stroke-width="3"/><g transform="translate(${-260 + i * 80} 0) scale(${n === 3 ? 1.1 : .95})">${ic}</g><text x="236" y="10" text-anchor="end" class="ttkb" font-size="26" fill="#3b2f2a">${esc(ad)}</text>
+      <circle cx="300" r="42" fill="#fff" opacity=".55" stroke="#3b2f2a" stroke-width="3" stroke-dasharray="8 6"/>${yer[i] ? `<circle cx="300" r="40" fill="#ffd43b" stroke="#3b2f2a" stroke-width="4"/><text x="300" y="14" text-anchor="middle" class="ttkb" font-size="40">${yer[i]}</text>` : ''}</g>`).join('') +
+      tas.map((t, j) => yer.includes(t) ? '' : `<g class="tasT" data-t="${t}" data-x="${tx}" data-y="${ty(j)}" transform="translate(${tx} ${ty(j)})" style="cursor:grab"><circle r="40" fill="#ffd43b" stroke="#3b2f2a" stroke-width="4"/><text y="14" text-anchor="middle" class="ttkb" font-size="40">${t}</text></g>`).join('');
+    sv.querySelectorAll('.tasT').forEach(g => surukle(g, { birak: (x, y) => { const i = sira.findIndex((_, i) => icinde(x, y, [140, ry(i) - hh / 2, 900, ry(i) + hh / 2])); if (i < 0 || yer[i]) return false; return koy(+g.dataset.t, i); } }));
+  };
+  function koy(t, i){
+    if (dog(i) !== t) { ctx.yanlis(t === 1 ? 'Katmanlar üst üste birikir. İlk oluşan katmanın üstüne ötekiler gelmiş olmalı. En alttaki hangisi?' : `Önce ${t - 1} numaralı katmanı düşün. ${t} numaralı katman onun hemen üstünde oluşur.`); zaman(ciz, 30); return false; }
+    yer[i] = t; sPop(); bildirimKapat(); ciz();
+    if (yer.every(Boolean)) ctx.dogru(`Evet! ${BUYUK(sira[n - 1][0])} fosili en eski, ${sira[0][0]} fosili en yeni.`, `<b>Katmanlar</b><small>Alttaki katman önce oluşur. En alttaki fosil en eski, en üstteki en yenidir.</small>`, 3000, 'sag');
+    return true; }
+  ciz();
+  setInstr(k === 0 ? 'Toprak katmanları zamanla üst üste birikir. Numaralı taşları katmanlara sürükle: 1 ilk oluşan katmana, 2 ondan sonra oluşana, 3 en son oluşana.' : `Numaralı taşları katmanlara sürükle: 1 ilk oluşan katman, ${n} en son oluşan.`);
+  if (window.__TEST) window.__coz = () => sira.forEach((_, i) => { if (!yer[i]) koy(dog(i), i); });
+});

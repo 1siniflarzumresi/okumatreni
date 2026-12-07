@@ -141,3 +141,20 @@ elle('erzurum', [6, 2, 2], (lvl, k, ctx) => {
 });
 YER.karadeniz.seviyeler[0] = ['Devreyi kur', 'Eksik parçayı tak, ampulü yak.'];
 YER.karadeniz.hikaye = 'Mühendis Kunduz çay bahçelerinin yanındaki atölyede çalışıyor. Devreyi tamamlayıp ampulü yak; mıknatısı dene; ışık ve ses kirliliğine çözüm bul.';
+
+/* Antalya Bahçesi Seviye 2: üç kesri küçükten büyüğe diz */
+elle('antalya', [6, 3, 6], (lvl, k, ctx) => {
+  if (lvl !== 1) return false;
+  const arka = SAHNE('antalya', '#c5f0ff', '#b8dc8a'), car = KAR('caretta-bahcivan', 170, 1110, 700);
+  let F, g = 0;
+  do { if (k === 0) { const b = pick([5, 6, 8, 9, 10]); F = shuffle(Array.from({ length: b - 1 }, (_, i) => i + 1)).slice(0, 3).map(a => [a, b]); }
+    else if (k === 1) { const a = rint(1, 2); F = shuffle([3, 4, 5, 6, 8, 10].filter(b => b > a)).slice(0, 3).map(b => [a, b]); }
+    else { const a = rint(1, 3), b = pick([4, 5, 6, 8]), c = pick([3, 4, 5, 6, 8, 10]), d = rint(a + 1, b - 1); F = [[a, b], [a, c], [d, b]]; }
+    F.sort((x, y) => x[0] / x[1] - y[0] / y[1]); }
+  while (g++ < 200 && (F.some(f => f[0] >= f[1]) || F.some((f, i) => i && f[0] / f[1] - F[i - 1][0] / F[i - 1][1] < .07)));
+  const kart = ([a, b]) => ({ r: `${kzS(a, b, -82, -4, 40, '#7a3e00')}<g transform="translate(-44 -28)">${Array.from({ length: b }, (_, i) => `<rect x="${i * 150 / b}" width="${150 / b}" height="56" fill="${i < a ? '#f08c00' : '#fffdf6'}" stroke="#7a4a26" stroke-width="2.5"/>`).join('')}</g>` });
+  setInstr(k === 0 ? 'Üç pasta aynı büyüklükte ve aynı sayıda parçaya bölündü. Turuncu parçalar yenen kısım. Kartları, yenen miktara göre en azdan en çoğa doğru yuvalara diz.'
+    : k === 1 ? 'Bu kez herkes aynı sayıda parça yedi ama pastalar farklı sayıda parçaya bölündü. Kartları en azdan en çoğa diz.' : 'Kesirleri en küçükten en büyüğe diz. Önce paydası ya da payı aynı olanları karşılaştır.');
+  siraya({ arka, kar: car, kartlar: F.map(kart), uclar: ['en az', 'en çok'], renk: '#f08c00', h: 120,
+    son: `${F.map(([a, b]) => kzH(a, b)).join(' &lt; ')}<small>${k === 0 ? 'Paydalar eşitse payı büyük olan büyüktür.' : k === 1 ? 'Paylar eşitse paydası küçük olan büyüktür: parçalar daha büyüktür.' : 'Aynı paydalılarda paya, aynı paylılarda paydaya bak.'}</small>` }, ctx);
+});

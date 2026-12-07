@@ -40,17 +40,17 @@ function kutulara(o, ctx){
 }
 
 /* ---------- 2) SIRAYA DİZ: kartları numaralı yuvalara taşı ---------- */
-// o = { arka, kar, kartlar: [doğru sırada metinler], uclar: ['önce', 'sonra'], renk, son: html }
+// o = { arka, kar, kartlar: [doğru sırada metinler ya da { t, r } (r: resim ya da SVG)], uclar: ['önce', 'sonra'], renk, son: html, h? }
 function siraya(o, ctx){
-  const N = o.kartlar.length, L = shuffle(o.kartlar.map((t, i) => ({ t, i, yer: null }))), yuva = Array(N).fill(null), renk = o.renk || '#1d4e89';
-  const sw = Math.min(250, 1080 / N - 14), sx = i => 600 + (i - (N - 1) / 2) * (sw + 14), sy = 560, cw = Math.min(320, 1080 / Math.min(N, 3) - 24), ch = 84;
+  const N = o.kartlar.length, L = shuffle(o.kartlar.map((t, i) => (typeof t === 'object' ? { t: t.t || '', r: t.r, i, yer: null } : { t, i, yer: null }))), yuva = Array(N).fill(null), renk = o.renk || '#1d4e89';
+  const sw = Math.min(250, 1080 / N - 14), sx = i => 600 + (i - (N - 1) / 2) * (sw + 14), sy = 560, cw = Math.min(320, 1080 / Math.min(N, 3) - 24), ch = o.h || 84, sh = Math.max(130, ch + 20);
   const kx = j => 600 + ((j % 3) - (Math.min(3, N - Math.floor(j / 3) * 3) - 1) / 2) * (cw + 20), ky = j => 205 + Math.floor(j / 3) * (ch + 18);
   let secili = null;
   function ciz(){
-    let s = o.arka + `<line x1="${sx(0) - sw / 2}" y1="${sy + 92}" x2="${sx(N - 1) + sw / 2}" y2="${sy + 92}" stroke="${renk}" stroke-width="6" stroke-linecap="round"/><path d="M${sx(N - 1) + sw / 2} ${sy + 80} l22 12 l-22 12 Z" fill="${renk}"/>` +
-      (o.uclar ? `<text x="${sx(0) - sw / 2}" y="${sy + 124}" class="ttkb" font-size="22" fill="${renk}">${esc(o.uclar[0])}</text><text x="${sx(N - 1) + sw / 2}" y="${sy + 124}" text-anchor="end" class="ttkb" font-size="22" fill="${renk}">${esc(o.uclar[1])}</text>` : '') +
-      yuva.map((c, i) => `<g class="yuvaT" data-i="${i}" transform="translate(${sx(i)} ${sy})" style="cursor:pointer"><rect x="${-sw / 2}" y="-60" width="${sw}" height="130" rx="16" fill="#fffdf6" opacity="${c === null ? .55 : 1}" stroke="${c && c.ok ? '#12b886' : renk}" stroke-width="4" stroke-dasharray="${c === null ? '10 8' : '0'}"/><circle cy="-60" r="20" fill="${renk}"/><text y="-52" text-anchor="middle" fill="#fff" font-size="22" class="ttkb">${i + 1}</text>${c ? `<g transform="translate(0 6)">${kartSVG(c.t, sw - 12, 110, c.ok ? '#12b886' : renk).replace(/<rect[^>]*\/>/, '')}</g>` : ''}</g>`).join('') + (o.kar || '');
-    L.forEach((c, j) => { if (c.yer !== null) return; s += `<g class="kartT" data-j="${j}" data-x="${kx(j)}" data-y="${ky(j)}" transform="translate(${kx(j)} ${ky(j)})">${secili === j ? `<rect x="${-cw / 2 - 8}" y="${-ch / 2 - 8}" width="${cw + 16}" height="${ch + 16}" rx="20" fill="#ffe066"/>` : ''}${kartSVG(c.t, cw, ch, renk)}</g>`; });
+    let s = o.arka + `<line x1="${sx(0) - sw / 2}" y1="${sy + sh - 38}" x2="${sx(N - 1) + sw / 2}" y2="${sy + sh - 38}" stroke="${renk}" stroke-width="6" stroke-linecap="round"/><path d="M${sx(N - 1) + sw / 2} ${sy + sh - 50} l22 12 l-22 12 Z" fill="${renk}"/>` +
+      (o.uclar ? `<text x="${sx(0) - sw / 2}" y="${sy + sh - 6}" class="ttkb" font-size="24" fill="${renk}" stroke="#fff" stroke-width="6" paint-order="stroke">${esc(o.uclar[0])}</text><text x="${sx(N - 1) + sw / 2}" y="${sy + sh - 6}" text-anchor="end" class="ttkb" font-size="24" fill="${renk}" stroke="#fff" stroke-width="6" paint-order="stroke">${esc(o.uclar[1])}</text>` : '') +
+      yuva.map((c, i) => `<g class="yuvaT" data-i="${i}" transform="translate(${sx(i)} ${sy})" style="cursor:pointer"><rect x="${-sw / 2}" y="-60" width="${sw}" height="${sh}" rx="16" fill="#fffdf6" opacity="${c === null ? .55 : 1}" stroke="${c && c.ok ? '#12b886' : renk}" stroke-width="4" stroke-dasharray="${c === null ? '10 8' : '0'}"/><circle cy="-60" r="20" fill="${renk}"/><text y="-52" text-anchor="middle" fill="#fff" font-size="22" class="ttkb">${i + 1}</text>${c ? `<g transform="translate(0 6)">${kartSVG(c.t, sw - 12, sh - 20, c.ok ? '#12b886' : renk, c.r).replace(/<rect[^>]*\/>/, '')}</g>` : ''}</g>`).join('') + (o.kar || '');
+    L.forEach((c, j) => { if (c.yer !== null) return; s += `<g class="kartT" data-j="${j}" data-x="${kx(j)}" data-y="${ky(j)}" transform="translate(${kx(j)} ${ky(j)})">${secili === j ? `<rect x="${-cw / 2 - 8}" y="${-ch / 2 - 8}" width="${cw + 16}" height="${ch + 16}" rx="20" fill="#ffe066"/>` : ''}${kartSVG(c.t, cw, ch, renk, c.r)}</g>`; });
     sv.innerHTML = s;
     sv.querySelectorAll('.kartT').forEach(g => { const j = +g.dataset.j;
       surukle(g, { dokun: () => { secili = secili === j ? null : j; sTik(); ciz(); }, birak: (x, y) => { const i = yuva.findIndex((_, i) => icinde(x, y, [sx(i) - sw / 2, sy - 80, sx(i) + sw / 2, sy + 80])); if (i < 0 || yuva[i]) return false; koy(j, i); return true; } }); });
