@@ -1353,6 +1353,20 @@ const ALLL = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ'.split('');
 const lettersPool = () => ALLL;
 const pickBtn = (L, curL) => `<button data-l="${L}" class="${L===curL?'cur':''}${LEARNED.includes(L)?' lrn':''}">${L}${lower(L)}</button>`;
 const progBar = (n, k) => `<div class="prog">${Array.from({length:n}, (_,i) => `<i class="${i<k?'d':''}"></i>`).join('')}</div>`;
+// new-letter focus: about 70% of the rounds use words with the chosen letter (then the other new letters of its week); review words fill the rest
+function focusMix(pool, L, n, gw = x => x.w){
+  const wk = (W.find(w => letters(w).includes(L)) && letters(W.find(w => letters(w).includes(L)))) || [L];
+  const hasL = x => UP(gw(x)).includes(L), hasWk = x => wk.some(c => UP(gw(x)).includes(c));
+  const A = pool.filter(hasL), B = pool.filter(x => !hasL(x) && hasWk(x)), C = pool.filter(x => !hasWk(x));
+  const focus = A.length >= 4 ? A : [...A, ...B];
+  if (!focus.length) return rounds(pool, n);
+  const want = Math.min(Math.ceil(n * .7), focus.length * 2), F = [];
+  for (let r = 0; r < 2 && F.length < want; r++) for (const x of shuffle(focus)) { if (F.length >= want) break; if (r === 0 || !A.length || hasL(x)) F.push(x); }
+  const out = shuffle([...F, ...rounds(C.length ? C : focus, n - F.length)]);
+  for (let i = 1; i < out.length; i++) if (out[i] === out[i-1]) { const j = out.findIndex((y, k) => k > i && y !== out[i] && out[k-1] !== out[i] && (k + 1 >= out.length || out[k+1] !== out[i])); if (j > 0) [out[i], out[j]] = [out[j], out[i]]; }
+  const f = out.findIndex(hasL); if (f > 0) [out[0], out[f]] = [out[f], out[0]];
+  return out;
+}
 // fill a list of rounds from a small pool without the same item twice in a row
 function rounds(pool, n){ const out = []; while (out.length < n && pool.length) { const s = shuffle(pool); if (out.length && s[0] === out[out.length-1] && s.length > 1) s.push(s.shift()); out.push(...s); } return out.slice(0, n); }
 function modePick(title, nLearned, onPick, L, nL){
@@ -1429,10 +1443,9 @@ GAMES.hece = function(arg){
   let tm = null;
   const L = arg || SELL, K = KNOWN(L);
   const multi = ALLW2().filter(x => hecele(x.w).length >= 2 && hecele(x.w).length <= 4 && readableBy(x.w, K));
-  const withL = multi.filter(x => UP(x.w).includes(L));
-  const pool = (withL.length >= 3 ? withL : multi).sort((a,b) => !!b.e - !!a.e);
+  const pool = multi;
   if (!pool.length) { sb.innerHTML = `<p class="q">${L}${lower(L)} harfine kadar öğrendiğimiz harflerle henüz hece kuracak kelime yok.</p>`; setInstr('Bunun için birkaç harf daha öğrenmeliyiz.'); return {}; }
-  const list = rounds(pool, Math.min(10, Math.max(5, pool.length * 2)));
+  const list = focusMix(pool, L, Math.min(10, Math.max(5, pool.length * 2)));
   const sylPool = [...new Set(pool.flatMap(x => hecele(x.w)))];
   let k = 0;
   function play(){
@@ -1499,10 +1512,9 @@ GAMES.kelime = function(arg){
   let tm = null; const T2 = [];
   const L = arg || SELL, K = KNOWN(L);
   const pics = BANK.filter(x => x.w.length <= 8 && readableBy(x.w, K));
-  const withL = pics.filter(x => UP(x.w).includes(L));
-  const pool = withL.length >= 3 ? withL : pics;
+  const pool = pics;
   if (!pool.length) { sb.innerHTML = `<p class="q">${L}${lower(L)} harfine kadar öğrendiğimiz harflerle yazılabilen resimli kelime henüz yok. Hece Ustası'nı deneyebilirsin.</p>`; setInstr('Bunun için birkaç harf daha öğrenmeliyiz.'); return {}; }
-  const list = rounds(pool, Math.min(10, Math.max(5, pool.length * 2)));
+  const list = focusMix(pool, L, Math.min(10, Math.max(5, pool.length * 2)));
   const alpha = K.map(lower);
   let k = 0;
   function play(){
@@ -3854,7 +3866,7 @@ GAMES.resfebe = function(arg){
     celebrate(sb.querySelector('.rfSVG'), VW, VH, {title: `Seviye ${LVL} tamam!`, next: `Seviye ${LVL + 1}`, say: LVL < NLV ? `Harika! Seviye ${LVL} bitti. Şimdi Seviye ${LVL + 1} seni bekliyor.` : 'Harika! Bütün bilmeceleri çözdün.'},
       LVL < NLV ? () => start(LVL + 1) : null, () => { sWin(); exitCard('resfebe'); });
   }
-  function start(l){ LVL = l; k = 0; const pool = l === 1 ? P1 : P2; list = shuffle(pool).slice(0, Math.min(6, pool.length)); st.hintOn = false; play(); }
+  function start(l){ LVL = l; k = 0; const pool = l === 1 ? P1 : P2; const has = x => UP(x[0] + x[2]).includes(L0); list = [...shuffle(pool.filter(has)), ...shuffle(pool.filter(x => !has(x)))].slice(0, Math.min(6, pool.length)); list = shuffle(list); st.hintOn = false; play(); }
   function relayout(){
     if (!alive || st.go || !sb.querySelector('.rfSVG')) return;
     const t = TALL; layout(); if (t === TALL) return;

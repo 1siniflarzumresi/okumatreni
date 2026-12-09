@@ -466,7 +466,18 @@ function problem(){
   return '';
 }
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+// En yeni öğrenilen harfler (öğretim sırasına göre seçili son iki harf) öne çıkar: dizinin yaklaşık %70'i bu harfleri içerir, kalanı tekrar.
+const TEACH = [...'anetilokurımüsöydzçbgcşphvğfj'];
+const newest = () => TEACH.filter(l=>st.letters.has(l)).slice(-2);
+function noAdj(a){ for(let i=1;i<a.length;i++) if(a[i]===a[i-1]){ const j=a.findIndex((y,k)=>k>i && y!==a[i] && a[k-1]!==a[i] && (k+1>=a.length || a[k+1]!==a[i])); if(j>0) [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function cycle(pool, n){ const out=[]; while(out.length<n && pool.length) out.push(...shuffle(pool.slice())); return out.slice(0,n); }
 function makeSeq(pool, n){
+  const nw = newest(), hasNew = s => { const t = norm(s); return nw.some(l=>t.includes(l)); };
+  const A = pool.filter(hasNew), B = pool.filter(s=>!hasNew(s));
+  if(n < pool.length && A.length && B.length){
+    const nA = Math.min(Math.ceil(n*0.7), A.length*2);
+    return noAdj(shuffle([...cycle(A, nA), ...cycle(B, n-nA)]));
+  }
   const seq=[];
   while(seq.length<n){
     const b = shuffle(pool.slice());
