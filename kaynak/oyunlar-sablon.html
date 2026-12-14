@@ -4212,7 +4212,8 @@ GAMES.cumle = function(arg){
   const LEN = [3, 4, 5].filter(n => POOL.filter(s => nW(s) === n).length >= (n === 3 ? 3 : 4));
   if (!LEN.length) { sb.innerHTML = `<p class="q">Cümle Kur için birkaç harf daha öğrenmeliyiz.</p>`; setInstr('Cümle Kur için birkaç harf daha öğrenmeliyiz.'); return {}; }
   const PAL = [['#FFD9DC', '#E59AA2'], ['#FFF0B8', '#D9B85A'], ['#D6F2D2', '#8DC489'], ['#D6E7FF', '#8DAEDD'], ['#EADFFF', '#AE97DC']];
-  const NAV = '#1E2464', GREEN = '#2E9256', RED = '#E3051B', FS = 42, CH = 74, GAP = 18, RH = 128, TXT = 'style="font-family:TTKB,Lexend,sans-serif;font-weight:700"';
+  // TTKB: lower case reaches .41 of the font size, capitals and tall letters .73 → dashed line and top line
+  const NAV = '#1E2464', GREEN = '#2E9256', RED = '#E3051B', FS = 56, CH = 96, BL = 66, XH = Math.round(.41 * FS), CAP = Math.round(.73 * FS), GAP = 18, RH = 132, TXT = 'style="font-family:TTKB,Lexend,sans-serif;font-weight:700"';
   const NS = 'http://www.w3.org/2000/svg';
   let alive = true, tm = null, LVL = 1, k = 0, list = [], VW = 1000, VH = 600, TALL = false, M = 40, SW = 200;
   const st = {busy: true, sent: '', words: [], cards: [], slots: [], wrong: 0, drag: null, hl: -1};
@@ -4225,7 +4226,7 @@ GAMES.cumle = function(arg){
     TALL = stage.clientHeight / Math.max(1, stage.clientWidth) > 1.05;
     VW = TALL ? 640 : 1000; M = TALL ? 22 : 40;
     const C = st.cards, avail = VW - 2 * M - 20;
-    C.forEach(c => c.w = Math.max(100, Math.round(meas(c.t) + 46)));
+    C.forEach(c => c.w = Math.max(110, Math.round(meas(c.t) + 48)));
     // tray: shuffled cards in rows, each row centred
     const rows = [[]]; let x = 0;
     C.forEach(c => { if (rows[rows.length - 1].length && x + c.w > avail) { rows.push([]); x = 0; } rows[rows.length - 1].push(c); x += c.w + GAP; });
@@ -4237,11 +4238,11 @@ GAMES.cumle = function(arg){
     const n = C.length, per0 = Math.max(1, Math.floor((avail + GAP) / (SW + GAP))), nr = Math.ceil(n / per0), per = Math.ceil(n / nr);
     const nbT = trayB + 26;
     st.slots.forEach((s, i) => { const r = Math.floor(i / per), inRow = Math.min(per, n - r * per), j = i - r * per;
-      s.cx = VW / 2 + (j - (inRow - 1) / 2) * (SW + GAP); s.base = nbT + r * RH + 88; });
+      s.cx = VW / 2 + (j - (inRow - 1) / 2) * (SW + GAP); s.base = nbT + r * RH + 16 + BL; });
     st.nb = {y: nbT, h: nr * RH + 12, rows: nr};
     VH = nbT + st.nb.h + 74;
   }
-  const slotTop = s => s.base - 52;
+  const slotTop = s => s.base - BL;
   const place = c => c.slot >= 0 ? [st.slots[c.slot].cx, slotTop(st.slots[c.slot])] : [c.hx, c.hy];
   /* ---- drawing ---- */
   function back(){
@@ -4249,23 +4250,23 @@ GAMES.cumle = function(arg){
     let s = `<defs><pattern id="ckDot" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="2.4" fill="#F2C14E" opacity=".35"/></pattern></defs>
       <rect width="${VW}" height="${VH}" fill="#FFF6DF"/><rect width="${VW}" height="${y - 6}" fill="url(#ckDot)"/>
       <rect x="${x0}" y="${y}" width="${x1 - x0}" height="${h}" rx="18" fill="#FFFFFF" stroke="#E9D7A6" stroke-width="3"/>`;
-    for (let r = 0; r < rows; r++) { const b = y + r * RH + 88, lx0 = x0 + 16, lx1 = x1 - 16;
-      s += `<line x1="${lx0}" y1="${b - 56}" x2="${lx1}" y2="${b - 56}" stroke="#8FB0E6" stroke-width="2.5"/>
-        <line x1="${lx0}" y1="${b - 24}" x2="${lx1}" y2="${b - 24}" stroke="#A9BEE3" stroke-width="2" stroke-dasharray="10 8"/>
+    for (let r = 0; r < rows; r++) { const b = y + r * RH + 16 + BL, lx0 = x0 + 16, lx1 = x1 - 16;
+      s += `<line x1="${lx0}" y1="${b - CAP}" x2="${lx1}" y2="${b - CAP}" stroke="#7FA3E0" stroke-width="2.5"/>
+        <line x1="${lx0}" y1="${b - XH}" x2="${lx1}" y2="${b - XH}" stroke="#93AEDD" stroke-width="2" stroke-dasharray="10 8"/>
         <line x1="${lx0}" y1="${b}" x2="${lx1}" y2="${b}" stroke="#E36A6A" stroke-width="3"/>`; }
     return s;
   }
   function slotsSVG(){
     return st.slots.map((s, i) => { const hl = st.hl === i;
-      return `<rect class="ckslot" x="${s.cx - SW / 2}" y="${slotTop(s) - 7}" width="${SW}" height="${CH + 14}" rx="18" fill="${hl ? '#FFF1DB' : '#F4F7FF'}" fill-opacity="${hl ? 1 : .55}" stroke="${hl ? '#F08C00' : '#9AA9CE'}" stroke-width="${hl ? 4 : 3}" stroke-dasharray="10 8"/>`; }).join('')
+      return `<rect class="ckslot" x="${s.cx - SW / 2}" y="${slotTop(s) - 7}" width="${SW}" height="${CH + 14}" rx="18" fill="#FFE2B8" fill-opacity="${hl ? .45 : 0}" stroke="${hl ? '#F08C00' : '#9AA9CE'}" stroke-width="${hl ? 4 : 3}" stroke-dasharray="10 8"/>`; }).join('')
       + st.cards.map(c => c.slot >= 0 || (st.drag && st.drag.c === c) ? `<rect class="ckslot" x="${c.hx - c.w / 2}" y="${c.hy}" width="${c.w}" height="${CH}" rx="16" fill="none" stroke="#E2CF9E" stroke-width="2.5" stroke-dasharray="8 7"/>` : '').join('');
   }
   function cardSVG(c){
-    const [f, s] = c.ok ? ['#E3F6E7', GREEN] : c.bad ? ['#FFE3E3', RED] : PAL[c.col], w = c.w, lift = st.drag && st.drag.c === c && st.drag.moved;
+    const [f, s] = c.ok ? ['#E3F6E7', GREEN] : c.bad ? ['#FFE3E3', RED] : PAL[c.col], w = c.w, lift = st.drag && st.drag.c === c && st.drag.moved, on = c.slot >= 0 && !lift && !c.anim;
     return `<g data-c="${c.n}" transform="translate(${c.x + (c.sx || 0)} ${c.y})${lift ? ' scale(1.06)' : ''}" style="cursor:${c.ok ? 'default' : 'grab'}">
-      <g class="ckbox"><rect x="${-w / 2}" y="5" width="${w}" height="${CH}" rx="16" fill="${s}" opacity="${lift ? .3 : .45}"/>
-      <rect x="${-w / 2}" y="0" width="${w}" height="${CH}" rx="16" fill="${f}" stroke="${s}" stroke-width="3"/></g>
-      <text x="0" y="${CH / 2 + FS * .36}" text-anchor="middle" font-size="${FS}" fill="${c.ok ? '#17633A' : c.bad ? '#A4000F' : NAV}" ${TXT}>${esc(c.t)}</text></g>`;
+      <g class="ckbox">${on ? '' : `<rect x="${-w / 2}" y="5" width="${w}" height="${CH}" rx="16" fill="${s}" opacity="${lift ? .3 : .45}"/>`}
+      <rect x="${-w / 2}" y="0" width="${w}" height="${CH}" rx="16" fill="${f}" fill-opacity="${on ? .3 : 1}" stroke="${s}" stroke-width="3"/></g>
+      <text x="0" y="${BL}" text-anchor="middle" font-size="${FS}" fill="${c.ok ? '#17633A' : c.bad ? '#A4000F' : NAV}" ${TXT}>${esc(c.t)}</text></g>`;
   }
   function draw(){
     const a = document.getElementById('ckS'), b = document.getElementById('ckC'); if (!a || !b) return;
