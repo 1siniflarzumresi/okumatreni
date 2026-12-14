@@ -4375,7 +4375,8 @@ GAMES.cumle = function(arg){
   }
   function start(l){
     LVL = l; k = 0; const n = LEN[l - 1], P = POOL.filter(s => nW(s) === n), N = n === 5 ? 5 : 6;
-    list = shuffle([...shuffle(P.filter(has)), ...shuffle(P.filter(s => !has(s)))].slice(0, N));
+    const sel = s => UP(s).includes(L0);   // the selected letter first, then the week's other new letters, then revision
+    list = shuffle([...shuffle(P.filter(sel)), ...shuffle(P.filter(s => !sel(s) && has(s))), ...shuffle(P.filter(s => !has(s)))].slice(0, N));
     play();
   }
   const onResize = () => { clearTimeout(onResize.t); onResize.t = setTimeout(() => { if (!alive || !sb.querySelector('.ckSVG') || st.drag) return; const t = TALL; layout(); if (t !== TALL) render(); }, 250); };
