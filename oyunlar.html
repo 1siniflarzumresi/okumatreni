@@ -356,6 +356,10 @@ a.game{text-decoration:none}
 .kulewrap #fb:empty{display:none}
 .oycum{font-size:clamp(30px,4.2vw,46px);font-weight:700;color:#1E2464;background:#FFFFFF;border:3px solid #1E2464;border-radius:18px;padding:8px 22px;margin:0 auto 10px;text-align:center;max-width:96%;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .oycum:empty{display:none}
+.ckSVG{touch-action:none;user-select:none;-webkit-user-select:none}
+.ckSVG .ckbox,.ckSVG .ckslot{transition:opacity .7s}
+.ckyaz .ckbox,.ckyaz .ckslot{opacity:0}
+.kulewrap.ckwrap #fb,.kulewrap.ckwrap #fb:empty{position:static;display:block;transform:none;width:auto;max-width:none;margin:8px auto 0;min-height:52px;background:none;box-shadow:none;text-align:center}
 .oyit.sel{filter:drop-shadow(0 0 6px #E3051B) drop-shadow(0 0 2px #E3051B)}
 .oySVG,.syrSVG{touch-action:none;user-select:none;-webkit-user-select:none}
 @media (max-height:520px){.stage-bar{padding-top:4px;padding-bottom:4px}.stage-bar h2{display:none}.instr{margin-top:4px}.instr p{font-size:15px}}
@@ -645,6 +649,9 @@ footer .wrap{display:flex;flex-direction:column;gap:4px}
         <button class="game g6" data-game="okuyap"><span class="tag">Okuduğunu anlama</span>
           <div class="art"></div>
           <div><h3>Oku ve Yap</h3><p>Cümleyi oku, ne diyorsa onu yap.</p></div></button>
+        <button class="game g2" data-game="cumle"><span class="tag">Cümle kurma</span>
+          <div class="art"></div>
+          <div><h3>Cümle Kur</h3><p>Kelimeleri sırala, cümleyi kur.</p></div></button>
         <button class="game g4" data-game="balon"><span class="tag">Harf avı</span>
           <div class="art">🎈<span style="font-size:34px">🎈🎈</span></div>
           <div><h3>Harf Balonları</h3><p>Öğrendiğin harfleri balonlarda yakala.</p></div></button>
@@ -1152,7 +1159,7 @@ const STRATS = [
 ];
 const FILTERS = [['all','Hepsi'],['on','Ön değerlendirme'],['grup','Grup çalışması'],['yan','Yansıtma'],['oyun','Sitede oyunu var']];
 let FIL = 'all';
-const GNAME = {okuyap:'Oku ve Yap',sayiyeri:'Sayının Yeri',resfebe:'Resfebe',havuz:'Havuz',kule:'Küp Kuleleri',ciftlik:'Çiftlik Kamyonu',tablo:'Otopark',dogru:'Sayı Doğrusu',agir:'Hangisi Ağır?',sira:'Sıra Kimde?',ritim:'Ritmik Sayma',oruntu:'Örüntü',tahmin:'Tahmin Et',islem:'Ne Oldu?',terazi:'Terazi',ev:'Sayı Evleri',market:'Market',ikiz:'İkizini Bul',olc:'Ölç Bakalım',sekil:'Şekil Avı',veri:'Veri Dedektifi',ilk:'İlk Harf',kelime:'Kelime Kur',hafiza:'Harf Hafızası',iz:'Harf İzi',sepet:'Ses Sepeti',hece:'Hece Ustası',balon:'Harf Balonları',goster:'Sayıyı Göster',kac:'Kaç Tane?',tren:'Sayı Treni',cokaz:'Hangisi Çok?',yon:'Yön Bul'};
+const GNAME = {cumle:'Cümle Kur',okuyap:'Oku ve Yap',sayiyeri:'Sayının Yeri',resfebe:'Resfebe',havuz:'Havuz',kule:'Küp Kuleleri',ciftlik:'Çiftlik Kamyonu',tablo:'Otopark',dogru:'Sayı Doğrusu',agir:'Hangisi Ağır?',sira:'Sıra Kimde?',ritim:'Ritmik Sayma',oruntu:'Örüntü',tahmin:'Tahmin Et',islem:'Ne Oldu?',terazi:'Terazi',ev:'Sayı Evleri',market:'Market',ikiz:'İkizini Bul',olc:'Ölç Bakalım',sekil:'Şekil Avı',veri:'Veri Dedektifi',ilk:'İlk Harf',kelime:'Kelime Kur',hafiza:'Harf Hafızası',iz:'Harf İzi',sepet:'Ses Sepeti',hece:'Hece Ustası',balon:'Harf Balonları',goster:'Sayıyı Göster',kac:'Kaç Tane?',tren:'Sayı Treni',cokaz:'Hangisi Çok?',yon:'Yön Bul'};
 function drawStrats(){
   document.getElementById('filters').innerHTML = FILTERS.map(([k,t]) => `<button data-f="${k}" aria-pressed="${k===FIL}">${t}</button>`).join('');
   const list = STRATS.filter(s => FIL==='all' || (FIL==='oyun' ? s.g : s.f.includes(FIL)));
@@ -1256,6 +1263,7 @@ sb.addEventListener('click', e => { const s = e.target.closest('[data-say]'); if
 
 /* exit card */
 const EXIT = {
+  cumle:['Kelimeleri sıraya koyup cümle kurabilirim.','Cümle büyük harfle başlar, noktayla biter.','Kurduğum cümleyi okuyabilirim.'],
   okuyap:['Cümleyi okuyunca ne yapacağımı anlarım.','Üstüne, altına, arasına sözcüklerini ayırt ederim.','Okuduğumu dikkatle yaparım.'],
   sayiyeri:['Bir sayının yerini uçlardaki sayılara bakarak bulabilirim.','Ortadaki sayı iki ucun tam arasındadır.','Tahminlerim gittikçe yaklaşıyor.'],
   tablo:['Sayıların tablodaki yerini bulabilirim.','Tabloda bir sayının karşısındakini bulabilirim.','Ritmik sayınca tabloda örüntü oluşur.'],
@@ -4164,6 +4172,230 @@ GAMES.sayiyeri = function(){
   levelPick('sayiyeri', [['Sıfırdan ona', pic(10)], ['Sıfırdan yirmiye', pic(20)], ['Kuş nerede?', pic(20, '?')]], l => start(l));
   return { stop(){ alive = false; clearTimeout(tm); }, st };
 };
+/* ---------- Cümle Kur: the words of a sentence lie on the table as coloured cards; the child drags them onto the notebook line
+   in the right order. The capital letter shows the first word, the full stop the last one. Only taught letters (the bank is
+   filtered by KNOWN). Right: the cards turn green, melt into writing on the line and the robot reads the sentence.
+   Wrong: the cards in the wrong place turn red, shake and go back; the ones in the right place stay green. ---------- */
+const CK = [
+  "Tan, nane tat.", "Anne, eti tat.", "Nine, nane tat.", "Ata, nane tat.", "Tan, annene inan.", "Anne, nane at.", "Ela, lale al.", "Ali, lale al.",
+  "Nil, nane al.", "Lina, tel al.", "Anne, lale al.", "Nalan, eti al.", "Ela, annene anlat.", "Ali, ileri atla.", "Anne, elli lale al.",
+  "Ela, lila lale al.", "Nalan, elli nane al.", "Lina, tane tane anlat.", "Ali, annene lale al.", "Anne, elli tane lale al.", "Onat, olta al.",
+  "Ela, not al.", "Lale, ona inan.", "Nalan, otele in.", "Ali, ot al.", "Onat, on lale al.", "Ela, on tel al.", "Ali, ona lale al.", "Anne, ona tel al.",
+  "Ela, on tane nane al.", "Onat, on tane lale al.", "Ali, kek al.", "Utku, kutu tut.", "Tuna, kukla tut.", "Okan, kek tat.", "Ekin, kola al.",
+  "Kenan, notu oku.", "Kaan, kilit tak.", "Ela, kekik kokla.", "Utku, okula koş.", "Anne, iki kek al.", "Kaan, iki kola al.", "Ela, kokulu lale al.",
+  "Tuna, tek kukla al.", "Utku, iki kutu al.", "Okan, ilk notu oku.", "Kaan, on iki kek al.", "Tekin, iki tane kek al.", "Utku, iki tane kutu al.",
+  "Ekin, on iki kalem al.", "Eren kart alır.", "Tarık turta alır.", "Nur kek alır.", "Okan karne alır.", "Kaan erken kalkar.", "Ela ileri atlar.",
+  "Irmak kola alır.", "Tren erken kalkar.", "Arı nektar arar.", "Eren iki turta alır.", "Tarık on kart alır.", "Nur tatlı turta alır.",
+  "Ali iri erik alır.", "Eren tatlı erik alır.", "Okan kırk kart alır.", "Eren iki tane turta alır.", "Tarık on iki kart alır.",
+  "Ali iki tane erik alır.", "Nur annesine tatlı turta alır.", "Mert elma alır.", "Melek mum alır.", "Kerem kalem alır.", "Emel limon alır.",
+  "Murat kalem tutar.", "Annem tarak alır.", "Mine maket alır.", "Kerem kırmızı kalem alır.", "Emel iki limon alır.", "Melek mor mum alır.",
+  "Annem tatlı armut alır.", "Tamer kalın kalem alır.", "Mert kırmızı elma alır.", "Annem iki tane limon alır.", "Kerem on iki kalem alır.",
+  "Kerem kırmızı kalem alır mı?", "Mert iki tane elma alır.", "Selin süt ister.", "Ömer saat sorar.", "Sinan simit alır.", "Sema masal okur.",
+  "Selim su ister.", "Sema öykü okur.", "Mert tost ister.", "Sinan iki simit alır.", "Selin ılık süt ister.", "Ömer kırmızı saat ister.",
+  "Ömür sarı kalem ister.", "Selin sarı etek ister.", "Ömer sıcak simit ister.", "Sinan iki simit ister mi?", "Selin ılık süt ister mi?",
+  "Selin annesine iki simit alır.", "Ozan masal okudu.", "Ada elma aldı.", "Deniz yazı yazdı.", "Yaren yemek yedi.", "Duru dondurma yedi.",
+  "Kuzu ot yedi.", "Deniz kumda oynadı.", "Ada denizde yüzdü.", "Ömer dondurma yedi.", "Kedi yatakta uyudu.", "Ozan kırmızı elma yedi.",
+  "Duru iki dondurma yedi.", "Yaren sarı muz aldı.", "Deniz uzun yazı yazdı.", "Minik kuzu ot yedi.", "Dedem taze erik aldı.", "Ozan uzun masal okudu.",
+  "Yaren iki armut yedi.", "Minik kuzu taze ot yedi.", "Duru iki tane dondurma yedi.", "Ozan dedesine uzun masal okudu.", "Dedem iki tane muz aldı.",
+  "Deniz annesine uzun mektup yazdı.", "Ada balon aldı.", "Balıklar denizde yüzüyor.", "Bebek süt içti.", "Gizem gemi gördü.", "Çiçek çok güzel.",
+  "Bora bisiklet sürdü.", "Gül çiçek açtı.", "Gizem gitar çaldı.", "Bülbül güzel öttü.", "Begüm çorba içti.", "Kedi balık yedi.",
+  "Çocuklar okulda oynadı.", "Ada kırmızı balon aldı.", "Bebek ılık süt içti.", "Gizem büyük gemi gördü.", "Bu çiçek çok güzel.",
+  "Bora yeni bisiklet aldı.", "Kedi küçük balık yedi.", "Begüm sıcak çorba içti.", "Bu bebek çok tatlı.", "Küçük kedi ılık süt içti.",
+  "Gizem denizde büyük gemi gördü.", "Bu kırmızı balon çok güzel.", "Bora okula bisikletle gitti.", "Cem cam sildi.", "Şule şeker aldı.",
+  "Can şarkı söyledi.", "Ece şemsiye aldı.", "Ayşe çiçek suladı.", "Ece şiir okudu.", "Kuşlar şarkı söyledi.", "Cansu süt içti.",
+  "Cem kirli camı sildi.", "Şule iki şeker aldı.", "Can güzel şarkı söyledi.", "Ece sarı şemsiye aldı.", "Güneş bugün çok sıcak.",
+  "Ayşe kırmızı çiçek suladı.", "Şirin kedi uyudu.", "Can okulda güzel şarkı söyledi.", "Şirin kedi ılık süt içti.", "Ayşe annesine çiçek demeti aldı.",
+  "Cem kirli camı özenle sildi.", "Pelin pasta yedi.", "Hasan top attı.", "Ahmet kitap okudu.", "Pelin hediye aldı.", "Hilal resim yaptı.",
+  "Hande piyano çaldı.", "Hakan pilav yedi.", "Horoz sabah öttü.", "Pelin parkta oynadı.", "Pelin çikolatalı pasta yedi.", "Hilal güzel resim yaptı.",
+  "Pelin pembe elbise giydi.", "Ahmet ilginç kitap okudu.", "Hakan sıcak pilav yedi.", "Hasan büyük top aldı.", "Pelin annesine güzel hediye aldı.",
+  "Hilal okulda güzel resim yaptı.", "Hande her akşam piyano çalar.", "Hasan parkta kocaman top attı.", "Fatih fil gördü.", "Vedat eve gitti.",
+  "Jale jöle yedi.", "Ağaç yaprak döktü.", "Filiz fidan dikti.", "Fare peynir yedi.", "Tavşan havuç yedi.", "Elif mektup yazdı.",
+  "Fırıncı ekmek pişirdi.", "Fatih büyük fil gördü.", "Jale kırmızı jöle yedi.", "Ağaç sarı yaprak döktü.", "Tavşan turuncu havuç yedi.",
+  "Filiz küçük fidan dikti.", "Ufuk mavi uçurtma uçurdu.", "Fırıncı sıcak ekmek pişirdi.", "Fatih hayvanat bahçesinde fil gördü.",
+  "Tavşan bahçede turuncu havuç yedi.", "Ağaç sonbaharda sarı yaprak döktü.", "Ufuk parkta mavi uçurtma uçurdu.", "Jale annesine çilekli jöle yaptı."
+];
+GAMES.cumle = function(arg){
+  const L0 = arg || SELL, K = KNOWN(L0), can = s => [...UP(s)].filter(c => /[A-ZÇĞİÖŞÜ]/.test(c)).every(c => K.includes(c));
+  const wk = W.find(w => letters(w).includes(L0)), NEW = wk ? letters(wk) : [L0], has = s => NEW.some(c => UP(s).includes(c));
+  const nW = s => s.split(' ').length, POOL = CK.filter(can);
+  const LEN = [3, 4, 5].filter(n => POOL.filter(s => nW(s) === n).length >= (n === 3 ? 3 : 4));
+  if (!LEN.length) { sb.innerHTML = `<p class="q">Cümle Kur için birkaç harf daha öğrenmeliyiz.</p>`; setInstr('Cümle Kur için birkaç harf daha öğrenmeliyiz.'); return {}; }
+  const PAL = [['#FFD9DC', '#E59AA2'], ['#FFF0B8', '#D9B85A'], ['#D6F2D2', '#8DC489'], ['#D6E7FF', '#8DAEDD'], ['#EADFFF', '#AE97DC']];
+  const NAV = '#1E2464', GREEN = '#2E9256', RED = '#E3051B', FS = 42, CH = 74, GAP = 18, RH = 128, TXT = 'style="font-family:TTKB,Lexend,sans-serif;font-weight:700"';
+  const NS = 'http://www.w3.org/2000/svg';
+  let alive = true, tm = null, LVL = 1, k = 0, list = [], VW = 1000, VH = 600, TALL = false, M = 40, SW = 200;
+  const st = {busy: true, sent: '', words: [], cards: [], slots: [], wrong: 0, drag: null, hl: -1};
+  // text width with the real font
+  const ms = document.createElementNS(NS, 'svg'); ms.setAttribute('style', 'position:absolute;left:-9999px;top:0;width:10px;height:10px');
+  ms.innerHTML = `<text font-size="${FS}" ${TXT}></text>`; document.body.appendChild(ms);
+  const meas = w => { const t = ms.firstChild; t.textContent = w; let n = 0; try { n = t.getComputedTextLength(); } catch(e){} return n > 0 ? n : w.length * FS * .52; };
+  /* ---- layout: everything is computed from the state, so a resize only redraws ---- */
+  function layout(){
+    TALL = stage.clientHeight / Math.max(1, stage.clientWidth) > 1.05;
+    VW = TALL ? 640 : 1000; M = TALL ? 22 : 40;
+    const C = st.cards, avail = VW - 2 * M - 20;
+    C.forEach(c => c.w = Math.max(100, Math.round(meas(c.t) + 46)));
+    // tray: shuffled cards in rows, each row centred
+    const rows = [[]]; let x = 0;
+    C.forEach(c => { if (rows[rows.length - 1].length && x + c.w > avail) { rows.push([]); x = 0; } rows[rows.length - 1].push(c); x += c.w + GAP; });
+    rows.forEach((r, ri) => { const tw = r.reduce((s, c) => s + c.w, 0) + GAP * (r.length - 1); let cx = VW / 2 - tw / 2;
+      r.forEach(c => { c.hx = cx + c.w / 2; c.hy = 34 + ri * (CH + 22); cx += c.w + GAP; }); });
+    const trayB = 34 + rows.length * (CH + 22) - 22 + 24;
+    // notebook: equal slots (their width must not tell which word goes where), rows balanced
+    SW = Math.max(...C.map(c => c.w)) + 14;
+    const n = C.length, per0 = Math.max(1, Math.floor((avail + GAP) / (SW + GAP))), nr = Math.ceil(n / per0), per = Math.ceil(n / nr);
+    const nbT = trayB + 26;
+    st.slots.forEach((s, i) => { const r = Math.floor(i / per), inRow = Math.min(per, n - r * per), j = i - r * per;
+      s.cx = VW / 2 + (j - (inRow - 1) / 2) * (SW + GAP); s.base = nbT + r * RH + 88; });
+    st.nb = {y: nbT, h: nr * RH + 12, rows: nr};
+    VH = nbT + st.nb.h + 74;
+  }
+  const slotTop = s => s.base - 52;
+  const place = c => c.slot >= 0 ? [st.slots[c.slot].cx, slotTop(st.slots[c.slot])] : [c.hx, c.hy];
+  /* ---- drawing ---- */
+  function back(){
+    const {y, h, rows} = st.nb, x0 = M, x1 = VW - M;
+    let s = `<defs><pattern id="ckDot" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="2.4" fill="#F2C14E" opacity=".35"/></pattern></defs>
+      <rect width="${VW}" height="${VH}" fill="#FFF6DF"/><rect width="${VW}" height="${y - 6}" fill="url(#ckDot)"/>
+      <rect x="${x0}" y="${y}" width="${x1 - x0}" height="${h}" rx="18" fill="#FFFFFF" stroke="#E9D7A6" stroke-width="3"/>`;
+    for (let r = 0; r < rows; r++) { const b = y + r * RH + 88, lx0 = x0 + 16, lx1 = x1 - 16;
+      s += `<line x1="${lx0}" y1="${b - 56}" x2="${lx1}" y2="${b - 56}" stroke="#8FB0E6" stroke-width="2.5"/>
+        <line x1="${lx0}" y1="${b - 24}" x2="${lx1}" y2="${b - 24}" stroke="#A9BEE3" stroke-width="2" stroke-dasharray="10 8"/>
+        <line x1="${lx0}" y1="${b}" x2="${lx1}" y2="${b}" stroke="#E36A6A" stroke-width="3"/>`; }
+    return s;
+  }
+  function slotsSVG(){
+    return st.slots.map((s, i) => { const hl = st.hl === i;
+      return `<rect class="ckslot" x="${s.cx - SW / 2}" y="${slotTop(s) - 7}" width="${SW}" height="${CH + 14}" rx="18" fill="${hl ? '#FFF1DB' : '#F4F7FF'}" fill-opacity="${hl ? 1 : .55}" stroke="${hl ? '#F08C00' : '#9AA9CE'}" stroke-width="${hl ? 4 : 3}" stroke-dasharray="10 8"/>`; }).join('')
+      + st.cards.map(c => c.slot >= 0 || (st.drag && st.drag.c === c) ? `<rect class="ckslot" x="${c.hx - c.w / 2}" y="${c.hy}" width="${c.w}" height="${CH}" rx="16" fill="none" stroke="#E2CF9E" stroke-width="2.5" stroke-dasharray="8 7"/>` : '').join('');
+  }
+  function cardSVG(c){
+    const [f, s] = c.ok ? ['#E3F6E7', GREEN] : c.bad ? ['#FFE3E3', RED] : PAL[c.col], w = c.w, lift = st.drag && st.drag.c === c && st.drag.moved;
+    return `<g data-c="${c.n}" transform="translate(${c.x + (c.sx || 0)} ${c.y})${lift ? ' scale(1.06)' : ''}" style="cursor:${c.ok ? 'default' : 'grab'}">
+      <g class="ckbox"><rect x="${-w / 2}" y="5" width="${w}" height="${CH}" rx="16" fill="${s}" opacity="${lift ? .3 : .45}"/>
+      <rect x="${-w / 2}" y="0" width="${w}" height="${CH}" rx="16" fill="${f}" stroke="${s}" stroke-width="3"/></g>
+      <text x="0" y="${CH / 2 + FS * .36}" text-anchor="middle" font-size="${FS}" fill="${c.ok ? '#17633A' : c.bad ? '#A4000F' : NAV}" ${TXT}>${esc(c.t)}</text></g>`;
+  }
+  function draw(){
+    const a = document.getElementById('ckS'), b = document.getElementById('ckC'); if (!a || !b) return;
+    a.innerHTML = slotsSVG();
+    const d = st.drag && st.drag.moved ? st.drag.c : null;
+    b.innerHTML = st.cards.filter(c => c !== d).map(cardSVG).join('') + (d ? cardSVG(d) : '');
+  }
+  function render(){
+    layout();
+    st.cards.forEach(c => { if (!c.anim) [c.x, c.y] = place(c); });
+    sb.innerHTML = `${progBar(list.length, k)}<div class="kulewrap ckwrap"><svg viewBox="0 0 ${VW} ${VH}" class="kuleSVG ckSVG" role="img" aria-label="Kelime kartları ve yazı defteri">
+      ${back()}<g id="ckS"></g><g id="ckC"></g><g id="krev"></g></svg><div class="feedback" id="fb"></div></div>`;
+    draw(); bind();
+  }
+  /* ---- moving cards ---- */
+  function fly(c, done){
+    const [tx, ty] = place(c), x0 = c.x, y0 = c.y; c.anim = true;
+    tween(230, t => { c.x = x0 + (tx - x0) * ease(t); c.y = y0 + (ty - y0) * ease(t); draw(); }, () => { c.anim = false; c.x = tx; c.y = ty; draw(); if (done) done(); }, () => alive);
+  }
+  const free = () => st.slots.findIndex(s => !s.c);
+  function put(c, i){            // card c into slot i (or home when i < 0); a card already there makes room
+    const old = c.slot; if (old >= 0) st.slots[old].c = null;
+    if (i >= 0) { const o = st.slots[i].c;
+      if (o && o !== c) { if (old >= 0) { o.slot = old; st.slots[old].c = o; } else o.slot = -1; fly(o); }
+      st.slots[i].c = c; }
+    c.slot = i; sPop(); fly(c, after);
+  }
+  function after(){ if (st.busy || free() >= 0) return; st.busy = true; tm = setTimeout(check, 260); }
+  function check(){
+    if (!alive) return;
+    const got = st.slots.map(s => s.c.t), line = got.join(' ');
+    if (line === st.sent || (CK.includes(line) && can(line))) return win(line);
+    st.wrong++; sBad(); try { navigator.vibrate && navigator.vibrate([90, 50, 90]); } catch(e){}
+    const bad = [];
+    st.slots.forEach((s, i) => { if (s.c.t === st.words[i]) s.c.ok = true; else { s.c.bad = true; bad.push(s.c); } });
+    const last = st.words[st.words.length - 1];
+    if (st.wrong >= 2) { FB('Birlikte okuyalım.'); sayAfter(st.sent); }
+    else FB(got[0] !== st.words[0] ? 'Cümle büyük harfle başlar. Büyük harfle başlayan kelimeyi bul.'
+      : got[got.length - 1] !== last ? (last.endsWith('?') ? 'Soru işareti olan kelime en sona gelir.' : 'Noktası olan kelime en sona gelir.')
+      : 'Kelimeleri bir daha oku. Cümle anlamlı olsun.');
+    tween(520, t => { bad.forEach(c => c.sx = Math.sin(t * Math.PI * 7) * 11 * (1 - t)); draw(); }, () => {
+      setTimeout(() => { if (!alive) return; bad.forEach(c => { c.sx = 0; c.bad = false; st.slots[c.slot].c = null; c.slot = -1; fly(c); }); st.busy = false; }, 380);
+    }, () => alive);
+  }
+  function win(line){
+    st.cards.forEach(c => { c.ok = true; c.bad = false; }); draw(); sOk();
+    const svg = sb.querySelector('.ckSVG');
+    setTimeout(() => { if (!alive) return; svg.classList.add('ckyaz');
+      // a few sparkles over the line
+      const g = document.getElementById('krev'), sp = st.slots.map(s => [s.cx, slotTop(s) - 10]);
+      tween(900, t => { g.innerHTML = sp.map(([x, y], i) => `<text x="${x + Math.cos(i * 2.1) * 30 * t}" y="${y - 40 * t}" text-anchor="middle" font-size="${26 + 10 * t}" fill="#F9C74F" stroke="#B5862B" stroke-width="1" opacity="${1 - t}">★</text>`).join(''); }, () => { g.innerHTML = ''; }, () => alive);
+    }, 350);
+    FB('Aferin!', true); sayAfter(line);
+    k++; tm = afterSay(play, 1500);
+  }
+  /* ---- pointer: drag a card, or tap it (tray → first empty place, line → back to the tray) ---- */
+  function bind(){
+    const svg = sb.querySelector('.ckSVG');
+    const slotAt = (x, y) => st.slots.findIndex(s => Math.abs(x - s.cx) < SW / 2 + 12 && y > slotTop(s) - 40 && y < s.base + 50);
+    svg.onpointerdown = e => {
+      if (st.busy || st.drag) return; const g = e.target.closest('[data-c]'); if (!g) return;
+      const c = st.cards[+g.dataset.c]; if (c.ok || c.anim) return;
+      const [x, y] = otPt(svg, e, VW); e.preventDefault();
+      st.drag = {c, dx: c.x - x, dy: c.y - y, x0: x, y0: y, moved: false, id: e.pointerId};
+      try { svg.setPointerCapture(e.pointerId); } catch(_){}
+    };
+    svg.onpointermove = e => { const d = st.drag; if (!d || e.pointerId !== d.id) return; const [x, y] = otPt(svg, e, VW);
+      if (!d.moved && Math.hypot(x - d.x0, y - d.y0) > 8) d.moved = true;
+      if (!d.moved) return;
+      d.c.x = x + d.dx; d.c.y = y + d.dy; const h = slotAt(x, y); if (h !== st.hl) st.hl = h; draw(); };
+    const up = e => { const d = st.drag; if (!d || e.pointerId !== d.id) return; st.drag = null; st.hl = -1; const [x, y] = otPt(svg, e, VW);
+      if (!d.moved) { draw(); if (d.c.slot >= 0) return put(d.c, -1); const f = free(); return f >= 0 ? put(d.c, f) : draw(); }
+      const i = slotAt(x, y);
+      if (i >= 0 && st.slots[i].c && st.slots[i].c.ok) { draw(); return fly(d.c); }
+      put(d.c, i);
+    };
+    svg.onpointerup = up;
+    svg.onpointercancel = e => { const d = st.drag; if (!d) return; st.drag = null; st.hl = -1; fly(d.c); };
+  }
+  /* ---- rounds and levels ---- */
+  function play(){
+    if (!alive) return;
+    if (k >= list.length) return levelDone();
+    st.sent = list[k]; st.words = st.sent.split(' '); st.wrong = 0; st.drag = null; st.hl = -1;
+    let order = shuffle(st.words.map((t, i) => i)), g = 0;
+    while (order.every((v, i) => v === i) && g++ < 20) order = shuffle(order);
+    const cols = shuffle([0, 1, 2, 3, 4]);
+    st.cards = order.map((i, n) => ({t: st.words[i], i, n, col: cols[n % 5], slot: -1, ok: false, bad: false, sx: 0}));
+    st.slots = st.words.map(() => ({c: null}));
+    render(); st.busy = false;
+    setInstr(k === 0 ? (LVL === 1 ? 'Kelimeleri oku. Onları sırayla defterin çizgisine sürükle ve cümleyi kur.' : `Seviye ${LVL}. Bu kez ${st.words.length} kelime var. Oku ve cümleyi kur.`) : 'Yeni cümleyi kur.');
+  }
+  function levelDone(){
+    LV.open('cumle', LVL + 1); addStar(); st.busy = true; setInstr(`Harika! Seviye ${LVL} bitti.`);
+    const more = LVL < LEN.length;
+    celebrate(sb.querySelector('.ckSVG'), VW, VH, {title: `Seviye ${LVL} tamam!`, next: `Seviye ${LVL + 1}`, say: more ? `Harika! Seviye ${LVL} bitti. Şimdi Seviye ${LVL + 1} seni bekliyor.` : 'Harika! Bütün cümleleri kurdun.'},
+      more ? () => start(LVL + 1) : null, () => { sWin(); exitCard('cumle'); });
+  }
+  function start(l){
+    LVL = l; k = 0; const n = LEN[l - 1], P = POOL.filter(s => nW(s) === n), N = n === 5 ? 5 : 6;
+    list = shuffle([...shuffle(P.filter(has)), ...shuffle(P.filter(s => !has(s)))].slice(0, N));
+    play();
+  }
+  const onResize = () => { clearTimeout(onResize.t); onResize.t = setTimeout(() => { if (!alive || !sb.querySelector('.ckSVG') || st.drag) return; const t = TALL; layout(); if (t !== TALL) render(); }, 250); };
+  window.addEventListener('resize', onResize);
+  // test hook: build the sentence
+  st.coz = () => { const used = new Set(); st.slots.forEach(s => s.c = null); st.cards.forEach(c => { c.slot = -1; c.ok = c.bad = false; });
+    st.words.forEach((w, i) => { const c = st.cards.find(c => c.t === w && !used.has(c)); used.add(c); c.slot = i; st.slots[i].c = c; });
+    st.cards.forEach(c => [c.x, c.y] = place(c)); draw(); st.busy = true; check(); };
+  const pic = n => { const w = n === 3 ? 40 : n === 4 ? 30 : 24, gp = 4, tot = n * w + (n - 1) * gp;
+    return `<svg viewBox="0 0 160 84" width="150" height="80"><rect x="6" y="40" width="148" height="38" rx="8" fill="#FFFFFF" stroke="#E9D7A6" stroke-width="2"/><line x1="12" y1="68" x2="148" y2="68" stroke="#E36A6A" stroke-width="2"/>
+      ${Array.from({length: n}, (_, i) => `<rect x="${80 - tot / 2 + i * (w + gp)}" y="${i % 2 ? 46 : 8}" width="${w}" height="22" rx="6" fill="${PAL[i % 5][0]}" stroke="${PAL[i % 5][1]}" stroke-width="2"/>`).join('')}</svg>`; };
+  const names = [['Üç kelime', pic(3)], ['Dört kelime', pic(4)], ['Beş kelime', pic(5)]].filter((_, i) => LEN.includes(i + 3));
+  const go = () => { if (LEN.length === 1) start(1); else levelPick('cumle', names, l => start(l)); };
+  if (document.fonts && document.fonts.load) document.fonts.load(`700 ${FS}px TTKB`).then(go, go); else go();
+  return { stop(){ alive = false; clearTimeout(tm); window.removeEventListener('resize', onResize); ms.remove(); }, st };
+};
+{ const a = document.querySelector('.game[data-game="cumle"] .art'), C = [['#FFD9DC', '#E59AA2'], ['#FFF0B8', '#D9B85A'], ['#D6F2D2', '#8DC489']];
+  if (a) a.innerHTML = `<svg viewBox="0 0 150 80" width="150" height="80"><rect x="4" y="44" width="142" height="32" rx="8" fill="#FFFFFF" stroke="#E9D7A6" stroke-width="2"/><line x1="10" y1="56" x2="140" y2="56" stroke="#A9BEE3" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="10" y1="68" x2="140" y2="68" stroke="#E36A6A" stroke-width="2"/>
+    ${C.map((c, i) => `<rect x="${10 + i * 46}" y="${i === 1 ? 46 : 6}" width="40" height="24" rx="7" fill="${c[0]}" stroke="${c[1]}" stroke-width="2"/>`).join('')}<path d="M72 30 q8 6 6 14" stroke="#1E2464" stroke-width="2.5" fill="none" stroke-dasharray="4 3"/></svg>`; }
+
 { const a = document.querySelector('.game[data-game="okuyap"] .art');
   if (a) a.innerHTML = `<svg viewBox="0 0 150 80" width="150" height="80">${otImg('masa', 6, 30, 100)}${otImg('limon', 36, 2, 38)}<path d="M120 18 q-10 -16 -30 -10" stroke="#1E2464" stroke-width="3" fill="none" stroke-dasharray="5 4"/>${otImg('kutu', 104, 36, 46)}</svg>`;
   const b = document.querySelector('.game[data-game="sayiyeri"] .art');
