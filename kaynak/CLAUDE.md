@@ -106,6 +106,10 @@ Kullanıcı her şeye onay verdi; onay sormadan yap, kısa yaz, kota hassas.
 - Sitede yeni bölüm: "Akıl ve Zekâ Oyunları" (menü + `deneme/akil-zeka.html`). Kullanıcı: ÖNCE OYUNLAR (ekranda oynanan), kâğıt bulmacalar sonra.
 - Önerilen çerçeve: seviyeye göre (sınıfa değil) dizilir; beceriler akıl yürütme, strateji, uzamsal düşünme, sabır. Türler: 4×4/6×6 Sudoku, Futoşiki, Kendoku, yol bulma, mantık tablosu, örüntü; ekran oyunları için Mangala, Hanoi Kulesi, tangram. Her oyunun başında çocuk diliyle "nasıl oynanır" ve tek örnek. Bulmaca üreticisi tek çözümü kendisi doğrular. Ladin Kasabası motoru (`deneme/oyun2/motor.js`) yeniden kullanılabilir.
 
+## Gizli Yüzlük Tablo (BEKLİYOR, kullanıcı: "hafızada tut, konuşacağız sonra", 15.12.2026)
+- Kullanıcının gönderdiği örnek (Instagram, akıllı tahta videosu): boş 10×10 yüzlük tablo, yalnız birkaç sayı görünür (ör. 75); çocuk komşu kareleri sayılar arasındaki ilişkiden doldurur (sağı +1, solu −1, altı +10, üstü −10). Fikir: "Sayılar gizlense de aralarındaki ilişkiler kaybolmaz."
+- Henüz karar yok: hangi sınıf (1. sınıfta 20'lik tablo, 2. sınıfta 100'lük), hangi site (Okuma Treni / Ladin Kasabası), oyun mu kâğıt mı. Önce kullanıcıyla konuşulacak.
+
 ## 2-4. sınıf planları (Kasım 2026)
 Kullanıcı MEB 2026-2027 taslak yıllık planlarını (xlsx) yükledi: `kaynak/meb/` (Türkçe 1-4, Matematik 1-4, Hayat Bilgisi 1-3, Fen Bilimleri 3-8). `python3 kaynak/takvim-cikar-2-4.py` → `deneme/veri/takvim-2.json`, `takvim-3.json`, `takvim-4.json` (takvim.json ile aynı yapı; tarihler/tatiller 1. sınıf takviminden; 2-3. sınıf TYMM, 4. sınıf Türkçe/Matematik/Fen 2019 programı: kazanım kodları M.4…, F.4…, T.4…). 2. sınıf: Türkçe, Matematik, Hayat Bilgisi; 3. sınıf: + Fen; 4. sınıf: Türkçe, Matematik, Fen (Hayat Bilgisi yok, Sosyal Bilgiler planı gelmedi). Site henüz bu dosyaları kullanmıyor (takvim sayfası ve ana sayfa yalnız 1. sınıf).
 
