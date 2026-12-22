@@ -25,11 +25,12 @@ const URL = 'file://' + path.resolve(__dirname, '..', '..', 'oyunlar.html');
       const out = [];
       document.querySelectorAll('.game[data-game] .art .kb').forEach(e => { if (!ok(e.textContent)) out.push('kart:' + e.closest('.game').dataset.game + ':' + e.textContent); });
       for (const g of ['sepet','ilk','kelime','hece','hafiza','balon','iz']) {
-        openGame(g, L);
-        for (let r = 0; r < 3; r++) {
+        openGame(g, L); const SV = RUN && RUN.basla ? [1, 2, 3].filter(l => document.querySelector('.lvl[data-l="' + l + '"]')) : [0];
+        for (let r = 0; r < Math.max(3, SV.length + 1); r++) {
+          if (r && SV[r - 1]) RUN.basla(SV[r - 1]);
           await new Promise(res => setTimeout(res, 60));
-          [...document.querySelectorAll('#sb .pick button, #sb .ncard, #sb .lw, #sb .mc span, #sb .bal .b')].forEach(e => { if (!ok(e.textContent)) out.push(g + ':' + e.textContent); });
-          if (g === 'balon') await new Promise(res => setTimeout(res, 1800));
+          [...document.querySelectorAll('#sb .pick button, #sb .ncard, #sb .lw, #sb .kbh')].forEach(e => { if (!ok(e.textContent)) out.push(g + ':' + e.textContent); });
+          if (g === 'balon' && r) await new Promise(res => setTimeout(res, 1300));
         }
         closeGame();
       }

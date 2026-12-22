@@ -4,7 +4,8 @@ K = pathlib.Path(__file__).resolve().parent
 s = (K / 'oyunlar-sablon.html').read_text(encoding='utf-8')
 A = json.loads((K / 'veri' / 'gorseller.json').read_text(encoding='utf-8'))
 W = json.loads((K / 'veri' / 'haftalar.json').read_text(encoding='utf-8'))
-s = s.replace('__SAHNE__', (K / 'oyunlar-sahne.js').read_text(encoding='utf-8'))
+s = s.replace('__SAHNE__', ''.join((K / n).read_text(encoding='utf-8') for n in ('oyunlar-sahne.js', 'oyunlar-sahne2.js', 'oyunlar-sahne3.js') if (K / n).exists()))
+s = s.replace('__YON__', (K / 'calisma-kagitlari' / 'yon.js').read_text(encoding='utf-8').split('module.exports =', 1)[1].strip().rstrip(';'))   # harf yazma yönleri (öğretmen onaylı)
 s = s.replace('__WEEKS__', json.dumps(W, ensure_ascii=False))
 for k, v in [('FONT', 'font'), ('IB', 'ib'), ('SCHOOL', 'school'), ('PYP', 'pyp')]:
     s = s.replace('__%s__' % k, A[v])

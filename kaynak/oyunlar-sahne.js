@@ -12,7 +12,8 @@ const onYukle = L => L.forEach(a => { const i = new Image(); i.src = RSM(a); });
 // boş alanın biçimine göre sahne: telefonda dikey, bilgisayarda ve tahtada geniş
 function sahneBoy(alt){
   const bar = stage.querySelector('.stage-bar').offsetHeight + stage.querySelector('.instr').offsetHeight + ['novoice', 'fshint'].reduce((s, id) => { const e = document.getElementById(id); return s + (e.hidden ? 0 : e.offsetHeight); }, 0);
-  const w = Math.max(280, stage.clientWidth - 32), h = Math.max(200, stage.clientHeight - bar - 60 - alt), r = h / w;
+  const yan = YAN() && alt > 20; if (yan) alt = 0;
+  const w = Math.max(280, stage.clientWidth - 32 - (yan ? 238 : 0)), h = Math.max(200, stage.clientHeight - bar - 60 - alt), r = h / w;
   return r > .85 ? {W: 640, H: Math.round(kap(640 * r, 600, 1080)), T: true} : {W: Math.round(kap(600 / r, 960, 1420)), H: 600, T: false};
 }
 const cayirBG = (W, H) => `<image href="${OTIMG.cayir[0]}" width="${W}" height="${H}" preserveAspectRatio="xMidYMax slice"/>`;
@@ -32,7 +33,11 @@ function tutma(svg, W, h){
   svg.onpointerup = bit; svg.onpointercancel = bit;
 }
 // üç seviyeli oyun çatısı. o: {adlar: [[ad, resim]], n: [tur], tur(c), son: [söz]}
+// oyun kartının resmi = oyunun ilk seviye kartının resmi (oyunu açmadan sorulur)
+let KARTBAK = false;
+const kartR = (g, arg) => { KARTBAK = true; try { const a = GAMES[g](arg); return Array.isArray(a) ? a[0][1] : ''; } catch(e){ return ''; } finally { KARTBAK = false; } };
 function turluOyun(id, o){
+  if (KARTBAK) return o.adlar;
   let alive = true, tms = [], S = null;
   const c = {l: 1, k: 0, n: 6, st: {}, canli: () => alive, coz: null,
     T(fn, ms){ tms.push(setTimeout(() => { if (alive) fn(); }, ms)); },
