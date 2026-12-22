@@ -15,7 +15,7 @@ def webp_boyut(b):
     return int.from_bytes(b[26:28], 'little') & 0x3FFF, int.from_bytes(b[28:30], 'little') & 0x3FFF
 OTN = ('limon nar kek simit lokum mum saat elma armut top kitap kedi muz uzum cilek ceviz havuc bardak fincan sapka canta').split()
 OT = {}
-for f in sorted((K / 'gorsel-ot').glob('*.webp')) + [K.parent / 'deneme' / 'oyun2' / 'r' / (n + '.webp') for n in OTN]:
+for f in sorted((K / 'gorsel-ot').glob('*.webp')) + [K.parent / 'deneme' / 'oyun2' / 'r' / (n + '.webp') for n in OTN] + [K.parent / 'deneme' / 'oyun2' / 'k' / 'findik-sincap.webp']:
     b = f.read_bytes(); w, h = webp_boyut(b)
     OT[f.stem] = ['data:image/webp;base64,' + base64.b64encode(b).decode(), w, h]
 s = s.replace('__OTIMG__', json.dumps(OT))

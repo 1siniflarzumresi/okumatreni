@@ -184,11 +184,12 @@
 <script src="oyun2/yerler.js"></script>
 <script src="oyun2/yerler2.js"></script>
 <script src="oyun2/yerler3.js"></script>
+<script src="oyun2/yerler4.js"></script>
 <script src="oyun2/gorsel.js"></script>
 <script>
 "use strict";
 (function(){
-  const sira = ['firin', 'teleferik', 'saat', 'pazar', 'fidanlik', 'pastane', 'terzi', 'postane', 'kutuphane', 'tabelaci', 'ayna'].filter(id => YER[id]);
+  const sira = ['firin', 'teleferik', 'saat', 'pazar', 'fidanlik', 'pastane', 'terzi', 'orman', 'postane', 'kutuphane', 'tabelaci', 'ayna'].filter(id => YER[id]);
   // giriş görseli: kasabanın binaları tepede
   $('onizle').innerHTML = `<rect width="1200" height="430" fill="#bfe6ff"/>${bulut(700, 60, .8)}${bulut(1020, 120, .6)}<circle cx="1110" cy="70" r="40" fill="#ffd23f"/>
     <path d="M0 300 Q300 230 600 280 Q900 330 1200 260 L1200 430 L0 430 Z" fill="#8cc97b"/><path d="M0 350 Q400 300 800 350 Q1000 375 1200 340 L1200 430 L0 430 Z" fill="#7cc46a"/>

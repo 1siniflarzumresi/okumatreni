@@ -10,12 +10,14 @@ const URL = 'file://' + path.resolve(__dirname, '..', '..', 'oyunlar.html');
 (async () => {
   const b = await chromium.launch(); const errs = [];
   // --- 2) letter scan
+  const bad = [], taranan = [], SEKME = 4;   // harfler dört sekmeye bölünür, aynı anda taranır
+  await Promise.all(Array.from({length: SEKME}, async (_, t) => {
   const p = await b.newPage({viewport:{width:400,height:860}});
   p.on('pageerror', e => errs.push('PAGEERR: ' + e.message));
   await p.goto(URL); await p.waitForTimeout(400);
-  const stations = await p.evaluate(() => W.map((w,i) => letters(w)).flat());
-  const bad = [];
+  const stations = (await p.evaluate(() => W.map((w,i) => letters(w)).flat())).filter((_, i) => i % SEKME === t);
   for (const L of stations) {
+    taranan.push(L);
     const res = await p.evaluate(async (L) => {
       SELL = L; drawLetterCards();
       const K = upTo(L).map(c => c.toLocaleLowerCase('tr-TR'));
@@ -35,11 +37,13 @@ const URL = 'file://' + path.resolve(__dirname, '..', '..', 'oyunlar.html');
     }, L);
     if (res.length) bad.push(L + ' -> ' + res.slice(0, 6).join(' | '));
   }
-  console.log('HARF TARAMASI:', bad.length ? '\n' + bad.join('\n') : 'öğrenilmemiş harf yok');
   await p.close();
+  }));
+  console.log(`HARF TARAMASI (${taranan.length} harf):`, bad.length ? '\n' + bad.join('\n') : 'öğrenilmemiş harf yok');
   if (ONLY === 'harf') { console.log('HATALAR:', errs.length ? errs : 'yok'); await b.close(); return; }
   // --- 1) + 3) every game, five screen sizes
-  for (const [w,h] of [[1920,1080],[1280,720],[1024,768],[768,1024],[400,860]]) {
+  // (boyutlar aynı anda denenir: her biri kendi sekmesinde, birbirini etkilemez)
+  await Promise.all([[1920,1080],[1280,720],[1024,768],[768,1024],[400,860]].map(async ([w,h]) => {
     const q = await b.newPage({viewport:{width:w,height:h}});
     q.on('pageerror', e => errs.push(`${w}x${h} PAGEERR: ` + e.message));
     await q.goto(URL); await q.waitForTimeout(400);
@@ -54,7 +58,7 @@ const URL = 'file://' + path.resolve(__dirname, '..', '..', 'oyunlar.html');
     }
     console.log(`${w}x${h}:`, over.length ? 'TAŞAN: ' + over.join(', ') : `${games.length} oyunun hepsi sığıyor`);
     await q.close();
-  }
+  }));
   console.log('HATALAR:', errs.length ? errs : 'yok');
   await b.close();
 })();

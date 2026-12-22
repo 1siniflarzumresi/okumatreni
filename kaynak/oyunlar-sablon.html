@@ -350,7 +350,7 @@ a.game{text-decoration:none}
 .kulewrap #fb:empty{display:none}
 .oycum{font-size:clamp(30px,4.2vw,46px);font-weight:700;color:#1E2464;background:#FFFFFF;border:3px solid #1E2464;border-radius:18px;padding:8px 22px;margin:0 auto 10px;text-align:center;max-width:96%;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .oycum:empty{display:none}
-.ckSVG{touch-action:none;user-select:none;-webkit-user-select:none}
+.ckSVG,.gzSVG{touch-action:none;user-select:none;-webkit-user-select:none}
 .ckSVG .ckbox,.ckSVG .ckslot{transition:opacity .7s}
 .ckyaz .ckbox,.ckyaz .ckslot{opacity:0}
 .kulewrap.ckwrap #fb,.kulewrap.ckwrap #fb:empty{position:static;display:block;transform:none;width:auto;max-width:none;margin:8px auto 0;min-height:52px;background:none;box-shadow:none;text-align:center}
@@ -685,6 +685,9 @@ footer .wrap{display:flex;flex-direction:column;gap:4px}
         <button class="game g7" data-game="sayiyeri" data-mat="1.1.1 1.1.7"><span class="tag">Sayı hissi</span>
           <div class="art"></div>
           <div><h3>Sayının Yeri</h3><p>Kuşu teldeki yerine kondur.</p></div></button>
+        <button class="game g4" data-game="gizli" data-mat="1.1.5"><span class="tag">Sayı ilişkileri</span>
+          <div class="art"></div>
+          <div><h3>Gizli Tablo</h3><p>Sayılar saklandı! Sincabın yolunu tamamla.</p></div></button>
       </div>
       <h3 class="mathgroup">İşlemler ve paralar</h3>
       <div class="games five">
@@ -1150,7 +1153,7 @@ const STRATS = [
 ];
 const FILTERS = [['all','Hepsi'],['on','Ön değerlendirme'],['grup','Grup çalışması'],['yan','Yansıtma'],['oyun','Sitede oyunu var']];
 let FIL = 'all';
-const GNAME = {cumle:'Cümle Kur',okuyap:'Oku ve Yap',sayiyeri:'Sayının Yeri',resfebe:'Resfebe',havuz:'Havuz',kule:'Küp Kuleleri',ciftlik:'Çiftlik Kamyonu',tablo:'Otopark',dogru:'Sayı Doğrusu',agir:'Hangisi Ağır?',sira:'Sıra Kimde?',ritim:'Ritmik Sayma',oruntu:'Örüntü',tahmin:'Tahmin Et',islem:'Ne Oldu?',terazi:'Terazi',ev:'Sayı Evleri',market:'Market',ikiz:'İkizini Bul',olc:'Ölç Bakalım',sekil:'Şekil Avı',veri:'Veri Dedektifi',ilk:'İlk Harf',kelime:'Kelime Kur',hafiza:'Harf Hafızası',iz:'Harf İzi',sepet:'Ses Sepeti',hece:'Hece Ustası',balon:'Harf Balonları',goster:'Sayıyı Göster',kac:'Kaç Tane?',tren:'Sayı Treni',cokaz:'Hangisi Çok?',yon:'Yön Bul'};
+const GNAME = {gizli:'Gizli Tablo',cumle:'Cümle Kur',okuyap:'Oku ve Yap',sayiyeri:'Sayının Yeri',resfebe:'Resfebe',havuz:'Havuz',kule:'Küp Kuleleri',ciftlik:'Çiftlik Kamyonu',tablo:'Otopark',dogru:'Sayı Doğrusu',agir:'Hangisi Ağır?',sira:'Sıra Kimde?',ritim:'Ritmik Sayma',oruntu:'Örüntü',tahmin:'Tahmin Et',islem:'Ne Oldu?',terazi:'Terazi',ev:'Sayı Evleri',market:'Market',ikiz:'İkizini Bul',olc:'Ölç Bakalım',sekil:'Şekil Avı',veri:'Veri Dedektifi',ilk:'İlk Harf',kelime:'Kelime Kur',hafiza:'Harf Hafızası',iz:'Harf İzi',sepet:'Ses Sepeti',hece:'Hece Ustası',balon:'Harf Balonları',goster:'Sayıyı Göster',kac:'Kaç Tane?',tren:'Sayı Treni',cokaz:'Hangisi Çok?',yon:'Yön Bul'};
 function drawStrats(){
   document.getElementById('filters').innerHTML = FILTERS.map(([k,t]) => `<button data-f="${k}" aria-pressed="${k===FIL}">${t}</button>`).join('');
   const list = STRATS.filter(s => FIL==='all' || (FIL==='oyun' ? s.g : s.f.includes(FIL)));
@@ -1254,6 +1257,7 @@ sb.addEventListener('click', e => { const s = e.target.closest('[data-say]'); if
 
 /* exit card */
 const EXIT = {
+  gizli:['Tabloda bir kare sağa gidince sayı 1 artar, sola gidince 1 azalır.','Bir satır aşağı inince sayı 10 artar, yukarı çıkınca 10 azalır.','Bir sayıya bakıp komşularını bulabilirim.'],
   cumle:['Kelimeleri sıraya koyup cümle kurabilirim.','Cümle büyük harfle başlar, noktayla biter.','Kurduğum cümleyi okuyabilirim.'],
   okuyap:['Cümleyi okuyunca ne yapacağımı anlarım.','Üstüne, altına, arasına sözcüklerini ayırt ederim.','Okuduğumu dikkatle yaparım.'],
   sayiyeri:['Bir sayının yerini uçlardaki sayılara bakarak bulabilirim.','Ortadaki sayı iki ucun tam arasındadır.','Tahminlerim gittikçe yaklaşıyor.'],
@@ -4388,6 +4392,197 @@ GAMES.cumle = function(arg){
 { const a = document.querySelector('.game[data-game="cumle"] .art'), C = [['#FFD9DC', '#E59AA2'], ['#FFF0B8', '#D9B85A'], ['#D6F2D2', '#8DC489']];
   if (a) a.innerHTML = `<svg viewBox="0 0 150 80" width="150" height="80"><rect x="4" y="44" width="142" height="32" rx="8" fill="#FFFFFF" stroke="#E9D7A6" stroke-width="2"/><line x1="10" y1="56" x2="140" y2="56" stroke="#A9BEE3" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="10" y1="68" x2="140" y2="68" stroke="#E36A6A" stroke-width="2"/>
     ${C.map((c, i) => `<rect x="${10 + i * 46}" y="${i === 1 ? 46 : 6}" width="40" height="24" rx="7" fill="${c[0]}" stroke="${c[1]}" stroke-width="2"/>`).join('')}<path d="M72 30 q8 6 6 14" stroke="#1E2464" stroke-width="2.5" fill="none" stroke-dasharray="4 3"/></svg>`; }
+
+/* ---------- Gizli Tablo: the number chart is empty except for one number (blue). The yellow squares are the squirrel's road to the acorn;
+   the child drags the number cards onto them. No rule is told: the relation (one step right = 1 more, one row down = 10 more) is
+   found by the child and only shown as labels on the road AFTER it is finished. Two mistakes → the empty squares are counted together.
+   Seviye 1: 1-20, Seviye 2: right and left up to 100, Seviye 3: up and down too. ---------- */
+GAMES.gizli = function(){
+  const NAV = '#1E2464', TXT = 'style="font-family:TTKB,Lexend,sans-serif;font-weight:700"';
+  const PAL = [['#FFD9DC', '#E59AA2'], ['#D6F2D2', '#8DC489'], ['#D6E7FF', '#8DAEDD'], ['#EADFFF', '#AE97DC'], ['#FFE3C7', '#E0A66C']];
+  let alive = true, tm = null, LVL = 1, k = 0, TALL = false, VW, VH, C, GX, GY, CW, CH, RN = 10, last = '';
+  const N = 6, COLS = 10;
+  const st = {busy: true, path: [], known: 0, fill: {}, cards: [], drag: null, sel: null, hl: 0, wrong: 0, sq: null, ac: null};
+  const col = n => (n - 1) % COLS, row = n => Math.floor((n - 1) / COLS), at = (r, c) => r * COLS + c + 1;
+  const cx = n => GX + (col(n) + .5) * C, cy = n => GY + (row(n) + .5) * C;
+  /* ---- a road: squares that touch side by side; `kind` decides the turns ---- */
+  function road(){
+    const R = RN, inside = (r, c) => r >= 0 && r < R && c >= 0 && c < COLS;
+    const D = {sag: [0, 1], sol: [0, -1], alt: [1, 0], ust: [-1, 0]}, h = () => pickOf(['sag', 'sol']), v = () => pickOf(['alt', 'ust']);
+    const rep = (d, n) => Array(n).fill(d);
+    let m;
+    if (LVL === 1) m = k < 2 ? rep('sag', 3) : k === 2 ? rep('sol', 3) : (() => { const a = h(), d = v(), i = rint(1, 2); return [...rep(a, i), d, ...rep(h(), 3 - i)]; })();
+    else if (LVL === 2) m = rep(k < 2 ? 'sag' : h(), 4);
+    else if (k < 2) m = rep(k ? v() : 'alt', 3);
+    else if (k < 4) { const a = v(), b = h(); m = Math.random() < .5 ? [...rep(a, 2), ...rep(b, 2)] : [...rep(b, 2), ...rep(a, 2)]; }
+    else { const a = v(), b = h(); m = Math.random() < .5 ? [a, b, a, b, a] : [b, a, a, b, a]; }
+    for (let t = 0; t < 200; t++) {
+      let r = rint(0, R - 1), c = rint(0, COLS - 1); const p = [[r, c]];
+      for (const s of m) { r += D[s][0]; c += D[s][1]; p.push([r, c]); }
+      if (!p.every(([a, b]) => inside(a, b)) || new Set(p.map(String)).size < p.length) continue;
+      const nums = p.map(([a, b]) => at(a, b)); if (LVL > 1 && Math.max(...nums) <= 20) continue;
+      if (nums.join() === last) continue;
+      // the squirrel waits next to the first square, the acorn lies next to the last one — never on the road
+      const on = ([a, b]) => p.some(([x, y]) => x === a && y === b), near = ([a, b], o) => [[0, -1], [0, 1], [-1, 0], [1, 0]].map(([x, y]) => [a + x, b + y]).filter(q => ok(q) && (!o || String(q) !== String(o))), ok = q => inside(...q) && !on(q);
+      const back = [-D[m[0]][0], -D[m[0]][1]], e = D[m[m.length - 1]], a = p[0], z = p[p.length - 1];
+      const s0 = [a[0] + back[0], a[1] + back[1]], z0 = [z[0] + e[0], z[1] + e[1]];
+      const sq = ok(s0) ? s0 : near(a)[0], ac = ok(z0) && String(z0) !== String(sq) ? z0 : near(z, sq)[0];
+      if (!sq || !ac) continue;
+      last = nums.join(); return {nums, sq, ac};
+    }
+    return null;
+  }
+  const pickOf = a => a[rint(0, a.length - 1)];
+  function traps(nums){          // cards that look right: the neighbour's neighbour, 1 instead of 10, 10 instead of 1
+    const max = RN * COLS, out = new Set(), c = [];
+    nums.forEach(n => [1, -1, 10, -10, 9, 11, -9, -11].forEach(d => c.push(n + d)));
+    for (const x of shuffle(c)) { if (out.size >= 2) break; if (x > 0 && x <= max && !nums.includes(x)) out.add(x); }
+    return [...out];
+  }
+  /* ---- layout ---- */
+  function layout(){
+    TALL = stage.clientHeight / Math.max(1, stage.clientWidth) > 1.05;
+    const n = st.cards.length;
+    if (TALL) { VW = 660; C = 61; GX = 25; GY = 34; CW = 122; CH = 92; }
+    else if (LVL === 1) { VW = 1000; C = 90; GX = 50; GY = 56; CW = 122; CH = 96; }
+    else { VW = 1000; C = 64; GX = 34; GY = 34; CW = 122; CH = 92; }
+    const gb = GY + RN * C + 30;
+    const place = (x0, x1, y0, per) => { st.cards.forEach((c, i) => { const r = Math.floor(i / per), m = Math.min(per, n - r * per), j = i % per;
+      c.hx = (x0 + x1) / 2 + (j - (m - 1) / 2) * (CW + 18); c.hy = y0 + r * (CH + 20) + CH / 2; }); return y0 + Math.ceil(n / per) * (CH + 20); };
+    if (TALL || LVL === 1) VH = place(0, VW, gb + 12, TALL ? 4 : 7) + 14;
+    else { const rows = Math.ceil(n / 2), tot = rows * (CH + 20) - 20; VH = gb + 6; place(710, 994, (VH - tot) / 2, 2); }
+    st.cards.forEach(c => { if (!c.anim) { c.x = c.hx; c.y = c.hy; } });
+  }
+  /* ---- drawing ---- */
+  const acorn = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-15 -2 C-15 14 -6 22 0 26 C6 22 15 14 15 -2 Z" fill="#C9853F" stroke="#7A4A1C" stroke-width="2.5"/><path d="M-9 2 C-9 10 -6 14 -3 17" stroke="#E9B679" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M-19 -2 C-19 -16 -8 -19 0 -19 C8 -19 19 -16 19 -2 Q0 5 -19 -2 Z" fill="#8A5A2B" stroke="#5E3A17" stroke-width="2.5"/><path d="M-12 -8 L-4 -2 M-3 -13 L6 -3 M6 -13 L13 -5 M12 -8 L4 -2 M3 -13 L-6 -3 M-6 -13 L-13 -5" stroke="#5E3A17" stroke-width="1.4" opacity=".7"/><path d="M0 -19 Q1 -26 5 -28" stroke="#5E3A17" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+  const spot = ([r, c]) => [GX + (c + .5) * C, GY + (r + .5) * C];
+  function board(){
+    const w = COLS * C, h = RN * C, f = 20, left = GX - f, top = GY - f;
+    let s = `<defs><linearGradient id="gzSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDEBFA"/><stop offset="1" stop-color="#E8F6DC"/></linearGradient></defs>
+      <rect width="${VW}" height="${VH}" fill="url(#gzSky)"/><ellipse cx="${VW * .2}" cy="${VH + 60}" rx="${VW * .55}" ry="150" fill="#BFE3A0"/><ellipse cx="${VW * .85}" cy="${VH + 70}" rx="${VW * .5}" ry="170" fill="#A9D68A"/>
+      <rect x="${left}" y="${top + 5}" width="${w + 2 * f}" height="${h + 2 * f}" rx="20" fill="#6E9E52" opacity=".45"/><rect x="${left}" y="${top}" width="${w + 2 * f}" height="${h + 2 * f}" rx="20" fill="#93C96F" stroke="#6FA94F" stroke-width="4"/>
+      <rect x="${GX - 7}" y="${GY - 7}" width="${w + 14}" height="${h + 14}" rx="10" fill="#B98046" stroke="#8A5A2B" stroke-width="3"/>`;
+    for (let r = 0; r < RN; r++) for (let c = 0; c < COLS; c++) s += `<rect x="${GX + c * C + 1}" y="${GY + r * C + 1}" width="${C - 2}" height="${C - 2}" rx="5" fill="${(r + c) % 2 ? '#FFFDF7' : '#FBF6E9'}"/>`;
+    return s;
+  }
+  const num = (n, x, y, fs, fill, op) => `<text x="${x}" y="${y + fs * .36}" text-anchor="middle" font-size="${fs}" fill="${fill}" ${op ? `opacity="${op}"` : ''} ${TXT}>${n}</text>`;
+  function cells(){
+    const fs = C * .54;
+    return st.path.map(n => { const x = cx(n) - C / 2, y = cy(n) - C / 2, kn = n === st.known, ok = st.fill[n], hl = st.hl === n;
+      return `<g data-n="${n}" style="cursor:${kn || ok ? 'default' : 'pointer'}"><rect x="${x + 1}" y="${y + 1}" width="${C - 2}" height="${C - 2}" rx="6" fill="${kn ? '#7CCBF2' : ok ? '#BDEBC3' : hl ? '#FFB84D' : '#FFDF5A'}" stroke="${kn ? '#2C86B8' : ok ? '#2E9256' : hl ? '#D9730D' : '#D9A900'}" stroke-width="${hl ? 4 : 2.5}"/>${kn || ok ? num(n, cx(n), cy(n), fs, NAV) : ''}</g>`; }).join('');
+  }
+  function cardSVG(c){
+    const lift = st.drag && st.drag.c === c && st.drag.moved, sel = st.sel === c, [f, s] = c.bad ? ['#FFE3E3', '#E3051B'] : PAL[c.col];
+    return `<g data-c="${c.i}" transform="translate(${c.x + (c.sx || 0)} ${c.y})${lift ? ' scale(1.08)' : ''}" style="cursor:grab">${sel ? `<rect x="${-CW / 2 - 7}" y="${-CH / 2 - 7}" width="${CW + 14}" height="${CH + 14}" rx="22" fill="#FFFFFF" stroke="#E3051B" stroke-width="4"/>` : ''}
+      <rect x="${-CW / 2}" y="${-CH / 2 + 5}" width="${CW}" height="${CH}" rx="17" fill="${s}" opacity=".55"/><rect x="${-CW / 2}" y="${-CH / 2}" width="${CW}" height="${CH}" rx="17" fill="${f}" stroke="${s}" stroke-width="3"/>${num(c.n, 0, 0, 50, c.bad ? '#A4000F' : NAV)}</g>`;
+  }
+  const SQ = () => C * 1.18;
+  function squirrel(x, y){ const e = document.getElementById('gzSq'); if (e) e.innerHTML = otImg('findik-sincap', x - SQ() / 2, y + C * .46 - SQ(), SQ()); }
+  function draw(){
+    const a = document.getElementById('gzN'), b = document.getElementById('gzC'); if (!a || !b) return;
+    a.innerHTML = cells();
+    const d = st.drag && st.drag.c, L = st.cards.filter(c => !c.used);
+    b.innerHTML = L.filter(c => c !== d).map(cardSVG).join('') + (d ? cardSVG(d) : '');
+  }
+  function render(){
+    layout();
+    sb.innerHTML = `${progBar(N, k)}<div class="kulewrap ckwrap"><svg viewBox="0 0 ${VW} ${VH}" class="kuleSVG gzSVG" role="img" aria-label="Sayı tablosu ve sayı kartları">
+      ${board()}<g id="gzN"></g><g id="gzH"></g><g id="gzA">${acorn(...spot(st.ac), C / 58)}</g><g id="gzT"></g><g id="gzSq"></g><g id="gzC"></g><g id="krev"></g></svg><div class="feedback" id="fb"></div></div>`;
+    squirrel(...spot(st.sq)); draw(); bind();
+  }
+  /* ---- moves ---- */
+  const filled = n => n === st.known || st.fill[n];
+  function fly(c, x, y, done){ const x0 = c.x, y0 = c.y; c.anim = true;
+    tween(240, t => { c.x = x0 + (x - x0) * ease(t); c.y = y0 + (y - y0) * ease(t); draw(); }, () => { c.anim = false; if (done) done(); draw(); }, () => alive); }
+  const home = c => fly(c, c.hx, c.hy);
+  function put(c, n){
+    st.sel = null; st.hl = 0;
+    if (filled(n)) return home(c);
+    if (c.n !== n) return miss(c, n);
+    c.used = true; st.fill[n] = true; sPop(); draw();
+    if (st.path.every(filled)) return win();
+    speak(String(n));
+  }
+  function miss(c, n){
+    st.busy = true; st.wrong++; sBad(); c.bad = true; try { navigator.vibrate && navigator.vibrate(120); } catch(e){}
+    const x = cx(n), y = cy(n); c.x = x; c.y = y;
+    const nb = [[n - 1, col(n) > 0, 'sag'], [n + 1, col(n) < COLS - 1, 'sol'], [n - COLS, row(n) > 0, 'alt'], [n + COLS, row(n) < RN - 1, 'ust']].find(([m, ok]) => ok && filled(m));
+    const say = !nb ? 'Önce üzerinde sayı olan karenin yanındaki kareyi doldur.'
+      : nb[2] === 'sag' ? `Bu kare ${nb[0]} sayısının sağında. Sırada hangi sayı var?`
+      : nb[2] === 'sol' ? `Bu kare ${nb[0]} sayısının solunda. Ondan önce hangi sayı var?`
+      : nb[2] === 'alt' ? `Bu kare ${nb[0]} sayısının altında. Boş kareleri sayarak oraya git.`
+      : `Bu kare ${nb[0]} sayısının üstünde. Boş kareleri geriye doğru say.`;
+    const help = st.wrong >= 2 && nb;
+    FB(help ? 'Kareleri birlikte sayalım.' : say);
+    tween(480, t => { c.sx = Math.sin(t * Math.PI * 7) * 10 * (1 - t); draw(); }, () => { c.sx = 0;
+      setTimeout(() => { if (!alive) return; c.bad = false; home(c); if (help) count(nb[0], n); else st.busy = false; }, 250); }, () => alive);
+  }
+  // the squares between a known number and the asked one appear one by one; the asked square keeps its secret
+  function count(a, b){
+    const d = b > a ? 1 : -1, L = []; for (let i = a + d; i !== b; i += d) L.push(i);
+    const g = document.getElementById('gzH'), fs = C * .46; let i = 0;
+    const q = () => `<rect x="${cx(b) - C / 2 + 2}" y="${cy(b) - C / 2 + 2}" width="${C - 4}" height="${C - 4}" rx="6" fill="none" stroke="#E3051B" stroke-width="4"/>${num('?', cx(b), cy(b), fs * 1.2, '#E3051B')}`;
+    const step = () => { if (!alive || !g.isConnected) return;
+      if (i < L.length) { i++; tone(520 + i * 25, .07, 'sine', .07); g.innerHTML = L.slice(0, i).map(n => st.path.includes(n) ? '' : num(n, cx(n), cy(n), fs, '#6B7390')).join(''); tm = setTimeout(step, 260); return; }
+      g.innerHTML += q(); st.busy = false; tm = setTimeout(() => { if (g.isConnected) g.innerHTML = ''; }, 4200); };
+    clearTimeout(tm); g.innerHTML = ''; tm = setTimeout(step, 500);
+  }
+  function win(){
+    st.busy = true; sOk(); clearTimeout(tm); const h = document.getElementById('gzH'), T = document.getElementById('gzT'); h.innerHTML = ''; draw();
+    const pts = [spot(st.sq), ...st.path.map(n => [cx(n), cy(n)]), spot(st.ac)]; let i = 0;
+    const tag = j => { const a = st.path[j], b = st.path[j + 1], d = b - a, vert = Math.abs(d) === COLS, x = (cx(a) + cx(b)) / 2, y = (cy(a) + cy(b)) / 2, t = (d > 0 ? '+' : '−') + Math.abs(d), w = vert ? C * .8 : C * .62;
+      return `<g><rect x="${x - w / 2}" y="${y - C * .19}" width="${w}" height="${C * .38}" rx="${C * .19}" fill="#FFFFFF" stroke="#E8590C" stroke-width="2.5"/>${`<text x="${x}" y="${y + C * .11}" text-anchor="middle" font-size="${C * .32}" fill="#C2410C" style="font-family:Lexend,sans-serif;font-weight:700">${t}</text>`}</g>`; };
+    // labels sit on the border between two squares, a little to the side so that they do not cover the numbers
+    const off = j => { const vert = Math.abs(st.path[j + 1] - st.path[j]) === COLS; return vert ? `translate(${C * .5} 0)` : `translate(0 ${-C * .5})`; };
+    const hop = () => { if (!alive || !T.isConnected) return;
+      if (i >= pts.length - 1) { document.getElementById('gzA').innerHTML = ''; sWin(); FB('Harika! Sincap palamuda ulaştı.', true); k++; tm = afterSay(play, 2600); return; }
+      const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+      tween(330, t => squirrel(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t - Math.sin(Math.PI * t) * C * .5), () => { sPop(); if (i > 0 && i < st.path.length) T.innerHTML += `<g transform="${off(i - 1)}">${tag(i - 1)}</g>`; i++; tm = setTimeout(hop, 130); }, () => alive); };
+    tm = setTimeout(hop, 350);
+  }
+  /* ---- pointer: drag a card onto a square, or tap the card and then the square ---- */
+  function bind(){
+    const svg = sb.querySelector('.gzSVG');
+    const cellAt = (x, y) => st.path.find(n => !filled(n) && Math.abs(x - cx(n)) <= C * .5 && Math.abs(y - cy(n)) <= C * .5)
+      || st.path.filter(n => !filled(n)).map(n => [Math.hypot(x - cx(n), y - cy(n)), n]).sort((a, b) => a[0] - b[0]).filter(q => q[0] < C * .85).map(q => q[1])[0] || 0;
+    svg.onpointerdown = e => { if (st.busy || st.drag) return; const [x, y] = otPt(svg, e, VW), g = e.target.closest('[data-c]');
+      if (g) { const c = st.cards[+g.dataset.c]; if (c.anim) return; e.preventDefault(); st.drag = {c, dx: c.x - x, dy: c.y - y, x0: x, y0: y, moved: false, id: e.pointerId}; try { svg.setPointerCapture(e.pointerId); } catch(_){} return; }
+      if (st.sel) { const n = cellAt(x, y), c = st.sel; if (n) { st.sel = null; st.busy = true; fly(c, cx(n), cy(n), () => { st.busy = false; put(c, n); }); } } };
+    svg.onpointermove = e => { const d = st.drag; if (!d || e.pointerId !== d.id) return; const [x, y] = otPt(svg, e, VW);
+      if (!d.moved && Math.hypot(x - d.x0, y - d.y0) > 8) { d.moved = true; st.sel = null; } if (!d.moved) return;
+      d.c.x = x + d.dx; d.c.y = y + d.dy; st.hl = cellAt(x, y); draw(); };
+    svg.onpointerup = e => { const d = st.drag; if (!d || e.pointerId !== d.id) return; st.drag = null; const [x, y] = otPt(svg, e, VW), n = st.hl; st.hl = 0;
+      if (!d.moved) { st.sel = st.sel === d.c ? null : d.c; sPop(); return draw(); }
+      const m = cellAt(x, y) || n; m ? put(d.c, m) : home(d.c); };
+    svg.onpointercancel = () => { const d = st.drag; if (d) { st.drag = null; st.hl = 0; home(d.c); } };
+  }
+  /* ---- rounds and levels ---- */
+  function play(){
+    if (!alive) return; if (k >= N) return levelDone();
+    RN = LVL === 1 ? 2 : 10; const R = road(); if (!R) { tm = setTimeout(play, 0); return; }
+    Object.assign(st, {path: R.nums, sq: R.sq, ac: R.ac, fill: {}, drag: null, sel: null, hl: 0, wrong: 0});
+    st.known = R.nums[k < 2 ? 0 : rint(0, R.nums.length - 1)];
+    const cols = shuffle([0, 1, 2, 3, 4]);
+    st.cards = shuffle([...R.nums.filter(n => n !== st.known), ...traps(R.nums)]).map((n, i) => ({n, i, col: cols[i % 5], used: false, sx: 0}));
+    render(); st.busy = false;
+    setInstr(k ? 'Sarı karelere hangi sayılar gelir?' : LVL === 1 ? 'Tablodaki sayılar gizlendi. Yalnız mavi karedeki sayı görünüyor. Sincabın palamuda giden yolundaki sarı karelere doğru sayıları sürükle.'
+      : LVL === 2 ? 'Şimdi tablo yüze kadar. Mavi karedeki sayıya bak. Sarı karelere hangi sayılar gelir?' : 'Bu kez yol aşağı ve yukarı da gidiyor. Sarı karelere hangi sayılar gelir?');
+  }
+  function levelDone(){
+    LV.open('gizli', LVL + 1); addStar(); st.busy = true; setInstr(`Harika! Seviye ${LVL} bitti.`);
+    celebrate(sb.querySelector('.gzSVG'), VW, VH, {title: `Seviye ${LVL} tamam!`, next: `Seviye ${LVL + 1}`, say: LVL < 3 ? `Harika! Seviye ${LVL} bitti. Şimdi Seviye ${LVL + 1} seni bekliyor.` : 'Harika! Gizli sayıların hepsini buldun.'},
+      LVL < 3 ? () => { LVL++; k = 0; play(); } : null, () => { sWin(); exitCard('gizli'); });
+  }
+  const onResize = () => { clearTimeout(onResize.t); onResize.t = setTimeout(() => { if (!alive || st.busy || st.drag || !sb.querySelector('.gzSVG')) return; if (TALL !== (stage.clientHeight / Math.max(1, stage.clientWidth) > 1.05)) render(); }, 250); };
+  window.addEventListener('resize', onResize);
+  st.coz = () => { const n = st.path.find(n => !filled(n)); if (n) put(st.cards.find(c => c.n === n), n); };
+  const pic = (y, kn) => `<svg viewBox="0 0 160 84" width="150" height="80"><rect x="8" y="4" width="144" height="76" rx="8" fill="#B98046"/>${Array.from({length: 18}, (_, i) => { const p = y.indexOf(i); return `<rect x="${12 + (i % 6) * 23}" y="${8 + Math.floor(i / 6) * 23.3}" width="21" height="21" rx="3" fill="${i === kn ? '#7CCBF2' : p >= 0 ? '#FFDF5A' : '#FFFDF7'}"/>`; }).join('')}</svg>`;
+  levelPick('gizli', [['Yirmiye kadar', pic([7, 8, 9], 7)], ['Sağa ve sola', pic([7, 8, 9, 10], 8)], ['Aşağı ve yukarı', pic([2, 8, 9, 15], 8)]], l => { LVL = l; k = 0; play(); });
+  return { stop(){ alive = false; clearTimeout(tm); window.removeEventListener('resize', onResize); }, st };
+};
+{ const a = document.querySelector('.game[data-game="gizli"] .art');
+  if (a) a.innerHTML = `<svg viewBox="0 0 150 80" width="150" height="80"><rect x="2" y="4" width="112" height="74" rx="8" fill="#B98046"/>${Array.from({length: 15}, (_, i) => `<rect x="${6 + (i % 5) * 21}" y="${8 + Math.floor(i / 5) * 22.6}" width="19" height="20.6" rx="3" fill="${i === 6 ? '#7CCBF2' : [7, 8, 13].includes(i) ? '#FFDF5A' : '#FFFDF7'}"/>`).join('')}${otImg('findik-sincap', 98, 28, 52)}</svg>`; }
 
 { const a = document.querySelector('.game[data-game="okuyap"] .art');
   if (a) a.innerHTML = `<svg viewBox="0 0 150 80" width="150" height="80">${otImg('masa', 6, 30, 100)}${otImg('limon', 36, 2, 38)}<path d="M120 18 q-10 -16 -30 -10" stroke="#1E2464" stroke-width="3" fill="none" stroke-dasharray="5 4"/>${otImg('kutu', 104, 36, 46)}</svg>`;
