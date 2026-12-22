@@ -5,15 +5,13 @@
 <style>
 @font-face{font-family:TTKB;src:url(../kaynak/fontlar/ttkb.ttf)}
 @font-face{font-family:Andika;src:url(../deneme/fontlar/__AND__);font-weight:700}
-:root{--lac:#22306E;--mavi:#3FA9E8;--mercan:#FF7D5C;--gunes:#FFD34D;--u:min(1vw,1.72vh)}
+:root{--lac:#22306E;--mavi:#3FA9E8;--mercan:#FF7D5C;--gunes:#FFD34D;--u:min(1vw,1.85vh)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;color:var(--lac);font:700 16px/1.45 Andika,system-ui,sans-serif;background:#BFE6FB;overflow-x:clip}
 .sahne{position:relative;min-height:100%;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
 .fon{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.logo{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border-radius:999px;margin:16px auto 0;padding:9px 30px;width:min(860px,calc(100% - 32px));box-shadow:0 6px 0 #9fd0ea}
-.logo img{display:block;height:auto}.ib{width:clamp(30px,5vw,46px)}.school{width:clamp(130px,28vw,250px)}.pyp{width:clamp(72px,15vw,124px)}
-.ad{text-align:center;padding:clamp(14px,3.4vh,40px) 16px 0}
+.ad{text-align:center;padding:max(clamp(22px,6vh,76px),env(safe-area-inset-top,0px)) 16px 0}
 h1{font:400 clamp(58px,calc(10*var(--u)),190px)/.95 TTKB,Andika,sans-serif;margin:0;color:#fff;-webkit-text-stroke:.16em var(--lac);paint-order:stroke fill;letter-spacing:.01em}
 .ad p{margin:12px 0 0;font-size:clamp(15px,1.6vw,20px)}
 .peron{margin-top:auto;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,1vw,18px);padding:0 max(16px,2vw) clamp(34px,7vh,74px);position:relative}
@@ -40,10 +38,10 @@ h2{font:400 calc(3.6*var(--u))/1 TTKB,Andika;-webkit-text-stroke:.028em currentC
 footer{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:13px;color:#1c4a2a}
 @keyframes gel{from{transform:translateX(110vw)}}@keyframes don{from{transform:rotate(900deg)}}
 @keyframes nefes{50%{transform:scale(1.015,.985)}}@keyframes zipla{40%{transform:translateY(-26px) scale(.98,1.03)}}
-@media(max-height:520px) and (min-aspect-ratio:1/1){.logo{margin:8px 3vw 0 auto;padding:5px 22px;width:min(440px,54vw)}.school{width:118px}.ib{width:28px}.pyp{width:70px}.ad{padding-top:8px;position:absolute;left:3vw;top:12px;text-align:left}h1{font-size:50px}.ad p{margin-top:4px;font-size:13px}.peron{padding-bottom:26px}:root{--u:min(1vw,2.35vh)}.tek{width:34px;height:34px;bottom:-15px}.vagon{border-radius:30px 30px 20px 20px;margin-bottom:14px}.vagon::before{top:-9px;height:16px}.pen{border-radius:18px}.pen b{border-radius:11px;padding:6px 9px 8px}footer{font-size:11px;bottom:3px}}
-@media(max-aspect-ratio:1/1){:root{--u:min(2.1vw,.77vh)}.logo{padding:8px 20px}h1{font-size:clamp(50px,min(15vw,10vh),120px)}.ad p{margin-top:6px}.peron{flex-direction:column;align-items:center;gap:0;padding-bottom:58px}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.ad{padding-top:18px;position:absolute;left:0;right:0;top:0;text-align:center}h1{font-size:50px}.ad p{margin-top:4px;font-size:13px}.peron{padding-bottom:26px}:root{--u:min(1vw,2.3vh)}.tek{width:34px;height:34px;bottom:-15px}.vagon{border-radius:30px 30px 20px 20px;margin-bottom:14px}.vagon::before{top:-9px;height:16px}.pen{border-radius:18px}.pen b{border-radius:11px;padding:6px 9px 8px}footer{font-size:11px;bottom:3px}}
+@media(max-aspect-ratio:1/1){:root{--u:min(2.1vw,.86vh)}h1{font-size:clamp(50px,min(15vw,10vh),120px)}.ad p{margin-top:6px}.peron{flex-direction:column;align-items:center;gap:0;padding-bottom:58px}
  .maskot{width:calc(24*var(--u));margin:0 0 -4px}.maskot img{height:calc(29*var(--u))}.lok{display:none}.tren{flex-direction:column;align-items:center;gap:calc(6*var(--u));width:100%;margin-top:calc(1.6*var(--u))}
- .vagon{width:min(100%,calc(54*var(--u)));min-height:0;margin-bottom:0;padding:calc(1.8*var(--u)) calc(1.8*var(--u)) calc(3.6*var(--u));border-radius:36px 36px 26px 26px}.pen{min-height:calc(10*var(--u));padding:8px}h2{font-size:calc(5.4*var(--u))}.pen b{font-size:calc(4*var(--u))}.vagon::after{display:none}.pen img{width:auto;height:calc(9*var(--u))}.tek{width:calc(5.4*var(--u));height:calc(5.4*var(--u));bottom:calc(-2.6*var(--u))}}
+ .vagon{width:min(100%,calc(50*var(--u)));min-height:0;margin-bottom:0;padding:calc(1.8*var(--u)) calc(1.8*var(--u)) calc(3.6*var(--u));border-radius:36px 36px 26px 26px}.pen{min-height:calc(10*var(--u));padding:8px}h2{font-size:calc(5.4*var(--u))}.pen b{font-size:calc(4*var(--u))}.vagon::after{display:none}.pen img{width:auto;height:calc(9*var(--u))}.tek{width:calc(5.4*var(--u));height:calc(5.4*var(--u));bottom:calc(-2.6*var(--u))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div class="sahne">
 <svg class="fon" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -59,7 +57,6 @@ footer{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:1
 <g opacity=".9"><use href="#a" x="600" y="640"/><use href="#a" transform="translate(672 650) scale(.72)"/><use href="#a" transform="translate(1180 604) scale(.8)"/><use href="#a" transform="translate(1480 612) scale(1.15)"/><use href="#a" transform="translate(1550 630) scale(.8)"/><use href="#a" transform="translate(40 640) scale(.9)"/></g>
 <path d="M0 760Q400 690 820 742T1600 720V900H0z" fill="url(#h2)"/>
 <g fill="#fff">__CICEK__</g></svg>
-<div class="logo">__LOGO__</div>
 <div class="ad"><h1>Okuma Treni</h1><p>1. Sınıflar · 2026–2027</p></div>
 <div class="peron"><button class="maskot" id="m" aria-label="Maskot"><img src="../maskot/selam.webp" alt="El sallayan küçük ladin ağacı"></button>
 <div class="tren">

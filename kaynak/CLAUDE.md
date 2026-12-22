@@ -6,13 +6,13 @@ Yayın: GitHub Pages, depo `1siniflarzumresi/okumatreni`. Velilerin linki depo k
 ## Dosyalar
 | Dosya | Ne | Nasıl değiştirilir |
 |---|---|---|
-| `index.html` | Giriş ekranı: logolar + "Okuma Treni" + iki düğme (Hızlı Okuma, Oyunlar) | Doğrudan düzenlenir |
+| `index.html` | Giriş ekranı: "Okuma Treni" + iki düğme (Hızlı Okuma, Oyunlar) | Doğrudan düzenlenir |
 | `hizli-okuma.html` | Hece/kelime/cümle hızlı okuma uygulaması (eski Okuma Treni). `?harfler=aneti` ile harf alır | Doğrudan düzenlenir; velilerin kayıtlı ayarları localStorage'da (`hece-hizli-okuma-v1`), anahtarı değiştirme |
 | `akici-okuma.html` | Akıcı okuma merdivenleri (N'den M'ye, harf başına 2 merdiven, R/I/M'de hikâye). Robot okumaz; satırlar sırayla yanar (🐢🐇🐆), satıra dokununca durur, her okuma 1 yıldız (en çok 3, `ak_<harf>_<set>`). `?harfler=` ile yalnız öğretilmiş harflerin sekmeleri çıkar. Oyunlardaki "Akıcı Okuma" kartı harf yoluna göre bağlanır | Doğrudan düzenlenir; yeni metinde yalnız öğretilmiş harf, zengin kelimeler |
 | `oyunlar.html` | ÜRETİLEN dosya, elle düzenleme | `kaynak/oyunlar-sablon.html` düzenlenir, sonra `python3 kaynak/derle.py` |
 | `kaynak/oyunlar-sablon.html` | Oyunlar sitesinin kaynağı (tek dosya HTML+CSS+JS) | |
 | `kaynak/veri/haftalar.json` | 2026-2027 PYP yıllık planından 1. sınıf haftaları: tarih, tema, harf, MAT kodları | Plan değişirse |
-| `kaynak/veri/gorseller.json` | Okul/IB/PYP logoları ve TTKB Dik Temel Abece yazı tipi (base64) | |
+| `kaynak/veri/gorseller.json` | TTKB Dik Temel Abece yazı tipi (base64) | |
 | `kaynak/test/kontrol.js` | Test: `node kaynak/test/kontrol.js` (tam, birkaç dk) veya `... kontrol.js harf` (hızlı) | Her değişiklikten sonra çalıştır |
 
 Değişiklikten sonra: `python3 kaynak/derle.py` → `node kaynak/test/kontrol.js harf` → büyük değişiklikte tam test.
@@ -48,6 +48,7 @@ Değişiklikten sonra: `python3 kaynak/derle.py` → `node kaynak/test/kontrol.j
 - Velilere sitenin yapay zekâyla yapıldığı hissettirilmez (Claude linki kullanılmaz).
 
 ## Bekleyen
+- LOGO YOK (kullanıcı, 22.12.2026): okul, IB ve PYP logoları bütün sayfalardan kaldırıldı; geri ekleme.
 - SIRA (kullanıcı, 22.12.2026): önce görseller, sonra görünüm, EN SON velilere mesaj (yenilenen oyunlar; "1. Sınıflar Zümresi"). Mesaj, kullanıcı bilgisayarı açıp görseller yerine konmadan yazılmaz.
   - Çizim paketi hazır: `kaynak/resim-promptlari/bilgisayar-basi.md` (15 çizim: maskot 3, giriş manzarası 2, kelime ızgarası 10; elde olan 22 resmin listesi ve gelince yapılacaklar dosyanın sonunda). 2-3. sınıfın 29 çizimi mesajı bekletmez.
   - Görünüm: kullanıcı daha yumuşak, köşesiz, daha etkili bir tasarım ve 3 boyutlu görünen TEK maskot istiyor; Claude Design'dan yararlanılabilir. MASKOT LADİN AĞACI (kullanıcı kararı, 22.12.2026; yılbaşı ağacına benzemez: yıldız, süs, ışık, kar yok); seçilen: ORTADAKİ ladin (sivri tepe, kırmızı fular, sarı sırt çantası, şapka yok; `kaynak/maskot/adaylar.jpg`). Taslak onaylanmadan kök sayfaların tasarımı değişmez. Pozlar geldi: `maskot/*.webp` (selam, goster, dusun, sevin, oku, uzul, uyu, kos; `python3 kaynak/maskot-isle.py <dosya> <sütun> <satır> adlar [ortak]`). Giriş taslağı `taslak/giris.html` (`taslak/sablon.html` + `python3 taslak/yap.py`): tren vagonları = düğmeler; onay bekliyor. B1/B2 manzarası gelince arka plan SVG'sinin yerine geçer.

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
 <style>
 @font-face{font-family:"TTKB";src:url(__FONT__) format("truetype");font-weight:700;font-display:swap}
-/* Layout: white logo plate → navy school band with tabs → a year-long rail of weekly "stops" → the chosen door (child / parent / teacher) */
+/* Layout: navy school band with tabs → a year-long rail of weekly "stops" → the chosen door (child / parent / teacher) */
 :root{
   --navy:#1E2464; --red:#E3051B; --flame:#F6D928; --ib:#1E9AD6;
   --bg:#F2F4FA; --surface:#FFFFFF; --ink:#141833; --muted:#575E80; --line:#D8DDED;
@@ -46,13 +46,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--ib);outline-offset:2px}
 .kb{font-family:var(--display)}
 
-/* logo plate: always white because the logos sit on white */
-.plate{background:#FFFFFF;border-bottom:1px solid #E3E6F0}
-.plate .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding-block:10px}
-.plate img{display:block;height:auto}
-.plate .ib{width:clamp(38px,7vw,58px)}
-.plate .school{width:clamp(170px,34vw,300px)}
-.plate .pyp{width:clamp(96px,17vw,150px);justify-self:end}
 
 .band{background:var(--band);color:var(--on-band)}
 .band .wrap{padding-block:18px 0;display:flex;flex-direction:column;gap:14px}
@@ -594,11 +587,6 @@ footer .wrap{display:flex;flex-direction:column;gap:4px}
 </style>
 
 <header>
-  <div class="plate"><div class="wrap">
-    <img class="ib" src="__IB__" alt="IB logosu">
-    <img class="school" src="__SCHOOL__" alt="Nesibe Aydın Antalya Okulları">
-    <img class="pyp" src="__PYP__" alt="IB İlk Yıllar Programı logosu">
-  </div></div>
   <div class="band"><div class="wrap">
     <div class="brand">
       <h1>Okuma <span>Treni</span></h1>
