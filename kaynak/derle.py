@@ -7,8 +7,10 @@ W = json.loads((K / 'veri' / 'haftalar.json').read_text(encoding='utf-8'))
 s = s.replace('__SAHNE__', ''.join((K / n).read_text(encoding='utf-8') for n in ('oyunlar-sahne.js', 'oyunlar-sahne2.js', 'oyunlar-sahne3.js') if (K / n).exists()))
 s = s.replace('__YON__', (K / 'calisma-kagitlari' / 'yon.js').read_text(encoding='utf-8').split('module.exports =', 1)[1].strip().rstrip(';'))   # harf yazma yönleri (öğretmen onaylı)
 s = s.replace('__WEEKS__', json.dumps(W, ensure_ascii=False))
-for k, v in [('FONT', 'font'), ('IB', 'ib'), ('SCHOOL', 'school'), ('PYP', 'pyp')]:
-    s = s.replace('__%s__' % k, A[v])
+s = s.replace('__FONT__', A['font'])
+s = s.replace('__GORUNUM__', (K / 'gorunum.css').read_text(encoding='utf-8'))
+# Andika (OFL): Ladin Ormanı ile aynı yazı; dosyalar deneme/fontlar/ içinde
+s = s.replace('__ANDIKA__', '\n'.join(l.replace('url(fontlar/', 'url(deneme/fontlar/') for l in (K.parent / 'deneme' / 'ortak.css').read_text(encoding='utf-8').splitlines() if l.startswith('@font-face') and 'Andika' in l))
 # Oku ve Yap / Sayının Yeri görselleri: kaynak/gorsel-ot (el boyaması) + oyun nesneleri deneme/oyun2/r
 import base64, struct
 def webp_boyut(b):

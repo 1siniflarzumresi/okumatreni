@@ -3,7 +3,7 @@
    Harf Hafızası, Harf Balonları, Harf İzi, Kelime Kur, Hece Ustası.
    Harf oyunlarında SVG içindeki her harf .kbh sınıfını taşır (kontrol.js öğretilmemiş harf taraması buradan okur).
    ================================================================================================================== */
-const harfS = (t, x, y, px, col, ex) => `<text x="${x}" y="${y}" class="kbh" text-anchor="middle" font-size="${px}" fill="${col || '#1E2464'}" style="font-family:TTKB,Lexend,sans-serif;font-weight:700" ${ex || ''}>${t}</text>`;
+const harfS = (t, x, y, px, col, ex) => `<text x="${x}" y="${y}" class="kbh" text-anchor="middle" font-size="${px}" fill="${col || '#1E2464'}" style="font-family:TTKB,Andika,sans-serif;font-weight:700" ${ex || ''}>${t}</text>`;
 const kResS = (it, x, y, w) => SSW.has(it.w) ? rI(resAd(it.w), x, y, w) : `<text x="${x}" y="${y - w * .12}" font-size="${w * .8}" text-anchor="middle">${it.e}</text>`;
 const RESW = () => { const v = new Set(BANK.map(b => b.w)); return [...BANK, ...[...SSW].filter(w => !v.has(w)).map(w => ({e: '', w}))]; };
 // yeterince el boyaması resim varsa emoji karışmasın
