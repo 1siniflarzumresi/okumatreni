@@ -14,15 +14,10 @@
 <meta property="og:image" content="https://1siniflarzumresi.github.io/okumatreni/deneme/paylasim.png">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#3a86ff">
+<meta name="theme-color" content="#1B78B8">
 <link rel="preload" href="fontlar/andika-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="ortak.css">
 <style>
-.baslik{padding:24px 0 8px}
-.baslik h1{font-size:clamp(28px,5vw,40px);font-weight:900;color:var(--orman)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .baslik h1{color:#9fd4ad}}
-:root[data-theme="dark"] .baslik h1{color:#9fd4ad}
-.baslik p{margin:0;color:var(--yazi-2)}
 .arac{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 .haftalar{display:flex;flex-direction:column;gap:12px}
 .hafta{padding:16px;scroll-margin-top:16px}
@@ -47,15 +42,17 @@
 .tatil .gunler{justify-content:center}
 .tatil.simdi{border-style:solid}
 </style>
+<link rel="stylesheet" href="gorunum.css">
 </head>
 <body>
 <header class="ust"><div class="kap">
-  <a class="logo" href="index.html"><svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 2 26 13h-4l7 9h-5l7 10H3l7-10H5l7-9H8z" fill="#2e8b57"/><rect x="14.5" y="32" width="5" height="7" rx="1" fill="#c48a4f"/></svg>Ladin Ormanı</a>
-  <nav aria-label="Ana menü"><a class="ders-l" href="index.html#turkce">Türkçe</a><a class="ders-l" href="index.html#matematik">Matematik</a><a class="ders-l" href="index.html#hayat_bilgisi">Hayat Bilgisi</a><a href="konu-anlatimi.html">Konu Anlatımı</a><a href="oyunlar-2.html">Oyunlar</a><a href="takvim.html" aria-current="page">Takvim</a><span class="ayrac-m"></span></nav><span id="uye-alani"></span>
+  <a class="logo" href="index.html"><img src="../maskot/selam.webp" alt="" width="40" height="54">Ladin Ormanı</a>
+  <nav aria-label="Ana menü"><a class="ders-l" href="index.html#turkce">Türkçe</a><a class="ders-l" href="index.html#matematik">Matematik</a><a class="ders-l" href="index.html#hayat_bilgisi">Hayat Bilgisi</a><a href="konu-anlatimi.html">Konu Anlatımı</a><a href="oyunlar.html">Oyunlar</a><a href="takvim.html" aria-current="page">Takvim</a><span class="ayrac-m"></span></nav><span id="uye-alani"></span>
 </div></header>
 
+<section class="manzara"><div class="kap"><div class="yazi"><h1>Haftalık Takvim</h1><br><p>1. sınıf · 2026-2027 · MEB yıllık planlarına göre Türkçe, Matematik ve Hayat Bilgisi</p></div><img class="mas" src="../maskot/goster.webp" alt=""></div></section>
+
 <main class="kap">
-  <div class="baslik"><h1>Haftalık takvim</h1><p>1. sınıf · 2026-2027 · MEB yıllık planlarına göre Türkçe, Matematik ve Hayat Bilgisi</p></div>
   <div class="arac">
     <a class="dugme" href="#simdi">Bu haftaya git</a>
     <label class="dugme ikincil" style="cursor:pointer"><input type="checkbox" id="kodgoster" style="margin:0"> Öğrenme çıktısı kodlarını göster</label>
@@ -63,7 +60,7 @@
   <div class="haftalar" id="haftalar"><div class="bos">Takvim yükleniyor…</div></div>
 </main>
 
-<footer class="alt"><div class="kap"><span>Ladin Ormanı · MEB Maarif Modeli'ne uygun materyaller</span><a href="kvkk.html">KVKK Aydınlatma Metni</a></div></footer>
+<footer class="alt"><div class="kap"><span>Ladin Ormanı · MEB programlarına uygun materyaller</span><a href="kvkk.html">KVKK Aydınlatma Metni</a></div></footer>
 
 <script src="ortak.js"></script>
 <script type="module" src="uyelik.js"></script>

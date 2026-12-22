@@ -6,7 +6,7 @@
 <title>3. Sınıf Oyunları · Ladin Ormanı</title>
 <meta name="description" content="Kâşif Adası: 3. sınıf için sesli yönergeli oyun dünyası. Sayıları çözümleme; maddenin hâlleri ve karışımları ayırma; eş sesli sözcükler, gerçek ve mecaz anlam, deyimler.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#3a86ff">
+<meta name="theme-color" content="#1B78B8">
 <link rel="stylesheet" href="ortak.css">
 <link rel="preload" href="fontlar/ttkb.ttf" as="font" type="font/ttf" crossorigin>
 <style>
@@ -136,36 +136,36 @@
 }
 @media (max-width:640px){ #haritaD span{display:none} .seviyeler{grid-template-columns:1fr} #ilerleme{display:none} }
 </style>
+<link rel="stylesheet" href="gorunum.css">
 </head>
 <body>
 
 <header class="ust"><div class="kap">
-  <a class="logo" href="index.html"><svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 2 26 13h-4l7 9h-5l7 10H3l7-10H5l7-9H8z" fill="#2e8b57"/><rect x="14.5" y="32" width="5" height="7" rx="1" fill="#c48a4f"/></svg>Ladin Ormanı</a>
-  <nav aria-label="Ana menü"><a class="ders-l" href="index.html#turkce">Türkçe</a><a class="ders-l" href="index.html#matematik">Matematik</a><a class="ders-l" href="index.html#hayat_bilgisi">Hayat Bilgisi</a><a href="konu-anlatimi.html">Konu Anlatımı</a><a href="oyunlar-2.html" aria-current="page">Oyunlar</a><a href="takvim.html">Takvim</a><span class="ayrac-m"></span></nav><span id="uye-alani"></span>
+  <a class="logo" href="index.html"><img src="../maskot/selam.webp" alt="" width="40" height="54">Ladin Ormanı</a>
+  <nav aria-label="Ana menü"><a class="ders-l" href="index.html#turkce">Türkçe</a><a class="ders-l" href="index.html#matematik">Matematik</a><a class="ders-l" href="index.html#hayat_bilgisi">Hayat Bilgisi</a><a href="konu-anlatimi.html">Konu Anlatımı</a><a href="oyunlar.html" aria-current="page">Oyunlar</a><a href="takvim.html">Takvim</a><span class="ayrac-m"></span></nav><span id="uye-alani"></span>
 </div></header>
 
 <main class="kap" id="ana">
   <section class="kahraman">
-    <svg id="onizle" viewBox="0 0 1200 430" aria-hidden="true"></svg>
-    <div class="yazi"><h1>Kâşif Adası</h1><p>3. sınıf için sesli yönergeli oyun dünyası</p><br><button class="gir" id="gir">Adaya git <span aria-hidden="true">➜</span></button></div>
+    <img class="fon" src="oyun3/s/fener.webp" alt=""><img class="mas" src="oyun3/r/kaptan-papagan.webp" alt="">
+    <div class="yazi"><h1>Kâşif Adası</h1><p>3. sınıf için sesli yönergeli oyun dünyası</p><br><button class="gir" id="gir">Adaya git <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>
   </section>
   <div id="yerler"></div>
   <div class="yakinda" id="yakinda"></div>
   <p class="not">Tablette ya da akıllı tahtada yatay ekranda oynanır. Yönergeleri robot sesli okur; sesi açın. Her yerde üç seviye var; bir seviye bitince sonraki açılır. Kazanılan yıldızlar bu cihazda saklanır.</p>
   <h2 class="bolum">Diğer sınıflar</h2>
-  <a class="birinci" href="oyunlar-2.html"><span class="ik" aria-hidden="true">🏘️</span><span><b>2. Sınıf: Ladin Kasabası</b><small>Onluk-birlik, toplama, saat, para; cümle, büyük harf, alfabe</small></span></a>
-  <a class="birinci" href="oyunlar-4.html"><span class="ik" aria-hidden="true">🎈</span><span><b>4. Sınıf: Balon Yolculuğu</b><small>Matematik, Türkçe, Fen ve Sosyal Bilgiler oyunları</small></span></a>
+  <div class="dunyalar"><a class="dunya d1" href="../oyunlar.html"><img src="kapak/1.webp" alt="" width="700" height="400"><b>Okuma Treni</b><span>1. sınıf · Okuma yazma, sayılar, işlemler, geometri ve ölçme</span></a><a class="dunya d2" href="oyunlar-2.html"><img src="kapak/2.webp" alt="" width="700" height="400"><b>Ladin Kasabası</b><span>2. sınıf · Matematik, Türkçe ve Hayat Bilgisi</span></a><a class="dunya d4" href="oyunlar-4.html"><img src="kapak/4.webp" alt="" width="700" height="400"><b>Balon Yolculuğu</b><span>4. sınıf · Matematik, Türkçe, Fen ve Sosyal Bilgiler</span></a></div>
 </main>
 
 <div id="app" hidden>
   <div class="ustc">
-    <button id="haritaD" aria-label="Haritaya dön">🗺️<span>Harita</span></button>
+    <button id="haritaD" aria-label="Haritaya dön"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Harita</span></button>
     <h2 id="baslik">Kâşif Adası</h2>
     <div id="ilerleme" aria-hidden="true"></div>
-    <button id="sesac" aria-label="Sesi aç ya da kapat">🔊</button>
-    <button id="cikis" aria-label="Oyundan çık">✕</button>
+    <button id="sesac" aria-label="Sesi aç ya da kapat"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
+    <button id="cikis" aria-label="Oyundan çık"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <div class="yonc"><p id="yonerge" aria-live="polite"></p><button id="dinle" aria-label="Yönergeyi tekrar dinle">👂</button></div>
+  <div class="yonc"><p id="yonerge" aria-live="polite"></p><button id="dinle" aria-label="Yönergeyi tekrar dinle"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button></div>
   <div class="sahne">
     <svg id="sv" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid meet" overflow="visible" aria-label="Oyun sahnesi"></svg>
     <div id="bildirim" role="status"></div>
@@ -177,9 +177,10 @@
 </div>
 <div id="cevir" hidden><div class="tel" aria-hidden="true"></div><p>Telefonu yan çevir.</p><button class="cta alt" id="cevirGec">Böyle devam et</button></div>
 
-<footer class="alt"><div class="kap"><span>Ladin Ormanı · MEB Maarif Modeli'ne uygun materyaller</span><a href="kvkk.html">KVKK Aydınlatma Metni</a></div></footer>
+<footer class="alt"><div class="kap"><span>Ladin Ormanı · MEB programlarına uygun materyaller</span><a href="kvkk.html">KVKK Aydınlatma Metni</a></div></footer>
 
 <script src="ortak.js"></script>
+<script type="module" src="uyelik.js"></script>
 <script src="oyun3/dunya.js"></script>
 <script src="oyun2/motor.js"></script>
 <script src="oyun2/etkilesim.js"></script>
@@ -199,15 +200,9 @@
 "use strict";
 (function(){
   const sira = ['liman', 'bahce', 'kervan', 'kule', 'lab', 'maden', 'degirmen', 'canli', 'sera', 'duyu', 'elektrik', 'kopru', 'kaleislem', 'hazine', 'burc', 'olcum', 'hal', 'defter', 'fener', 'koy', 'okul3', 'kroki', 'guven', 'muze'].filter(id => YER[id]);
-  // giriş görseli: kasabanın binaları tepede
-  $('onizle').innerHTML = `<rect width="1200" height="430" fill="#9fdcff"/>${bulut(700, 60, .8)}${bulut(1020, 110, .6)}<circle cx="1110" cy="70" r="40" fill="#ffd23f"/>
-    <rect y="250" width="1200" height="180" fill="#1f8fd6"/><path d="M300 430 C320 330 480 260 760 255 C980 252 1120 330 1150 430 Z" fill="#f3d9a4"/><path d="M340 430 C360 345 500 285 760 282 C960 280 1090 345 1110 430 Z" fill="#8cc97b"/>
-    ${[[400, 410, .5], [1090, 400, .5], [560, 330, .4]].map(([x, y, s]) => agac(x, y, s)).join('')}
-    ${['liman', 'lab', 'kule', 'degirmen', 'fener'].filter(id => YER[id]).map((id, i) => `<g transform="translate(${560 + i * 130} ${392 - (i % 2) * 30}) scale(.72)">${YER[id].bina()}</g>`).join('')}
-    <image href="oyun2/r/papagan.webp" x="120" y="250" width="160" height="160"/>`;
   function kartlar(){
     const kart = id => { const Y = YER[id], top = yildizlar(id).reduce((a, b) => a + b, 0);
-      return `<button class="yerk" style="--r:${Y.renk}" data-yer="${id}"><svg viewBox="-150 -265 300 295" aria-hidden="true"><path d="M-150 8 Q0 -16 150 8 L150 30 L-150 30 Z" fill="#a9df86"/>${Y.bina()}</svg>
+      return `<button class="yerk" style="--r:${Y.renk}" data-yer="${id}"><img src="oyun3/kapak/${id}.webp" alt="" loading="lazy">
         <span class="ic"><span class="ders">${esc(Y.ders)}</span><b>${esc(Y.ad)}</b><small>${esc(Y.beceri)}</small><span class="yil" aria-label="${top} yıldız">${'★'.repeat(top)}<i>${'★'.repeat(9 - top)}</i></span></span></button>`; };
     $('yerler').innerHTML = ['Matematik', 'Türkçe', 'Fen Bilimleri', 'Hayat Bilgisi'].map(d => `<h2 class="bolum">${d}</h2><div class="yerler">${sira.filter(id => YER[id].ders === d).map(kart).join('')}</div>`).join('');
     $('yerler').querySelectorAll('.yerk').forEach(b => b.onclick = () => ac(b.dataset.yer));

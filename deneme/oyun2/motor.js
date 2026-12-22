@@ -4,7 +4,7 @@
 "use strict";
 const NS = 'http://www.w3.org/2000/svg';
 // Oyun dünyası: sayfa window.DUNYA ile ad, kayıt anahtarı, harita arka planı ve maskotu değiştirebilir (varsayılan Ladin Kasabası)
-const DUNYA = Object.assign({ ad: 'Ladin Kasabası', kayit: 'lk2_ilerleme', giris: 'Ladin Kasabası sana yardım için bekliyor. Bir yere dokun.' }, window.DUNYA || {});
+const DUNYA = Object.assign({ ad: 'Ladin Kasabası', kayit: 'lk2_ilerleme', kapak: 'oyun2/kapak/', giris: 'Ladin Kasabası sana yardım için bekliyor. Bir yere dokun.' }, window.DUNYA || {});
 const $ = id => document.getElementById(id);
 const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -114,7 +114,8 @@ const app = $('app');
 let INSTR = '', KILIT = false;
 function setInstr(t){ KILIT = false; INSTR = t; $('yonerge').innerHTML = kes(t); sayAfter(t); }
 $('dinle').onclick = () => speak(INSTR);
-$('sesac').onclick = () => { SES = !SES; $('sesac').textContent = SES ? '🔊' : '🔇'; if (!SES) try { speechSynthesis.cancel(); } catch(e){} };
+const SESI = [`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>`, `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>`];
+$('sesac').onclick = () => { SES = !SES; $('sesac').innerHTML = SES ? SESI[0] : SESI[1]; if (!SES) try { speechSynthesis.cancel(); } catch(e){} };
 function eylem(html){ $('eylem').innerHTML = html || ''; }
 function ilerleme(n, k){ $('ilerleme').innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i < k ? 'd' : ''}"></i>`).join(''); }
 // Geri bildirim: doğruysa kilitlenir (çift dokunma turu atlatmaz)
@@ -165,9 +166,9 @@ function seviyeBitti(){
 let OGR = 0;
 function yerSec(id){
   const Y = YER[id], st = yildizlar(id), s = $('secim'); s.hidden = false;
-  s.innerHTML = `<div class="secim-ic"><button class="kapat" id="secKapat" aria-label="Kapat">✕</button><div class="secim-bas"><div class="muhur kucuk">${Y.ikon}</div><div><h2 class="ttkb">${esc(Y.ad)}</h2><p>${esc(Y.ders)} · ${esc(Y.beceri)}</p></div></div>
+  s.innerHTML = `<div class="secim-ic"><button class="kapat" id="secKapat" aria-label="Kapat">✕</button><div class="secim-bas"><img class="kapakk" src="${DUNYA.kapak}${id}.webp" alt=""><div><h2 class="ttkb">${esc(Y.ad)}</h2><p>${esc(Y.ders)} · ${esc(Y.beceri)}</p></div></div>
     <p class="ttkb hikaye">${kes(Y.hikaye)}</p><div class="seviyeler">${Y.seviyeler.map(([ad, ac], i) => { const acik = i === 0 || st[i - 1] > 0 || st[i] > 0;
-      return `<button class="seviye ${acik ? '' : 'kilitli'}" data-l="${i}"><b>Seviye ${i + 1}</b><span class="ttkb">${kes(ad)}</span><small>${esc(ac)}</small><em>${acik ? '★'.repeat(st[i]) + '<i>' + '★'.repeat(3 - st[i]) + '</i>' : '🔒'}</em></button>`; }).join('')}</div></div>`;
+      return `<button class="seviye ${acik ? '' : 'kilitli'}" data-l="${i}"><b>Seviye ${i + 1}</b><span class="ttkb">${kes(ad)}</span><small>${esc(ac)}</small><em>${acik ? '★'.repeat(st[i]) + '<i>' + '★'.repeat(3 - st[i]) + '</i>' : '<svg viewBox="0 0 24 24" width="26" height="26" aria-label="Kilitli"><rect x="4" y="10" width="16" height="11" rx="3" fill="currentColor"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>'}</em></button>`; }).join('')}</div></div>`;
   sayAfter(Y.hikaye);
   $('secKapat').onclick = () => { s.hidden = true; };
   s.querySelectorAll('.seviye').forEach(b => b.onclick = () => { const l = +b.dataset.l;
@@ -220,7 +221,7 @@ function ac(yer){ app.hidden = false; document.body.style.overflow = 'hidden';
   yonKontrol(); if (yer && YER[yer]) SAYFA = YER[yer].sayfa || 1; harita(); if (yer && YER[yer]) yerSec(yer); }
 function kapat(){ GEN++; try { speechSynthesis.cancel(); } catch(e){} app.hidden = true; document.body.style.overflow = ''; sv.innerHTML = ''; try { if (document.fullscreenElement) document.exitFullscreen(); } catch(e){} }
 let YON_GEC = false;
-function yonKontrol(){ $('cevir').hidden = YON_GEC || !(innerHeight > innerWidth && innerWidth < 760); }
+function yonKontrol(){ $('cevir').hidden = app.hidden || YON_GEC || !(innerHeight > innerWidth && innerWidth < 760); }
 addEventListener('resize', yonKontrol);
 $('cevirGec').onclick = () => { YON_GEC = true; yonKontrol(); };
 $('haritaD').onclick = () => { if (AKTIF) harita(); else kapat(); };

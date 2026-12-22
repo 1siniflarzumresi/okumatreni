@@ -1,7 +1,7 @@
 // Kâşif Adası (3. sınıf): motor.js'ten ÖNCE yüklenir. Harita arka planı, maskot ve yapım aşamasındaki yerler.
 "use strict";
 window.DUNYA = {
-  ad: 'Kâşif Adası', kayit: 'ka3_ilerleme',
+  ad: 'Kâşif Adası', kapak: 'oyun3/kapak/', kayit: 'ka3_ilerleme',
   giris: 'Kâşif Adası\'na hoş geldin. Adada keşfedilecek çok yer var. Bir yere dokun.',
   yakinda: [],
   // Harita: el boyaması ada görseli (oyun3/s/harita.webp, 1376x768). Yer konumları görseldeki boş alanlara göre.

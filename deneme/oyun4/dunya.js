@@ -1,7 +1,7 @@
 // Balon Yolculuğu (4. sınıf): motor.js'ten ÖNCE yüklenir. Türkiye haritası (stilize), balon rotası, maskot Leylek.
 "use strict";
 window.DUNYA = {
-  ad: 'Balon Yolculuğu', kayit: 'by4_ilerleme',
+  ad: 'Balon Yolculuğu', kapak: 'oyun4/kapak/', kayit: 'by4_ilerleme',
   giris: 'Balonumuz Türkiye\'nin üstünde uçuyor. Bir durağa dokun, orada seni bir görev bekliyor.',
   yakinda: [],
   // El boyaması Türkiye haritası (oyun4/s/harita.webp, 2000x1116 → x = -80 + px·0,68). Kullanılmayan yuvarlakların üstünde süs.

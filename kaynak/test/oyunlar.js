@@ -2,10 +2,10 @@
 // Çıktı: sınıf · ders · yer · seviyeler; bitmeyen seviye BİTMEDİ, şık düğmesiyle cevaplanan [şık n/m] yazar.
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 (async () => { const b = await chromium.launch(), out = [], errs = [];
- const ac = async (s) => { const c = await b.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' }), p = await c.newPage(); p.on('pageerror', e => errs.push(s + ': ' + e.message)); p.on('console', m => m.type() === 'error' && errs.push(s + ': ' + m.text()));
-  await p.route('http://x/**', r => { const q = path.join(path.resolve(__dirname, '../../deneme'), decodeURIComponent(new URL(r.request().url()).pathname)); return fs.existsSync(q) ? r.fulfill({ path: q }) : r.fulfill({ status: 404, body: '' }); });
+ const ac = async (s) => { const c = await b.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' }), p = await c.newPage(); p.on('pageerror', e => errs.push(s + ': ' + e.message)); p.on('console', m => m.type() === 'error' && !/gstatic|firebase/.test(m.text() + m.location().url) && errs.push(s + ': ' + m.text()));
+  await p.route('http://x/**', r => { const q = path.join(path.resolve(__dirname, '../..'), decodeURIComponent(new URL(r.request().url()).pathname)); return fs.existsSync(q) ? r.fulfill({ path: q }) : r.fulfill({ status: 404, body: '' }); });
   await p.addInitScript(() => { window.__TEST = true; speechSynthesis.speak = () => {}; const o = window.setTimeout; window.setTimeout = (f, ms, ...a) => o(f, (ms || 0) / 12, ...a); });
-  await p.goto(`http://x/oyunlar-${s}.html`); await p.waitForTimeout(300); await p.click('#gir'); await p.waitForTimeout(200); return p; };
+  await p.goto(`http://x/deneme/oyunlar-${s}.html`); await p.waitForTimeout(300); await p.click('#gir'); await p.waitForTimeout(200); return p; };
  const is = []; for (const s of (process.argv[2] || '2,3,4').split(',').map(Number)) { const p = await ac(s); const ids = await p.evaluate(() => Object.values(YER).map(Y => [Y.id, Y.ad, Y.ders, Y.seviyeler.map(x => x[0])])); await p.context().close(); ids.forEach(y => is.push([s, y])); }
  const sec = process.argv[3] && process.argv[3].split(','), kuyruk = is.filter(q => !sec || sec.includes(q[1][0])); await Promise.all(Array.from({ length: 4 }, async () => { while (kuyruk.length) { const [s, [id, ad, ders, sv]] = kuyruk.shift(), p = await ac(s), r = [];
    for (let l = 0; l < 3; l++) { await p.evaluate(([i, l]) => seviyeBasla(i, l), [id, l]); let n = 0, sik = 0, son = false;

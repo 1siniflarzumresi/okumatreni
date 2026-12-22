@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://1siniflarzumresi.github.io/okumatreni/deneme/konu-anlatimi.html">
 <meta property="og:image" content="https://1siniflarzumresi.github.io/okumatreni/deneme/paylasim.png">
 <meta property="og:locale" content="tr_TR">
-<meta name="theme-color" content="#3a86ff">
+<meta name="theme-color" content="#1B78B8">
 <link rel="preload" href="fontlar/andika-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="ortak.css">
 <link rel="stylesheet" href="konu.css">
@@ -33,28 +33,27 @@
 .dizin .s{font-size:12px;color:var(--soluk);font-weight:400;margin-left:4px}
 .konular{display:flex;flex-direction:column;gap:12px;padding-bottom:40px}
 .konu-pdf{margin:0 0 20px;text-align:right}
-body.yazdir .ust,body.yazdir .alt,body.yazdir .baslik,body.yazdir .sekmeler,body.yazdir .dizin{display:none}body.yazdir{background:#fff}body.yazdir .konu{box-shadow:none;border:2px solid #e3ecf5}
+body.yazdir .ust,body.yazdir .manzara,body.yazdir .alt,body.yazdir .baslik,body.yazdir .sekmeler,body.yazdir .dizin{display:none}body.yazdir{background:#fff}body.yazdir .konu{box-shadow:none;border:2px solid #e3ecf5}
 
-@media print{.ust,.alt,.dizin,.sekmeler,.baslik{display:none}}
+@media print{.ust,.manzara,.alt,.dizin,.sekmeler,.baslik{display:none}}
 </style>
+<link rel="stylesheet" href="gorunum.css">
 </head>
 <body>
 <header class="ust"><div class="kap">
-  <a class="logo" href="index.html"><svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 2 26 13h-4l7 9h-5l7 10H3l7-10H5l7-9H8z" fill="#2e8b57"/><rect x="14.5" y="32" width="5" height="7" rx="1" fill="#c48a4f"/></svg>Ladin Ormanı</a>
-  <nav aria-label="Ana menü"><a class="ders-l" href="index.html#turkce">Türkçe</a><a class="ders-l" href="index.html#matematik">Matematik</a><a class="ders-l" href="index.html#hayat_bilgisi">Hayat Bilgisi</a><a href="konu-anlatimi.html" aria-current="page">Konu Anlatımı</a><a href="oyunlar-2.html">Oyunlar</a><a href="takvim.html">Takvim</a><span class="ayrac-m"></span></nav><span id="uye-alani"></span>
+  <a class="logo" href="index.html"><img src="../maskot/selam.webp" alt="" width="40" height="54">Ladin Ormanı</a>
+  <nav aria-label="Ana menü"><a class="ders-l" href="index.html#turkce">Türkçe</a><a class="ders-l" href="index.html#matematik">Matematik</a><a class="ders-l" href="index.html#hayat_bilgisi">Hayat Bilgisi</a><a href="konu-anlatimi.html" aria-current="page">Konu Anlatımı</a><a href="oyunlar.html">Oyunlar</a><a href="takvim.html">Takvim</a><span class="ayrac-m"></span></nav><span id="uye-alani"></span>
 </div></header>
 
+<section class="manzara"><div class="kap"><div class="yazi"><h1>Konu Anlatımı</h1><br><p id="aciklama"></p></div><img class="mas" src="../maskot/oku.webp" alt=""></div></section>
+
 <main class="kap">
-  <div class="baslik">
-    <h1>Konu Anlatımı</h1>
-    <p id="aciklama"></p>
-  </div>
   <div class="sekmeler" id="sekmeler"></div>
   <div class="dizin" id="dizin"></div>
   <div class="konular" id="konular"></div>
 </main>
 
-<footer class="alt"><div class="kap"><span>Ladin Ormanı · MEB Maarif Modeli'ne uygun materyaller</span><a href="kvkk.html">KVKK Aydınlatma Metni</a></div></footer>
+<footer class="alt"><div class="kap"><span>Ladin Ormanı · MEB programlarına uygun materyaller</span><a href="kvkk.html">KVKK Aydınlatma Metni</a></div></footer>
 
 <script src="ortak.js"></script>
 <script type="module" src="uyelik.js"></script>
@@ -66,7 +65,7 @@ body.yazdir .ust,body.yazdir .alt,body.yazdir .baslik,body.yazdir .sekmeler,body
 <script src="konu.js"></script>
 <script>
 (function(){
-  var SEKME = [["dil","Dil Bilgisi","Aa"],["mat","Matematik","12"],["hb","Hayat Bilgisi","🌿"],["fen","Fen Bilimleri","🔬"],["sb","Sosyal Bilgiler","🌍"]];
+  var SEKME = [["dil","Dil Bilgisi","Aa"],["mat","Matematik","12"],["hb","Hayat Bilgisi",'<img src="oyun2/r/yaprak.webp" alt="">'],["fen","Fen Bilimleri",'<img src="oyun2/h/mikroskop.webp" alt="">'],["sb","Sosyal Bilgiler",'<img src="oyun4/k/parsomen.webp" alt="">']];
   var sek = document.getElementById("sekmeler"), dizin = document.getElementById("dizin"), konular = document.getElementById("konular");
   sek.innerHTML = SEKME.map(function(s){ return '<button type="button" class="sekme" data-s="'+s[0]+'"><span>'+s[2]+'</span>'+s[1]+'</button>'; }).join("");
   function ciz(ad){
