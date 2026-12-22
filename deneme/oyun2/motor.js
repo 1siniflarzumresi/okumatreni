@@ -192,13 +192,13 @@ const kasabaArka = () => `<defs><linearGradient id="hGok" x1="0" y1="0" x2="0" y
     <path d="M600 760 L600 480 M600 480 C540 440 440 480 380 470 C300 455 240 380 170 330 M600 480 C700 430 880 420 1000 380 M600 480 C700 560 900 620 1040 620 M380 470 C330 520 260 540 210 590 M600 610 C530 640 480 660 440 690 M600 610 C680 640 740 660 780 690 M600 400 C700 380 740 300 770 260 M600 400 C520 380 470 300 440 240" fill="none" stroke="#f1dfb8" stroke-width="34" stroke-linecap="round"/>
     <path d="M600 760 L600 480 M600 480 C540 440 440 480 380 470 C300 455 240 380 170 330 M600 480 C700 430 880 420 1000 380 M600 480 C700 560 900 620 1040 620 M380 470 C330 520 260 540 210 590 M600 610 C530 640 480 660 440 690 M600 610 C680 640 740 660 780 690 M600 400 C700 380 740 300 770 260 M600 400 C520 380 470 300 440 240" fill="none" stroke="#e5cc97" stroke-width="34" stroke-dasharray="2 22" stroke-linecap="round"/>
     ${[[30, 300, .7], [70, 380, .6], [1160, 300, .7], [1130, 380, .55], [900, 250, .5], [960, 230, .45], [300, 250, .5], [380, 230, .4], [80, 720, .6], [1180, 730, .5], [300, 640, .45], [680, 330, .4], [480, 560, .4], [960, 700, .45]].map(([x, y, k]) => agac(x, y, k, ['#2e8b57', '#3a9d63', '#267a4a'][Math.round(x) % 3])).join('')}`;
-let SAYFA = 1;   // harita sayfası: YER.x.sayfa = 2 olan yerler ikinci sayfada görünür (yoksa tek sayfa)
+let SAYFA = 1;   // harita sayfası: YER.x.sayfa (1, 2, 3 …); adları DUNYA.sayfalar
 function harita(){
   if (AKTIF && YER[AKTIF.id]) SAYFA = YER[AKTIF.id].sayfa || 1;
   GEN++; try { speechSynthesis.cancel(); } catch(e){} AKTIF = null; KILIT = false;
   $('baslik').textContent = DUNYA.ad; app.classList.add('haritada'); ilerleme(0, 0); eylem(''); kartKapat(); bildirimKapat(); $('sonuc').hidden = true; $('secim').hidden = true;
   let s = DUNYA.arka ? DUNYA.arka(SAYFA) : kasabaArka();
-  const cokSayfa = Object.values(YER).some(Y => Y.sayfa === 2);
+  const sonSayfa = Math.max(...Object.values(YER).map(Y => Y.sayfa || 1)), sayfaAd = DUNYA.sayfalar || [];
   const yerler = Object.values(YER).filter(Y => (Y.sayfa || 1) === SAYFA).sort((a, b) => a.harita.y - b.harita.y);
   s += YAKINDA.filter(o => !Object.values(YER).some(Y => Y.ad === o.ad)).map(o => `<g class="yakinda" transform="translate(${o.x} ${o.y})">${golge(0, 4, 60)}<rect x="-50" y="-80" width="100" height="80" fill="#f1eadb" stroke="#c9b48c" stroke-width="3"/><path d="M-50 -80 L50 0 M50 -80 L-50 0 M-50 -40 L50 -40" stroke="#c48a4f" stroke-width="5"/><path d="M-8 -6 L0 -26 L8 -6 Z" fill="#f4a100"/><path d="M-5 -14 L5 -14" stroke="#fff" stroke-width="3"/>
     <g transform="translate(0 22)"><rect x="-64" y="-14" width="128" height="30" rx="8" fill="#fff" opacity=".9"/><text y="7" text-anchor="middle" class="ttkb" font-size="19" fill="#5b6b7b">${esc(o.ad)}</text></g><text y="-90" text-anchor="middle" font-size="15" font-family="Andika" fill="#8a6a3a" font-weight="700">Yapım aşamasında</text></g>`).join('');
@@ -206,10 +206,11 @@ function harita(){
     return `<g class="yer" data-yer="${Y.id}" transform="translate(${x} ${y})">${Y.bina()}<g transform="translate(0 28)"><rect x="-84" y="-18" width="168" height="40" rx="12" fill="#fff" stroke="${Y.renk}" stroke-width="4"/><text y="10" text-anchor="middle" class="ttkb" font-size="${Math.min(24, Math.floor(24 * 154 / olc(Y.ad, 24)))}" fill="#1f2a24">${esc(Y.ad)}</text>
       <text y="44" text-anchor="middle" font-size="22" fill="#f4a100" stroke="#b45309" stroke-width=".8">${st.map(v => v ? '★' : '☆').join('')}</text></g></g>`; }).join('');
   s += DUNYA.maskot ? DUNYA.maskot() : `<g transform="translate(1120 210)">${sincap()}<g transform="translate(-190 -150)"><rect x="-150" y="-40" width="300" height="74" rx="18" fill="#fff" stroke="#3a86ff" stroke-width="3"/><path d="M110 30 L160 70 L130 30 Z" fill="#fff" stroke="#3a86ff" stroke-width="3"/><path d="M108 31 L134 31" stroke="#fff" stroke-width="5"/><text y="-6" text-anchor="middle" class="ttkb" font-size="22">Kasabaya hoş geldin!</text><text y="24" text-anchor="middle" class="ttkb" font-size="22">Bir yere dokun.</text></g></g>`;
-  if (cokSayfa) s += `<g class="sayfaD" role="button" transform="translate(${SAYFA === 1 ? 1010 : 190} 708)" style="cursor:pointer"><rect x="-168" y="-32" width="336" height="64" rx="32" fill="#f4a100" stroke="#fff" stroke-width="5"/><text y="10" text-anchor="middle" class="ttkb" font-size="28" fill="#fff">${SAYFA === 1 ? (DUNYA.sayfa2 || 'İkinci harita') + ' ➜' : '⬅ ' + (DUNYA.sayfa1 || 'İlk harita')}</text></g>`;
+  const [dx0, dx1] = DUNYA.sayfaX || [190, 1010];
+  [SAYFA > 1 && [SAYFA - 1, dx0], SAYFA < sonSayfa && [SAYFA + 1, dx1]].filter(Boolean).forEach(([n, x]) => { s += `<g class="sayfaD" data-s="${n}" role="button" transform="translate(${x} 708)" style="cursor:pointer"><rect x="-150" y="-30" width="300" height="60" rx="30" fill="#f4a100" stroke="#fff" stroke-width="5"/><text y="10" text-anchor="middle" class="ttkb" font-size="26" fill="#fff">${n < SAYFA ? '⬅ ' : ''}${sayfaAd[n - 1] || n + '. harita'}${n > SAYFA ? ' ➜' : ''}</text></g>`; });
   sv.innerHTML = s;
   setInstr(DUNYA.giris);
-  const sd = sv.querySelector('.sayfaD'); if (sd) sd.addEventListener('click', () => { sPop(); SAYFA = 3 - SAYFA; harita(); });
+  sv.querySelectorAll('.sayfaD').forEach(g => g.addEventListener('click', () => { sPop(); SAYFA = +g.dataset.s; harita(); }));
   sv.querySelectorAll('.yer').forEach(g => { g.addEventListener('click', () => { sPop(); yerSec(g.dataset.yer); }); });
 }
 

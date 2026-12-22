@@ -33,16 +33,6 @@ YER.saglik = {
 };
 
 /* ===================== TRAFİK PARKI ===================== */
-const LEVHA2 = {
-  dur: '<polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="#e63946" stroke="#fff" stroke-width="4"/><polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="none" stroke="#1f2a24" stroke-width="2"/><text x="50" y="62" text-anchor="middle" font-family="Andika" font-size="31" fill="#fff" font-weight="700">DUR</text>',
-  yaya: '<rect x="6" y="6" width="88" height="88" rx="8" fill="#1d6fd8" stroke="#1f2a24" stroke-width="2"/><polygon points="50,16 86,82 14,82" fill="#fff"/><circle cx="52" cy="40" r="5" fill="#1f2a24"/><path d="M50 46 L46 62 M50 46 L58 58 M46 62 L40 74 M46 62 L54 74 M48 52 L40 58" stroke="#1f2a24" stroke-width="4" stroke-linecap="round"/><path d="M24 78 H76" stroke="#1f2a24" stroke-width="3" stroke-dasharray="6 4"/>',
-  okul: '<polygon points="50,6 96,90 4,90" fill="#fff" stroke="#e63946" stroke-width="9" stroke-linejoin="round"/><circle cx="40" cy="44" r="5" fill="#1f2a24"/><circle cx="60" cy="50" r="4" fill="#1f2a24"/><path d="M40 50 L38 66 L32 78 M38 66 L44 78 M40 54 L50 58 M60 55 L59 68 L55 78 M59 68 L64 78" stroke="#1f2a24" stroke-width="4" stroke-linecap="round" fill="none"/>',
-  bisiklet: '<circle cx="50" cy="50" r="44" fill="#1d6fd8" stroke="#1f2a24" stroke-width="2"/><circle cx="32" cy="60" r="12" fill="none" stroke="#fff" stroke-width="4"/><circle cx="68" cy="60" r="12" fill="none" stroke="#fff" stroke-width="4"/><path d="M32 60 L44 40 L60 40 L68 60 M44 40 L52 60 L60 40 M40 34 H50" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',
-  girilmez: '<circle cx="50" cy="50" r="44" fill="#e63946" stroke="#1f2a24" stroke-width="2"/><rect x="18" y="42" width="64" height="16" fill="#fff"/>',
-  durak: '<rect x="6" y="6" width="88" height="88" rx="8" fill="#1d6fd8" stroke="#1f2a24" stroke-width="2"/><rect x="24" y="24" width="52" height="44" rx="6" fill="#fff"/><rect x="30" y="30" width="40" height="18" fill="#1d6fd8"/><circle cx="34" cy="72" r="6" fill="#fff"/><circle cx="66" cy="72" r="6" fill="#fff"/>',
-  hastane: '<rect x="6" y="6" width="88" height="88" rx="8" fill="#1d6fd8" stroke="#1f2a24" stroke-width="2"/><rect x="22" y="22" width="56" height="56" fill="#fff"/><text x="50" y="67" text-anchor="middle" font-family="Andika" font-size="46" fill="#1d6fd8" font-weight="700">H</text>',
-};
-const levha2 = (ad, s) => `<g transform="scale(${s / 100}) translate(-50 -50)">${LEVHA2[ad]}</g>`;
 const LYER = [['okul', 'Okulun önü', H2('okul'), 'Yavaşla, çocuklar var.'], ['yaya', 'Yaya geçidi', H2('yaya-gecidi'), 'Yayalar buradan geçer.'], ['durak', 'Otobüs durağı', H2('okul-servisi'), 'Otobüs burada durur.'], ['bisiklet', 'Bisiklet yolu', H2('kask'), 'Bu yol bisikletler için.'], ['hastane', 'Hastane yolu', H2('ambulans'), 'Yakında hastane var.'], ['dur', 'Araçların durduğu yer', R('araba'), 'Dur, yolu kontrol et.'], ['girilmez', 'Girmesi yasak sokak', null, 'Bu yola araç giremez.']];
 const ACIL = [['Mutfakta yangın çıktı.', 'a'], ['Yaralı biri yerde yatıyor, kalkamıyor.', 'a'], ['Evde güçlü gaz kokusu var.', 'a'], ['İki araba çarpıştı, yaralı var.', 'a'], ['Birisi denizde boğuluyor.', 'a'], ['Dedem bayıldı, uyanmıyor.', 'a'], ['Oyuncağım kırıldı.', 'b'], ['Kalemimi kaybettim.', 'b'], ['Canım sıkılıyor.', 'b'], ['Dizim biraz sıyrıldı.', 'b'], ['Kardeşim topumu aldı.', 'b'], ['Ödevimi evde unuttum.', 'b']];
 YER.trafik = {
@@ -173,7 +163,6 @@ YER.mevsim = {
 };
 
 /* ===================== BAYRAM MEYDANI ===================== */
-const bayrakTR = (x, y, h) => { const G = h; return `<g transform="translate(${x} ${y})"><rect width="${G * 1.5}" height="${G}" fill="#e30a17"/><circle cx="${G * .5}" cy="${G * .5}" r="${G * .25}" fill="#fff"/><circle cx="${G * .5625}" cy="${G * .5}" r="${G * .2}" fill="#e30a17"/><path d="${Array.from({ length: 10 }, (_, i) => { const a = Math.PI + i * Math.PI / 5, r = (i % 2 ? .04775 : .125) * G; return (i ? 'L' : 'M') + (G * .8208 + Math.cos(a) * r).toFixed(2) + ' ' + (G * .5 + Math.sin(a) * r).toFixed(2); }).join(' ')} Z" fill="#fff"/></g>`; };
 const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const MGUN = [['23 Nisan', 'Ulusal Egemenlik ve Çocuk Bayramı', 3], ['19 Mayıs', 'Atatürk\'ü Anma, Gençlik ve Spor Bayramı', 4], ['30 Ağustos', 'Zafer Bayramı', 7], ['29 Ekim', 'Cumhuriyet Bayramı', 9]];
 YER.bayram = {

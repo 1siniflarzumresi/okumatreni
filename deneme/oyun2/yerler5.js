@@ -1,48 +1,8 @@
-// Ladin Kasabası, Aşağı Mahalle 1: ortak yardımcılar + Matematik (Oyuncak Atölyesi, Limonata Bahçesi, Kurye Yolu, Dondurma Kulübesi).
-// Yerler elle oynanır: sürükle ya da dokun-dokun; seçenek düğmesi yok. etkilesim.js'ten SONRA yüklenir.
+// Ladin Kasabası, Aşağı Mahalle 1: Matematik (Oyuncak Atölyesi, Limonata Bahçesi, Kurye Yolu, Dondurma Kulübesi).
+// Yerler elle oynanır: sürükle ya da dokun-dokun; seçenek düğmesi yok. yardim.js'ten SONRA yüklenir.
 "use strict";
-/* ---------- yardımcılar ---------- */
-const H2 = ad => `oyun2/h/${ad}.webp`;
-// el boyaması sahne; geniş ekranda iki yana aynalanır
-// kirp > 1: resmin kendi çerçevesi (kâğıt kenarı) görünmesin diye büyütülüp kırpılır
-const sahne2 = (src, kirp) => { const z = kirp || 1, im = `<svg x="-240" y="0" width="1680" height="760" viewBox="0 0 1680 760"><image href="${src}" x="${-840 * (z - 1)}" y="${-380 * (z - 1)}" width="${1680 * z}" height="${760 * z}" preserveAspectRatio="xMidYMid slice"/></svg>`; return `<rect x="-3000" y="-400" width="7200" height="1600" fill="#cfe3d0"/><g transform="translate(-479 0) scale(-1 1)">${im}</g><g transform="translate(2879 0) scale(-1 1)">${im}</g>${im}`; };
-const pano2 = (x, y, w, h, o) => `<rect x="${x}" y="${y + 7}" width="${w}" height="${h}" rx="26" fill="#000" opacity=".12"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="#fffdf6" fill-opacity="${o || .95}" stroke="#d9b77c" stroke-width="4"/>`;
-const yz = (t, x, y, px, renk, yer) => `<text x="${x}" y="${y}" text-anchor="${yer || 'middle'}" class="ttkb" font-size="${px}" fill="${renk || '#1f2a24'}">${_kes(t)}</text>`;
-const satirla = (t, px, w) => { const o = ['']; String(t).split(' ').forEach(k => { const d = (o[o.length - 1] + ' ' + k).trim(); if (olc(d, px) > w && o[o.length - 1]) o.push(k); else o[o.length - 1] = d; }); return o; };
-const cokSatir = (t, x, y, px, w, renk, yer) => satirla(t, px, w).map((s, i) => yz(s, x, y + i * px * 1.4, px, renk, yer)).join('');
-const im2 = (src, x, y, w) => `<image href="${src}" x="${x - w / 2}" y="${y - w / 2}" width="${w}" height="${w}"/>`;
-const kis = (src, x, y, w) => `<g class="karakter">${golge(x, y + 2, w * .3)}<image href="${src}" x="${x - w / 2}" y="${y - w}" width="${w}" height="${w}"/></g>`;
-const bina2 = (src, rozet) => () => `${golge(0, 2, 70)}<image href="${src}" x="-68" y="-130" width="136" height="136"/>${rozet ? `<g transform="translate(46 -18)"><circle r="25" fill="#fffdf6" stroke="#8a5a2b" stroke-width="3"/>${rozet}</g>` : ''}`;
-const renkKoyu = c => '#' + c.slice(1).match(/../g).map(h => Math.round(parseInt(h, 16) * .72).toString(16).padStart(2, '0')).join('');
-// Öğeleri hedeflere taşı. ogeler: [{ x, y, svg }]; hedefBul(x, y) → hedef no ya da -1; birak(i, h, g) → true (öğe tahtadan kalkar) / false (yerine döner)
-// tek = true: öğeye bir kez dokunmak da birak(i, 0) sayılır (tek hedef varsa)
-function tasima(kat, ogeler, hedefBul, birak, tek){
-  let sec = null; const G = [];
-  const isaret = g => { sec = g; G.forEach(q => q.classList.toggle('secili', q === g)); };
-  const dene = (g, h) => { isaret(null); const ok = birak(+g.dataset.i, h, g); if (ok) g.remove(); return ok; };
-  ogeler.forEach((o, i) => { const g = S(kat, `<g class="tutT" data-i="${i}" data-x="${o.x}" data-y="${o.y}" transform="translate(${o.x} ${o.y})" style="cursor:grab">${o.svg}</g>`); G.push(g);
-    surukle(g, { dokun: () => { if (tek) { dene(g, 0); return; } sTik(); isaret(sec === g ? null : g); }, birak: (x, y) => { const h = hedefBul(x, y); if (h < 0) { isaret(null); return false; } return dene(g, h); } }); });
-  sv.onclick = e => { if (!kat.isConnected || KILIT || !sec || e.target.closest('.tutT')) return; const p = nokta(e), h = hedefBul(p.x, p.y); if (h >= 0) dene(sec, h); };
-  return G;
-}
-const kutuda = L => (x, y) => L.findIndex(b => icinde(x, y, b));
-
 /* ===================== OYUNCAK ATÖLYESİ: cisimler, şekiller, simetri ===================== */
-const K_ = 'stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"';
-const kupC = (a, b, c, ek) => `<g><path d="M-32 -18 L8 -18 L30 -40 L-10 -40 Z" fill="${b}" ${K_}/><path d="M8 -18 L30 -40 L30 0 L8 22 Z" fill="${c}" ${K_}/><rect x="-32" y="-18" width="40" height="40" fill="${a}" ${K_}/>${ek || ''}</g>`;
-const prizC = (a, b, c, w, h, ek) => `<g><path d="M${-w} ${-h} L${w - 18} ${-h} L${w} ${-h - 18} L${-w + 18} ${-h - 18} Z" fill="${b}" ${K_}/><path d="M${w - 18} ${-h} L${w} ${-h - 18} L${w} ${h - 18} L${w - 18} ${h} Z" fill="${c}" ${K_}/><rect x="${-w}" y="${-h}" width="${2 * w - 18}" height="${2 * h}" fill="${a}" ${K_}/>${ek || ''}</g>`;
-const silC = (a, b, w, h, ek) => `<g><path d="M${-w} ${-h} V${h} A${w} ${w * .32} 0 0 0 ${w} ${h} V${-h}" fill="${a}" ${K_}/><ellipse cy="${-h}" rx="${w}" ry="${w * .32}" fill="${b}" ${K_}/>${ek || ''}</g>`;
-const CISIM = {
-  'Küp': [['zar', kupC('#fff', '#f1f3f5', '#dee2e6', '<g fill="#e03131"><circle cx="-12" cy="2" r="5"/><circle cx="-23" cy="-9" r="4"/><circle cx="-1" cy="13" r="4"/></g><circle cx="10" cy="-29" r="4" fill="#1f2a24"/>')], ['hediye', kupC('#ff8fa3', '#ffb3c1', '#e5677d', '<path d="M-12 -18 V22 M-12 -18 L10 -40" stroke="#ffd43b" stroke-width="7"/><path d="M0 -31 q-14 -16 -16 -2 q4 8 16 2 q14 -16 16 -2 q-4 8 -16 2" fill="#ffd43b" stroke="#b8860b" stroke-width="2"/>')], ['tahta blok', kupC('#e3b47c', '#f1cfa0', '#b98046', yz('A', -12, 14, 34, '#7a3e00'))]],
-  'Dikdörtgen prizma': [['ayakkabı kutusu', prizC('#74c0fc', '#a5d8ff', '#4d96cf', 44, 18, '<rect x="-44" y="-18" width="70" height="9" fill="#1971c2"/>')], ['süt kutusu', prizC('#fff', '#d0ebff', '#a5d8ff', 24, 34, '<rect x="-24" y="-4" width="30" height="22" fill="#4dabf7"/>')], ['kitap', prizC('#51cf66', '#fff', '#e9ecef', 36, 25, '<path d="M-24 -10 H8 M-24 2 H0" stroke="#fff" stroke-width="5"/>')]],
-  'Silindir': [['konserve', silC('#e8590c', '#dee2e6', 25, 30, '<rect x="-25" y="-8" width="50" height="22" fill="#fff4e6"/><circle cy="4" r="8" fill="#e03131"/>')], ['davul', silC('#e03131', '#fff4e6', 38, 18, '<path d="M-36 -12 L-18 24 L0 -8 L18 24 L36 -12" fill="none" stroke="#ffd43b" stroke-width="4"/>')], ['bardak', silC('#96f2d7', '#e6fcf5', 22, 30, '')]],
-  'Koni': [['dondurma külahı', `<g><path d="M-22 -8 L22 -8 L0 42 Z" fill="#e3b47c" ${K_}/><path d="M-12 -8 L8 24 M12 -8 L-8 24" stroke="#b98046" stroke-width="2.5"/><ellipse cy="-8" rx="22" ry="7" fill="#c98f52" ${K_}/></g>`], ['parti şapkası', `<g><path d="M0 -44 L28 30 A28 9 0 0 1 -28 30 Z" fill="#cc5de8" ${K_}/><circle cy="-44" r="8" fill="#ffd43b" ${K_}/><circle cx="-6" cy="4" r="5" fill="#fff"/><circle cx="10" cy="20" r="5" fill="#fff"/></g>`], ['trafik konisi', `<g><path d="M-6 -40 H6 L24 28 H-24 Z" fill="#fd7e14" ${K_}/><path d="M-13 -8 H13 L17 8 H-17 Z" fill="#fff"/><rect x="-34" y="28" width="68" height="10" rx="3" fill="#e8590c" ${K_}/></g>`]],
-  'Küre': [['top', im2(R('top'), 0, -2, 86)], ['portakal', im2(R('mandalina'), 0, -2, 86)], ['bilye', `<g><circle r="30" fill="#4dabf7" ${K_}/><path d="M-20 -14 Q0 -4 18 -20 M-26 8 Q0 20 26 4" stroke="#1864ab" stroke-width="6" fill="none"/><ellipse cx="-10" cy="-14" rx="8" ry="5" fill="#fff" opacity=".8"/></g>`]],
-};
 const CIS_IPUCU = { 'Küp': 'Bu cismin bütün yüzleri birbirine eş kare.', 'Dikdörtgen prizma': 'Bu cismin yüzleri dikdörtgen. Her yönden aynı boyda mı?', 'Silindir': 'Bu cismin altı ve üstü daire. Yan yatırınca yuvarlanır.', 'Koni': 'Bu cismin bir ucu sivri, altı daire.', 'Küre': 'Bu cismin köşesi ve düz yüzü yok. Her yöne yuvarlanır.' };
-// Şekil: ortası 0,0; w × h
-const sekilD = (t, w, h, renk, bos) => { const a = bos ? `fill="#fffdf6" fill-opacity=".7" stroke="#8a7a5c" stroke-width="3" stroke-dasharray="9 7"` : `fill="${renk}" stroke="${renkKoyu(renk)}" stroke-width="4" stroke-linejoin="round"`;
-  return t === 'daire' ? `<ellipse rx="${w / 2}" ry="${h / 2}" ${a}/>` : t === 'ucgen' ? `<path d="M0 ${-h / 2} L${w / 2} ${h / 2} L${-w / 2} ${h / 2} Z" ${a}/>` : `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" ${a}/>`; };
 const SEKAD = { daire: 'daire', ucgen: 'üçgen', kare: 'kare', dik: 'dikdörtgen' };
 // [tür, x, y, w, h, dönme, renk] — çizim sırası arkadan öne
 const YAPBOZ = [
@@ -114,7 +74,6 @@ const BIRIM = [['kalemin uzunluğu', 'cm', 'kalem'], ['ağacın boyu', 'm', 'aga
   ['kuzunun ağırlığı', 'kg', 'kuzu'], ['anahtarın uzunluğu', 'cm', 'anahtar'], ['geminin uzunluğu', 'm', 'gemi'], ['valizin ağırlığı', 'kg', 'valiz'], ['tarağın uzunluğu', 'cm', 'tarak'], ['evin yüksekliği', 'm', 'ev'], ['unun ağırlığı', 'kg', 'un']];
 // Kap: [ad, en, boy, kaç bardak]
 const KAPLAR = [[['uzun şişe', 96, 270, 4], ['geniş kâse', 270, 130, 6]], [['ince vazo', 84, 290, 3], ['tencere', 230, 170, 7]], [['uzun sürahi', 130, 280, 6], ['geniş kova', 220, 200, 8]], [['uzun şişe', 104, 290, 5], ['alçak tencere', 260, 110, 5]]];
-const agirlik = (n, s) => `<g transform="scale(${s || 1})"><path d="M-13 -36 a13 13 0 0 1 26 0" fill="none" stroke="#5c4a1e" stroke-width="7"/><path d="M-26 -34 H26 L36 32 H-36 Z" fill="#e0b13a" stroke="#8a6a14" stroke-width="4" stroke-linejoin="round"/>${yz(n, 0, 8, 34, '#4a3608')}${yz('kg', 0, 28, 17, '#4a3608')}</g>`;
 YER.limonata = {
   id: 'limonata', sayfa: 2, ad: 'Limonata Bahçesi', ders: 'Matematik', beceri: 'Sıvı ölçme, tartma ve ölçü birimleri', ikon: '🍋', renk: '#d9a400', harita: { x: 545, y: 286 }, gorevSay: [4, 4, 3],
   hikaye: 'Tilki Teyze bahçede limonata satıyor. Hangi kap daha çok alır? Limon çuvalı kaç kilogram? Ölçmeden bilemeyiz, birlikte ölçelim.',
