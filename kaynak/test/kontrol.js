@@ -24,6 +24,7 @@ const URL = 'file://' + path.resolve(__dirname, '..', '..', 'oyunlar.html');
       const ok = t => [...t.toLocaleLowerCase('tr-TR')].filter(c => 'abcçdefgğhıijklmnoöprsştuüvyz'.includes(c)).every(c => K.includes(c));
       const out = [];
       document.querySelectorAll('.game[data-game] .art .kb').forEach(e => { if (!ok(e.textContent)) out.push('kart:' + e.closest('.game').dataset.game + ':' + e.textContent); });
+      document.querySelectorAll('.game[data-game] .art img').forEach(e => { const g = e.closest('.game').dataset.game; if (KHARF[g] && !e.src.includes('-0.') && !ok(KHARF[g])) out.push('kart resmi:' + g); });
       for (const g of ['sepet','ilk','kelime','hece','hafiza','balon','iz']) {
         openGame(g, L); const SV = RUN && RUN.basla ? [1, 2, 3].filter(l => document.querySelector('.lvl[data-l="' + l + '"]')) : [0];
         for (let r = 0; r < Math.max(3, SV.length + 1); r++) {

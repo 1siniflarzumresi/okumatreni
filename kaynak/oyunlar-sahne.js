@@ -34,10 +34,7 @@ function tutma(svg, W, h){
 }
 // üç seviyeli oyun çatısı. o: {adlar: [[ad, resim]], n: [tur], tur(c), son: [söz]}
 // oyun kartının resmi = oyunun ilk seviye kartının resmi (oyunu açmadan sorulur)
-let KARTBAK = false;
-const kartR = (g, arg) => { KARTBAK = true; try { const a = GAMES[g](arg); return Array.isArray(a) ? a[0][1] : ''; } catch(e){ return ''; } finally { KARTBAK = false; } };
 function turluOyun(id, o){
-  if (KARTBAK) return o.adlar;
   let alive = true, tms = [], S = null;
   const c = {l: 1, k: 0, n: 6, st: {}, canli: () => alive, coz: null,
     T(fn, ms){ tms.push(setTimeout(() => { if (alive) fn(); }, ms)); },

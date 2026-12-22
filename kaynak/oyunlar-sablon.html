@@ -109,8 +109,6 @@ main{padding-block:22px 40px}
 .basket .lab small{display:block;font-family:var(--body);font-size:14px;font-weight:600}
 .basket .body.blab{align-content:center;min-height:110px}
 /* hafıza + iz */
-.mcard{display:inline-grid;place-items:center;width:40px;height:50px;border-radius:8px;background:#FFFFFF;box-shadow:0 0 0 2px #1E2464;color:#141833}
-.mcard.q{background:#1E2464;color:#FFFFFF}
 .memo{display:grid;gap:10px;width:100%;max-width:520px}
 .mc{border:0;aspect-ratio:3/4;max-width:100%;border-radius:14px;background:var(--navy);display:grid;place-items:center;font-family:var(--display);font-size:clamp(34px,9vw,52px);color:transparent;transition:transform .25s,background .25s;background-image:repeating-linear-gradient(45deg,transparent 0 8px,rgba(255,255,255,.08) 8px 12px)}
 .mc span{visibility:hidden}
@@ -353,9 +351,6 @@ main{padding-block:22px 40px}
 .code span.run{background:var(--red)}
 .code span svg,.arrow svg{width:24px;height:24px}
 .arrow{border:0;width:64px;height:64px;border-radius:16px;background:var(--navy);color:#FFFFFF;display:grid;place-items:center}
-.mini-frame{display:grid;grid-template-columns:repeat(5,16px);gap:3px;padding:4px;background:#FFFFFF;border-radius:6px}
-.mini-frame i{width:16px;height:16px;border-radius:3px;background:#E8ECF5;display:block}
-.mini-frame i.on{background:radial-gradient(circle,#E3051B 55%,#E8ECF5 58%)}
 .starbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}
 .starbar b{font-size:22px;color:var(--t-ko)}
 .letters-learned{display:flex;gap:6px;flex-wrap:wrap}
@@ -550,38 +545,38 @@ __GORUNUM__
       <h2 id="trHead" class="trhead">Türkçe oyunları <span class="trl kb" id="trLetter"></span></h2>
       <p class="lead" style="margin-top:-6px">Harfi değiştirmek için yukarıdaki harf yolundan bir durağa dokun.</p>
       <div class="games four">
-        <a class="game g5 fastcard" id="fastCard" href="hizli-okuma.html"><span class="tag">Okuma hızı</span>
-          <div class="art"><span class="kb" style="font-size:36px">ta · ne</span></div>
+        <a class="game g5 fastcard" id="fastCard" href="hizli-okuma.html">
+          <div class="art manz"><span class="hkart kb" id="fastHece"><b>a</b></span><img class="mas" src="maskot/kos.webp" alt=""></div>
           <div><h3>Hızlı Okuma</h3><p>Hecelerimiz ve kelimelerimiz tek tek gelsin, sen oku.</p></div></a>
-        <a class="game g2" id="akiciCard" href="akici-okuma.html"><span class="tag">Okuma merdiveni</span>
-          <div class="art"><svg viewBox="0 0 120 80" width="120" height="80"><rect x="10" y="8" width="34" height="11" rx="5.5" fill="#1E2464" opacity="1"/><rect x="10" y="25" width="58" height="11" rx="5.5" fill="#1E2464" opacity="1"/><rect x="10" y="42" width="82" height="11" rx="5.5" fill="#F9C74F" opacity="1"/><rect x="10" y="59" width="106" height="11" rx="5.5" fill="#1E2464" opacity="0.35"/></svg></div>
+        <a class="game g2" id="akiciCard" href="akici-okuma.html">
+          <div class="art manz"><span class="satir"><i></i><i></i><i></i><i></i></span><img class="mas" src="maskot/oku.webp" alt=""></div>
           <div><h3>Akıcı Okuma</h3><p>Satırlar uzadıkça sen de akıcı oku, yıldızları topla.</p></div></a>
-        <button class="game g1" data-game="sepet"><span class="tag">Sınıflandırma</span>
-          <div class="art">🧺<span class="kb" style="font-size:40px">Tt</span></div>
+        <button class="game g1" data-game="sepet">
+          <div class="art"><img src="kart/sepet.webp" alt="" loading="lazy"></div>
           <div><h3>Ses Sepeti</h3><p>Resmi tut, adını dinle, ilk sesinin sepetine at.</p></div></button>
-        <button class="game g5" data-game="hece"><span class="tag">Hece kurma</span>
-          <div class="art"><span>🌿</span><span class="kb" style="font-size:34px">na + ne</span></div>
+        <button class="game g5" data-game="hece">
+          <div class="art"><img src="kart/hece.webp" alt="" loading="lazy"></div>
           <div><h3>Hece Ustası</h3><p>Resmin adını hece kartlarıyla kur.</p></div></button>
-        <button class="game g2" data-game="kelime"><span class="tag">Kelime yazma</span>
-          <div class="art">🐴<span class="kb" style="font-size:38px">a t</span></div>
+        <button class="game g2" data-game="kelime">
+          <div class="art"><img src="kart/kelime.webp" alt="" loading="lazy"></div>
           <div><h3>Kelime Kur</h3><p>Resmin adını harflerle yaz.</p></div></button>
-        <button class="game g4" data-game="resfebe"><span class="tag">Bilmece</span>
-          <div class="art"></div>
+        <button class="game g4" data-game="resfebe">
+          <div class="art"><img src="kart/resfebe.webp" alt="" loading="lazy"></div>
           <div><h3>Resfebe</h3><p>Resim ile harfleri birleştir, çıkan kelimeyi deftere yaz.</p></div></button>
-        <button class="game g3" data-game="hafiza"><span class="tag">Eşleştirme</span>
-          <div class="art kb" style="font-size:36px;gap:8px"><span class="mcard">A</span><span class="mcard">a</span><span class="mcard q">?</span></div>
+        <button class="game g3" data-game="hafiza">
+          <div class="art"><img src="kart/hafiza.webp" alt="" loading="lazy"></div>
           <div><h3>Harf Hafızası</h3><p>Yumurtaları aç, eşleri bul.</p></div></button>
-        <button class="game g8" data-game="iz"><span class="tag">Yazma</span>
-          <div class="art">✍️<span class="kb" style="font-size:44px;opacity:.55">t</span></div>
+        <button class="game g8" data-game="iz">
+          <div class="art"><img src="kart/iz.webp" alt="" loading="lazy"></div>
           <div><h3>Harf İzi</h3><p>Harfin yolunda sür, sonra kendin yaz.</p></div></button>
-        <button class="game g6" data-game="okuyap"><span class="tag">Okuduğunu anlama</span>
-          <div class="art"></div>
+        <button class="game g6" data-game="okuyap">
+          <div class="art"><img src="kart/okuyap.webp" alt="" loading="lazy"></div>
           <div><h3>Oku ve Yap</h3><p>Cümleyi oku, ne diyorsa onu yap.</p></div></button>
-        <button class="game g2" data-game="cumle"><span class="tag">Cümle kurma</span>
-          <div class="art"></div>
+        <button class="game g2" data-game="cumle">
+          <div class="art"><img src="kart/cumle.webp" alt="" loading="lazy"></div>
           <div><h3>Cümle Kur</h3><p>Kelimeleri sırala, cümleyi kur.</p></div></button>
-        <button class="game g4" data-game="balon"><span class="tag">Harf avı</span>
-          <div class="art">🎈<span style="font-size:34px">🎈🎈</span></div>
+        <button class="game g4" data-game="balon">
+          <div class="art"><img src="kart/balon.webp" alt="" loading="lazy"></div>
           <div><h3>Harf Balonları</h3><p>Doğru harfin balonunu patlat.</p></div></button>
       </div>
     </div>
@@ -589,86 +584,86 @@ __GORUNUM__
       <h2>Matematik oyunları</h2>
       <h3 class="mathgroup">Sayılar</h3>
       <div class="games five">
-        <button class="game g3" data-game="goster" data-mat="1.1.1"><span class="tag">Temsil</span>
-          <div class="art"><div class="mini-frame"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+        <button class="game g3" data-game="goster" data-mat="1.1.1">
+          <div class="art"><img src="kart/goster.webp" alt="" loading="lazy"></div>
           <div><h3>Sayıyı Göster</h3><p>Sayıyı parmaklarınla, abaküsle göster.</p></div></button>
-        <button class="game g8" data-game="tablo" data-mat="1.1.1 1.1.5"><span class="tag">20'lik tablo</span>
-          <div class="art tabloart"></div>
+        <button class="game g8" data-game="tablo" data-mat="1.1.1 1.1.5">
+          <div class="art"><img src="kart/tablo.webp" alt="" loading="lazy"></div>
           <div><h3>Otopark</h3><p>20'lik tabloda park et, numaraları bul.</p></div></button>
-        <button class="game g3" data-game="dogru" data-mat="1.1.1 1.2.1 1.2.2"><span class="tag">Sayı doğrusu</span>
-          <div class="art dogruart"></div>
+        <button class="game g3" data-game="dogru" data-mat="1.1.1 1.2.1 1.2.2">
+          <div class="art"><img src="kart/dogru.webp" alt="" loading="lazy"></div>
           <div><h3>Sayı Doğrusu</h3><p>Kurbağayla zıpla, asansörle kat çık.</p></div></button>
-        <button class="game g6" data-game="kac" data-mat="1.1.2"><span class="tag">Sayma</span>
-          <div class="art"><img class="kimg" src="oyun-resim/elma.webp" alt="" loading="lazy" style="width:50px"><img class="kimg" src="oyun-resim/elma.webp" alt="" loading="lazy" style="width:50px"><span class="kb" style="font-size:40px">?</span></div>
+        <button class="game g6" data-game="kac" data-mat="1.1.2">
+          <div class="art"><img src="kart/kac.webp" alt="" loading="lazy"></div>
           <div><h3>Kaç Tane?</h3><p>Tek tek kutuya koy, koyarken say.</p></div></button>
-        <button class="game g2" data-game="tren" data-mat="1.1.3 1.1.5"><span class="tag">Kavram zinciri</span>
-          <div class="art">🚂<span style="font-size:34px">🚃🚃</span></div>
+        <button class="game g2" data-game="tren" data-mat="1.1.3 1.1.5">
+          <div class="art"><img src="kart/tren.webp" alt="" loading="lazy"></div>
           <div><h3>Sayı Treni</h3><p>Vagonlar karıştı. Treni doğru sırayla doldur.</p></div></button>
-        <button class="game g6" data-game="sira" data-mat="1.1.3"><span class="tag">Sıra sayıları</span>
-          <div class="art">🚪<span style="font-size:32px">🐶🐱🐰</span></div>
+        <button class="game g6" data-game="sira" data-mat="1.1.3">
+          <div class="art"><img src="kart/sira.webp" alt="" loading="lazy"></div>
           <div><h3>Sıra Kimde?</h3><p>Otobüs sırasında say: üçüncü kim?</p></div></button>
-        <button class="game g7" data-game="cokaz" data-mat="1.1.4"><span class="tag">Karşılaştırma</span>
-          <div class="art" style="font-size:34px"><img class="kimg" src="oyun-resim/sincap.webp" alt="" loading="lazy" style="width:60px"><img class="kimg" src="oyun-resim/ceviz.webp" alt="" loading="lazy" style="width:40px"></div>
+        <button class="game g7" data-game="cokaz" data-mat="1.1.4">
+          <div class="art"><img src="kart/cokaz.webp" alt="" loading="lazy"></div>
           <div><h3>Hangisi Çok?</h3><p>Eşleştir, artan var mı gör.</p></div></button>
-        <button class="game g5" data-game="ritim" data-mat="1.1.5"><span class="tag">Ritmik sayma</span>
-          <div class="art"><span style="font-size:34px">🐸</span><span class="kb" style="font-size:30px">2 4 ?</span></div>
+        <button class="game g5" data-game="ritim" data-mat="1.1.5">
+          <div class="art"><img src="kart/ritim.webp" alt="" loading="lazy"></div>
           <div><h3>Ritmik Sayma</h3><p>Kurbağayı taştan taşa zıplat, ritmik say.</p></div></button>
-        <button class="game g4" data-game="oruntu" data-mat="1.1.6"><span class="tag">Örüntü</span>
-          <div class="art"><span style="font-size:30px">🔴🔵🔴🔵</span><span class="kb" style="font-size:34px">?</span></div>
+        <button class="game g4" data-game="oruntu" data-mat="1.1.6">
+          <div class="art"><img src="kart/oruntu.webp" alt="" loading="lazy"></div>
           <div><h3>Örüntü</h3><p>Kolyeyi diz, davulla ritim tut.</p></div></button>
-        <button class="game g3" data-game="tahmin" data-mat="1.1.7"><span class="tag">Tahmin</span>
-          <div class="art"><span style="font-size:34px">🍬🍬</span><span class="kb" style="font-size:34px">≈ ?</span></div>
+        <button class="game g3" data-game="tahmin" data-mat="1.1.7">
+          <div class="art"><img src="kart/tahmin.webp" alt="" loading="lazy"></div>
           <div><h3>Tahmin Et</h3><p>Kavanozda yaklaşık kaç bilye var?</p></div></button>
-        <button class="game g7" data-game="sayiyeri" data-mat="1.1.1 1.1.7"><span class="tag">Sayı hissi</span>
-          <div class="art"></div>
+        <button class="game g7" data-game="sayiyeri" data-mat="1.1.1 1.1.7">
+          <div class="art"><img src="kart/sayiyeri.webp" alt="" loading="lazy"></div>
           <div><h3>Sayının Yeri</h3><p>Kuşu teldeki yerine kondur.</p></div></button>
-        <button class="game g4" data-game="gizli" data-mat="1.1.5"><span class="tag">Sayı ilişkileri</span>
-          <div class="art"></div>
+        <button class="game g4" data-game="gizli" data-mat="1.1.5">
+          <div class="art"><img src="kart/gizli.webp" alt="" loading="lazy"></div>
           <div><h3>Gizli Tablo</h3><p>Sayılar saklandı! Sincabın yolunu tamamla.</p></div></button>
       </div>
       <h3 class="mathgroup">İşlemler ve paralar</h3>
       <div class="games five">
-        <button class="game g5" data-game="kule" data-mat="1.1.1 1.2.1 1.2.3"><span class="tag">Parça-bütün</span>
-          <div class="art kuleart"></div>
+        <button class="game g5" data-game="kule" data-mat="1.1.1 1.2.1 1.2.3">
+          <div class="art"><img src="kart/kule.webp" alt="" loading="lazy"></div>
           <div><h3>Küp Kuleleri</h3><p>Vinçle küpleri taşı, kuleler kur.</p></div></button>
-        <button class="game g6" data-game="ciftlik" data-mat="1.1.1"><span class="tag">Onluk-birlik</span>
-          <div class="art ciftlikart"></div>
+        <button class="game g6" data-game="ciftlik" data-mat="1.1.1">
+          <div class="art"><img src="kart/ciftlik.webp" alt="" loading="lazy"></div>
           <div><h3>Çiftlik Kamyonu</h3><p>10 balya bir palet olur. Kamyonu yükle.</p></div></button>
-        <button class="game g3" data-game="havuz" data-mat="1.2.1 1.2.2"><span class="tag">Artış-azalış</span>
-          <div class="art havuzart"></div>
+        <button class="game g3" data-game="havuz" data-mat="1.2.1 1.2.2">
+          <div class="art"><img src="kart/havuz.webp" alt="" loading="lazy"></div>
           <div><h3>Havuz</h3><p>Kovalar gelip gidiyor. Su çizginin neresinde?</p></div></button>
-        <button class="game g1" data-game="islem" data-mat="1.2.1 1.2.2"><span class="tag">Problem</span>
-          <div class="art"><img class="kimg" src="oyun-resim/kus.webp" alt="" loading="lazy" style="width:50px"><img class="kimg" src="oyun-resim/kus.webp" alt="" loading="lazy" style="width:50px"><span class="kb" style="font-size:40px">?</span></div>
+        <button class="game g1" data-game="islem" data-mat="1.2.1 1.2.2">
+          <div class="art"><img src="kart/islem.webp" alt="" loading="lazy"></div>
           <div><h3>Ne Oldu?</h3><p>Kuşlar geldi, gitti. Şimdi kaç tane?</p></div></button>
-        <button class="game g2" data-game="terazi" data-mat="1.2.3"><span class="tag">Eşittir</span>
-          <div class="art"><span style="font-size:40px">⚖️</span></div>
+        <button class="game g2" data-game="terazi" data-mat="1.2.3">
+          <div class="art"><img src="kart/terazi.webp" alt="" loading="lazy"></div>
           <div><h3>Terazi</h3><p>Küpleri kefelere koy, dengele.</p></div></button>
-        <button class="game g7" data-game="ev" data-mat="1.2.4"><span class="tag">Toplama-çıkarma</span>
-          <div class="art"><span style="font-size:40px">🏠</span><span class="kb" style="font-size:30px">3 + 4</span></div>
+        <button class="game g7" data-game="ev" data-mat="1.2.4">
+          <div class="art"><img src="kart/ev.webp" alt="" loading="lazy"></div>
           <div><h3>Sayı Evleri</h3><p>Hayvanları iki odaya paylaştır.</p></div></button>
-        <button class="game g8" data-game="market" data-mat="1.1.9"><span class="tag">Paralarımız</span>
-          <div class="art"><img class="kimg" src="oyun-resim/ekmek.webp" alt="" loading="lazy" style="width:58px"><span style="font-size:28px;font-weight:700">5 TL</span></div>
+        <button class="game g8" data-game="market" data-mat="1.1.9">
+          <div class="art"><img src="kart/market.webp" alt="" loading="lazy"></div>
           <div><h3>Market</h3><p>Paraları tezgâha koy, alışveriş yap.</p></div></button>
       </div>
       <h3 class="mathgroup">Geometri, ölçme ve veri</h3>
       <div class="games five">
-        <button class="game g8" data-game="yon" data-mat="1.3.1"><span class="tag">Yön ve mesafe</span>
-          <div class="art">🐞<span style="font-size:28px">➜</span>🌸</div>
+        <button class="game g8" data-game="yon" data-mat="1.3.1">
+          <div class="art"><img src="kart/yon.webp" alt="" loading="lazy"></div>
           <div><h3>Yön Bul</h3><p>Okları sırala, uğur böceğini çiçeğe götür.</p></div></button>
-        <button class="game g3" data-game="ikiz" data-mat="1.3.2"><span class="tag">Eşlik</span>
-          <div class="art"><span style="font-size:36px">🔷</span><span style="font-size:28px">=</span><span style="font-size:36px">🔷</span></div>
+        <button class="game g3" data-game="ikiz" data-mat="1.3.2">
+          <div class="art"><img src="kart/ikiz.webp" alt="" loading="lazy"></div>
           <div><h3>İkizini Bul</h3><p>Şekli çevir, ikizinin üstüne oturt.</p></div></button>
-        <button class="game g6" data-game="olc" data-mat="1.1.8"><span class="tag">Ölçme</span>
-          <div class="art"><svg viewBox="0 0 160 84" width="130" height="68" class="olcart"></svg></div>
+        <button class="game g6" data-game="olc" data-mat="1.1.8">
+          <div class="art"><img src="kart/olc.webp" alt="" loading="lazy"></div>
           <div><h3>Ölç Bakalım</h3><p>Önce tahmin et, sonra ataçları uç uca diz.</p></div></button>
-        <button class="game g4" data-game="agir" data-mat="1.1.4 1.1.8"><span class="tag">Akıl yürütme</span>
-          <div class="art agirart"></div>
+        <button class="game g4" data-game="agir" data-mat="1.1.4 1.1.8">
+          <div class="art"><img src="kart/agir.webp" alt="" loading="lazy"></div>
           <div><h3>Hangisi Ağır?</h3><p>Terazide tart, ağırdan hafife diz.</p></div></button>
-        <button class="game g5" data-game="sekil" data-mat="1.3.3 1.3.4 1.3.5"><span class="tag">Geometri</span>
-          <div class="art"><span style="font-size:36px">🔺🟦🟢</span></div>
+        <button class="game g5" data-game="sekil" data-mat="1.3.3 1.3.4 1.3.5">
+          <div class="art"><img src="kart/sekil.webp" alt="" loading="lazy"></div>
           <div><h3>Şekil Avı</h3><p>Resimde şekil ara, lastikle şekil yap.</p></div></button>
-        <button class="game g2" data-game="veri" data-mat="1.4.1"><span class="tag">Çetele ve grafik</span>
-          <div class="art"><span style="font-size:34px">🐶🐱</span><span class="kb" style="font-size:30px">||||</span></div>
+        <button class="game g2" data-game="veri" data-mat="1.4.1">
+          <div class="art"><img src="kart/veri.webp" alt="" loading="lazy"></div>
           <div><h3>Veri Dedektifi</h3><p>Çetele tut, grafiği oku.</p></div></button>
       </div>
     </div>
@@ -879,19 +874,17 @@ function drawStop(){
 let KSEL = CUR;
 let SELL = letters(W[CUR])[0] || 'A';
 function wordFor(L, test){ const c = (WORDS[L] || []).filter(([e,w]) => !test || test(w)); return c.length ? c[0] : null; }
+// kart resminde (kart/<oyun>.webp) yazılı harfler: hepsi öğretilmemişse harfsiz sürüm (-0) görünür
+const KHARF = {hece: 'NAE', kelime: 'AT', resfebe: 'ATL', cumle: 'ANET', balon: 'ANET'};
 function drawLetterCards(){
   const L = SELL, l = lower(L);
-  const set = (g, html) => { const c = document.querySelector(`.game[data-game="${g}"]`); if (!c) return; c.dataset.arg = L; c.querySelector('.art').innerHTML = html; };
-  set('sepet', `<img class="kimg" src="${OTIMG.sepet[0]}" alt="" style="width:74px"><span class="kb" style="font-size:40px">${L}${l}</span>`);
-  set('hece', kartR('hece', L) || `<span class="kb" style="font-size:40px">${L}${l}</span>`);
-  set('kelime', kartR('kelime', L) || `<span class="kb" style="font-size:40px">${L}${l}</span>`);
-  set('hafiza', kartR('hafiza', L));
-  set('iz', kartR('iz', L));
-  set('balon', kartR('balon', L));
+  const bil = upTo(L);
+  document.querySelectorAll('.game[data-game]').forEach(c => { const g = c.dataset.game; if (['sepet', 'hece', 'kelime', 'hafiza', 'iz', 'balon'].includes(g)) c.dataset.arg = L;
+    if (KHARF[g]) c.querySelector('.art img').src = `kart/${g}${[...KHARF[g]].every(h => bil.includes(h)) ? '' : '-0'}.webp`; });
   const tag = document.getElementById('trLetter'); if (tag) tag.textContent = L + l;
   const fc = document.getElementById('fastCard');
   const ac = document.getElementById('akiciCard'); if (ac) ac.href = 'akici-okuma.html?harfler=' + encodeURIComponent(upTo(L).map(lower).join(''));
-  if (fc) { fc.href = 'hizli-okuma.html?harfler=' + encodeURIComponent(upTo(L).map(lower).join('')); fc.querySelector('.art').innerHTML = `<span class="kb" style="font-size:34px">${sylFor(L, upTo(L)).slice(0,2).join(' · ')}</span>`; }
+  if (fc) { fc.href = 'hizli-okuma.html?harfler=' + encodeURIComponent(upTo(L).map(lower).join('')); document.getElementById('fastHece').innerHTML = sylFor(L, upTo(L)).slice(0, 2).map(h => `<b>${h}</b>`).join(''); }
   drawParent();
 }
 function drawKidRail(){
@@ -3024,8 +3017,6 @@ GAMES.resfebe = function(arg){
   else levelPick('resfebe', lv, l => start(l));
   return { stop(){ alive = false; clearTimeout(tm); clearHint(); window.removeEventListener('resize', onResize); }, st };
 };
-{ const a = document.querySelector('.game[data-game="resfebe"] .art');
-  if (a) a.innerHTML = `<svg viewBox="0 0 180 180" width="64" height="64">${RFPIC['at']()}</svg><span style="font-size:34px;font-weight:700">+ ?</span>`; }
 
 /* ---------- Oku ve Yap / Sayının Yeri: hand-painted pictures (kaynak/gorsel-ot) and objects, embedded by derle.py as [src, w, h] ---------- */
 const OTIMG = __OTIMG__;
@@ -3529,9 +3520,6 @@ GAMES.cumle = function(arg){
   if (document.fonts && document.fonts.load) document.fonts.load(`700 ${FS}px TTKB`).then(go, go); else go();
   return { stop(){ alive = false; clearTimeout(tm); window.removeEventListener('resize', onResize); ms.remove(); }, st };
 };
-{ const a = document.querySelector('.game[data-game="cumle"] .art'), C = [['#FFD9DC', '#E59AA2'], ['#FFF0B8', '#D9B85A'], ['#D6F2D2', '#8DC489']];
-  if (a) a.innerHTML = `<svg viewBox="0 0 150 80" width="150" height="80"><rect x="4" y="44" width="142" height="32" rx="8" fill="#FFFFFF" stroke="#E9D7A6" stroke-width="2"/><line x1="10" y1="56" x2="140" y2="56" stroke="#A9BEE3" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="10" y1="68" x2="140" y2="68" stroke="#E36A6A" stroke-width="2"/>
-    ${C.map((c, i) => `<rect x="${10 + i * 46}" y="${i === 1 ? 46 : 6}" width="40" height="24" rx="7" fill="${c[0]}" stroke="${c[1]}" stroke-width="2"/>`).join('')}<path d="M72 30 q8 6 6 14" stroke="#1E2464" stroke-width="2.5" fill="none" stroke-dasharray="4 3"/></svg>`; }
 
 /* ---------- Gizli Tablo: the number chart is empty except for one number (blue). The yellow squares are the squirrel's road to the acorn;
    the child drags the number cards onto them. No rule is told: the relation (one step right = 1 more, one row down = 10 more) is
@@ -3721,13 +3709,7 @@ GAMES.gizli = function(){
   levelPick('gizli', [['Yirmiye kadar', pic([7, 8, 9], 7)], ['Sağa ve sola', pic([7, 8, 9, 10], 8)], ['Aşağı ve yukarı', pic([2, 8, 9, 15], 8)]], l => { LVL = l; k = 0; play(); });
   return { stop(){ alive = false; clearTimeout(tm); window.removeEventListener('resize', onResize); }, st };
 };
-{ const a = document.querySelector('.game[data-game="gizli"] .art');
-  if (a) a.innerHTML = `<svg viewBox="0 0 150 80" width="150" height="80"><rect x="2" y="4" width="112" height="74" rx="8" fill="#B98046"/>${Array.from({length: 15}, (_, i) => `<rect x="${6 + (i % 5) * 21}" y="${8 + Math.floor(i / 5) * 22.6}" width="19" height="20.6" rx="3" fill="${i === 6 ? '#7CCBF2' : [7, 8, 13].includes(i) ? '#FFDF5A' : '#FFFDF7'}"/>`).join('')}${otImg('findik-sincap', 98, 28, 52)}</svg>`; }
 
-{ const a = document.querySelector('.game[data-game="okuyap"] .art');
-  if (a) a.innerHTML = `<svg viewBox="0 0 150 80" width="150" height="80">${otImg('masa', 6, 30, 100)}${otImg('limon', 36, 2, 38)}<path d="M120 18 q-10 -16 -30 -10" stroke="#1E2464" stroke-width="3" fill="none" stroke-dasharray="5 4"/>${otImg('kutu', 104, 36, 46)}</svg>`;
-  const b = document.querySelector('.game[data-game="sayiyeri"] .art');
-  if (b) b.innerHTML = `<svg viewBox="0 0 150 80" width="150" height="80"><line x1="6" y1="40" x2="144" y2="40" stroke="#3B3B46" stroke-width="3"/>${otImg('kus3', 70, 4, 46)}<text x="8" y="74" font-size="24" fill="#1E2464" style="font-family:TTKB">0</text><text x="144" y="74" text-anchor="end" font-size="24" fill="#1E2464" style="font-family:TTKB">10</text></svg>`; }
 
 
 
@@ -3747,13 +3729,6 @@ let startTab = (location.hash || '').slice(1);
 if (!['cocuk','veli'].includes(startTab)) { try { startTab = localStorage.getItem('ky_tab') || 'cocuk'; } catch(e){ startTab = 'cocuk'; } }
 showTab(['cocuk','veli'].includes(startTab) ? startTab : 'cocuk');
 drawKidRail(); drawKidStop(); drawLetterCards();
-document.querySelector('.tabloart').innerHTML = `<svg viewBox="0 0 200 70" style="width:150px;display:block">${CAR_DEFS}<rect width="200" height="70" rx="10" fill="#3C424F"/>${[0,1,2,3,4].map(i => `<line x1="${10+i*45}" y1="6" x2="${10+i*45}" y2="64" stroke="#fff" stroke-width="3"/>`).join('')}<g transform="translate(20 8) scale(.42)">${carSVG('#E3051B')}</g><g transform="translate(110 8) scale(.42)">${carSVG('#1E9AD6')}</g><text x="77" y="44" text-anchor="middle" font-size="22" fill="#fff" class="ptxt" style="fill:#fff">14</text></svg>`;
-document.querySelector('.kuleart').innerHTML = `<svg viewBox="0 0 200 92" style="width:150px;display:block"><line x1="4" y1="10" x2="196" y2="10" stroke="#F6B800" stroke-width="6"/><line x1="182" y1="10" x2="182" y2="88" stroke="#F6B800" stroke-width="6"/><line x1="96" y1="13" x2="96" y2="22" stroke="#2D3748" stroke-width="2"/><rect x="89" y="20" width="14" height="6" rx="2" fill="#E3051B"/><g transform="scale(.5)">${['#4D96FF','#4D96FF'].map((c,j) => cubeSVG(192, 62 + j*32, c, j === 0)).join('')}${['#F94144','#F94144','#F94144'].map((c,j) => cubeSVG(70, 146 - j*32, c, j === 2)).join('')}${['#43AA8B','#43AA8B','#F9C74F','#F9C74F','#F9C74F'].map((c,j) => cubeSVG(290, 146 - j*32, c, j === 4)).join('')}</g><rect x="0" y="88" width="200" height="4" fill="#E9B95A"/></svg>`;
-document.querySelector('.havuzart').innerHTML = `<svg viewBox="0 0 300 170" style="width:150px;display:block"><rect x="80" y="20" width="140" height="140" fill="#E8F6FD" stroke="#5A8FB0" stroke-width="6"/><rect x="83" y="78" width="134" height="79" fill="#3C9BCF"/><line x1="64" y1="96" x2="236" y2="96" stroke="#E3051B" stroke-width="6" stroke-dasharray="14 8"/>${pailSVG(36, 120, 1.3, '#43AA8B')}${pailSVG(264, 120, 1.3, '#F94144')}</svg>`;
-document.querySelector('.ciftlikart').innerHTML = `<svg viewBox="0 0 300 190" style="width:150px;display:block">${Array.from({length: 10}, (_, j) => baleSVG(26 + (j % 5) * 46, 84 - Math.floor(j / 5) * 34, 1)).join('')}<rect x="0" y="40" width="234" height="62" rx="8" fill="none" stroke="#8E5B2B" stroke-width="5"/><rect x="0" y="104" width="250" height="14" rx="4" fill="#8E5B2B"/><rect x="0" y="118" width="300" height="12" rx="4" fill="#4A5568"/><path d="M250 118 L250 50 Q250 36 264 36 L282 36 L298 70 L298 118 Z" fill="#2E9256"/><rect x="262" y="44" width="24" height="24" rx="4" fill="#CFEAF8"/>${[50, 200, 270].map(x => `<circle cx="${x}" cy="146" r="20" fill="#2D3748"/><circle cx="${x}" cy="146" r="8" fill="#CBD5E0"/>`).join('')}</svg>`;
-document.querySelector('.dogruart').innerHTML = `<svg viewBox="0 0 200 80" style="width:150px;display:block"><line x1="6" y1="56" x2="194" y2="56" stroke="#1E2464" stroke-width="4" stroke-linecap="round"/>${[0,1,2,3,4,5].map(i => `<line x1="${16+i*34}" y1="48" x2="${16+i*34}" y2="64" stroke="#1E2464" stroke-width="3"/>`).join('')}<path d="M50 50 Q67 10 84 50" stroke="#E3051B" stroke-width="3" fill="none" stroke-dasharray="5 4"/><g transform="translate(84 52) scale(.7)">${frogSVG()}</g></svg>`;
-document.querySelector('.olcart').innerHTML = `<g transform="translate(14 28)">${olcNes('kalem', 132)}</g>${[0, 1, 2].map(i => `<g transform="translate(${14 + i * 44} 64)">${atacS(44)}</g>`).join('')}`;
-for (const g of ['terazi','ev','ritim','oruntu','tren','goster','sira','tahmin','yon','ikiz','agir','sekil','veri']) document.querySelector(`.game[data-game="${g}"] .art`).innerHTML = kartR(g);
 requestAnimationFrame(centerKid);
 window.addEventListener('resize', centerKid);
 </script>
