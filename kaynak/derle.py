@@ -28,10 +28,13 @@ import re, shutil
 SL = str.maketrans('çğıöşü', 'cgiosu')
 RES = {w.translate(SL) for w in re.search(r'const SS = \{\}; `([^`]+)`', s).group(1).split()}
 RD = K.parent / 'oyun-resim'; RD.mkdir(exist_ok=True)
+KEL = {f.stem for f in (K / 'gorsel-kelime').glob('*.webp')}   # kelime resimleri (resim-isle.py kelime)
+s = s.replace('__KELIME__', ' '.join(sorted(KEL)))
 for f in RD.glob('*.webp'):
-    if f.stem not in RES | {'tilki-teyze'}: f.unlink()
+    if f.stem not in RES | KEL | {'tilki-teyze'}: f.unlink()
 for n in sorted(RES) + ['tilki-teyze']:
     shutil.copyfile(K.parent / 'deneme' / 'oyun2' / ('k' if n == 'tilki-teyze' else 'r') / (n + '.webp'), RD / (n + '.webp'))
+for n in sorted(KEL): shutil.copyfile(K / 'gorsel-kelime' / (n + '.webp'), RD / (n + '.webp'))
 head, body = s.split('</style>', 1)
 out = ('<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n'
        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'

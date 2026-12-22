@@ -239,7 +239,9 @@ GAMES.olc = () => turluOyun('olc', {
 /* ---------- Ses Sepeti: resmi tut, adını dinle, ilk sesinin sepetine at. İlk Harf oyunu da buraya katıldı. ---------- */
 const SS = {}; `ağaç anahtar araba arı armut at ayakkabı ayı ayna balık balon bardak bebek börek boru bulut cami çanta çatal çay ceket ceviz çiçek çilek civciv çorap cüzdan çadır dağ davul deve domates dondurma ekmek el eldiven elma et etek ev fare fener fil fincan garaj gazete gemi gitar göz gözlük gül güneş havuç hediye helikopter horoz iğne ilaç incir inek ip ırmak ıspanak ıstakoz ızgara jeton jöle kale kalem kanguru kapı kaplumbağa kar kaşık kazak kedi kek kitap kol kömür köpek köprü kova kulak kurbağa kürek kuş kutu kuzu lale lamba leylek limon lokum makas mandalina mantar masa maymun mum muz nal nane nar nota ocak ödül öğretmen ok oklava olta ördek örümcek ot otobüs palyaço papağan patates pencere piyano plaj radyo reçel robot roket saat sabun salyangoz şapka şeker şemsiye sepet simit sincap şişe süt tarak tavuk tel telefon tencere tilki top uçak uçurtma un ütü üzüm üçgen valiz vapur vazo vişne yağmur yaprak yılan yıldız yoğurt yumurta zebra zeytin zil zürafa`.split(' ').forEach(w => { const L = UP(w[0]); (SS[L] = SS[L] || []).push(w); });
 const resAd = w => w.replace(/[çğıöşü]/g, h => ({ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u'})[h]);
-const SSW = new Set(Object.values(SS).flat());
+// resmi olan bütün kelimeler: Ses Sepeti havuzu (SS) + kaynak/gorsel-kelime
+const KELR = new Set('__KELIME__'.split(' '));
+const SSW = new Set([...Object.values(SS).flat(), ...BANK.filter(b => KELR.has(resAd(b.w))).map(b => b.w)]);
 // kelime oyunlarının resmi: el boyaması varsa o, yoksa emoji
 const kelimeResmi = it => SSW.has(it.w) ? `<img class="emi" src="${RSM(resAd(it.w))}" alt="" onerror="this.replaceWith('${it.e}')">` : it.e;
 GAMES.sepet = function(arg){

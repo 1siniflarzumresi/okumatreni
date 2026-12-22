@@ -20,7 +20,7 @@
 html,body{height:100%}
 body{margin:0;color:var(--lac);font:700 16px/1.45 Andika,system-ui,sans-serif;background:#BFE6FB;overflow-x:clip}
 .sahne{position:relative;min-height:100%;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
-.fon{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.fon{position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;object-position:50% 100%}
 .ad{text-align:center;padding:max(clamp(22px,6vh,76px),env(safe-area-inset-top,0px)) 16px 0}
 h1{font:400 clamp(58px,calc(10*var(--u)),190px)/.95 TTKB,Andika,sans-serif;margin:0;color:#fff;-webkit-text-stroke:.16em var(--lac);paint-order:stroke fill;letter-spacing:.01em}
 .ad p{margin:12px 0 0;font-size:clamp(15px,1.6vw,20px)}
@@ -45,7 +45,7 @@ h2{font:400 calc(3.6*var(--u))/1 TTKB,Andika;-webkit-text-stroke:.028em currentC
 .git{display:block;align-self:stretch;text-align:center;background:var(--gunes);color:var(--lac);border-radius:999px;padding:calc(.8*var(--u)) 12px;font-size:max(15px,calc(1.45*var(--u)));box-shadow:0 6px 0 #0003}
 .tek{position:absolute;bottom:-27px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--gunes) 0 22%,#fff 23% 34%,var(--lac) 35%);animation:don 1.7s cubic-bezier(.2,.75,.25,1) both}
 .t1{left:15%}.t2{right:15%}
-footer{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:13px;color:#1c4a2a}
+footer{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;white-space:nowrap;font-size:13px;line-height:1.3;color:var(--lac);background:#ffffffd9;border-radius:999px;padding:3px 14px}
 @keyframes gel{from{transform:translateX(110vw)}}@keyframes don{from{transform:rotate(900deg)}}
 @keyframes nefes{50%{transform:scale(1.015,.985)}}@keyframes zipla{40%{transform:translateY(-26px) scale(.98,1.03)}}
 @media(max-height:520px) and (min-aspect-ratio:1/1){.ad{padding-top:18px;position:absolute;left:0;right:0;top:0;text-align:center}h1{font-size:50px}.ad p{margin-top:4px;font-size:13px}.peron{padding-bottom:26px}:root{--u:min(1vw,2.3vh)}.tek{width:34px;height:34px;bottom:-15px}.vagon{border-radius:30px 30px 20px 20px;margin-bottom:14px}.vagon::before{top:-9px;height:16px}.pen{border-radius:18px}.pen b{border-radius:11px;padding:6px 9px 8px}footer{font-size:11px;bottom:3px}}
@@ -54,19 +54,7 @@ footer{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:1
  .vagon{width:min(100%,calc(50*var(--u)));min-height:0;margin-bottom:0;padding:calc(1.8*var(--u)) calc(1.8*var(--u)) calc(3.6*var(--u));border-radius:36px 36px 26px 26px}.pen{min-height:calc(10*var(--u));padding:8px}h2{font-size:calc(5.4*var(--u))}.pen b{font-size:calc(4*var(--u))}.vagon::after{display:none}.pen img{width:auto;height:calc(9*var(--u))}.tek{width:calc(5.4*var(--u));height:calc(5.4*var(--u));bottom:calc(-2.6*var(--u))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div class="sahne">
-<svg class="fon" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#8FD3F7"/><stop offset=".7" stop-color="#E6F6FF"/></linearGradient>
-<linearGradient id="h1" x2="0" y2="1"><stop stop-color="#D9EFA6"/><stop offset="1" stop-color="#B7DE7C"/></linearGradient>
-<linearGradient id="h2" x2="0" y2="1"><stop stop-color="#C3E57F"/><stop offset="1" stop-color="#8CC957"/></linearGradient>
-<g id="b" fill="#fff"><circle cx="40" cy="42" r="28"/><circle cx="82" cy="28" r="38"/><circle cx="126" cy="42" r="30"/><rect x="12" y="38" width="144" height="34" rx="17"/></g>
-<g id="a"><rect x="-5" y="-14" width="10" height="26" rx="4" fill="#A9835B"/><path d="M0-120C10-92 40-62 46-34Q48-8 0-8T-46-34C-40-62-10-92 0-120" fill="#7CC29A"/><path d="M0-120C10-92 40-62 46-34Q48-8 0-8Q30-46 0-120" fill="#68B089"/></g></defs>
-<rect width="1600" height="900" fill="url(#g)"/>
-<circle cx="250" cy="590" r="250" fill="#FFE99A" opacity=".55"/><circle cx="250" cy="590" r="190" fill="#FFE07A"/>
-<use href="#b" x="130" y="130"/><use href="#b" transform="translate(1270 90) scale(1.35)"/><use href="#b" transform="translate(1090 330) scale(.7)" opacity=".8"/><use href="#b" transform="translate(430 350) scale(.6)" opacity=".8"/>
-<path d="M0 640Q260 560 520 640T1060 600T1600 620V900H0z" fill="url(#h1)"/>
-<g opacity=".9"><use href="#a" x="600" y="640"/><use href="#a" transform="translate(672 650) scale(.72)"/><use href="#a" transform="translate(1180 604) scale(.8)"/><use href="#a" transform="translate(1480 612) scale(1.15)"/><use href="#a" transform="translate(1550 630) scale(.8)"/><use href="#a" transform="translate(40 640) scale(.9)"/></g>
-<path d="M0 760Q400 690 820 742T1600 720V900H0z" fill="url(#h2)"/>
-<g fill="#fff"><circle cx="503" cy="813" r="7" opacity=".9"/><circle cx="503" cy="813" r="3" fill="#FFC93A"/><circle cx="231" cy="867" r="7" opacity=".9"/><circle cx="231" cy="867" r="3" fill="#FFC93A"/><circle cx="831" cy="836" r="7" opacity=".9"/><circle cx="831" cy="836" r="3" fill="#FFC93A"/><circle cx="337" cy="786" r="7" opacity=".9"/><circle cx="337" cy="786" r="3" fill="#FFC93A"/><circle cx="156" cy="777" r="7" opacity=".9"/><circle cx="156" cy="777" r="3" fill="#FFC93A"/><circle cx="842" cy="845" r="7" opacity=".9"/><circle cx="842" cy="845" r="3" fill="#FFC93A"/><circle cx="612" cy="877" r="7" opacity=".9"/><circle cx="612" cy="877" r="3" fill="#FFC93A"/><circle cx="140" cy="803" r="7" opacity=".9"/><circle cx="140" cy="803" r="3" fill="#FFC93A"/><circle cx="1085" cy="843" r="7" opacity=".9"/><circle cx="1085" cy="843" r="3" fill="#FFC93A"/><circle cx="757" cy="810" r="7" opacity=".9"/><circle cx="757" cy="810" r="3" fill="#FFC93A"/><circle cx="373" cy="880" r="7" opacity=".9"/><circle cx="373" cy="880" r="3" fill="#FFC93A"/><circle cx="237" cy="808" r="7" opacity=".9"/><circle cx="237" cy="808" r="3" fill="#FFC93A"/><circle cx="459" cy="778" r="7" opacity=".9"/><circle cx="459" cy="778" r="3" fill="#FFC93A"/><circle cx="1332" cy="878" r="7" opacity=".9"/><circle cx="1332" cy="878" r="3" fill="#FFC93A"/><circle cx="553" cy="877" r="7" opacity=".9"/><circle cx="553" cy="877" r="3" fill="#FFC93A"/><circle cx="576" cy="799" r="7" opacity=".9"/><circle cx="576" cy="799" r="3" fill="#FFC93A"/><circle cx="357" cy="814" r="7" opacity=".9"/><circle cx="357" cy="814" r="3" fill="#FFC93A"/><circle cx="613" cy="855" r="7" opacity=".9"/><circle cx="613" cy="855" r="3" fill="#FFC93A"/><circle cx="1518" cy="884" r="7" opacity=".9"/><circle cx="1518" cy="884" r="3" fill="#FFC93A"/><circle cx="782" cy="786" r="7" opacity=".9"/><circle cx="782" cy="786" r="3" fill="#FFC93A"/><circle cx="1260" cy="818" r="7" opacity=".9"/><circle cx="1260" cy="818" r="3" fill="#FFC93A"/><circle cx="1395" cy="824" r="7" opacity=".9"/><circle cx="1395" cy="824" r="3" fill="#FFC93A"/><circle cx="1056" cy="806" r="7" opacity=".9"/><circle cx="1056" cy="806" r="3" fill="#FFC93A"/><circle cx="384" cy="806" r="7" opacity=".9"/><circle cx="384" cy="806" r="3" fill="#FFC93A"/><circle cx="989" cy="810" r="7" opacity=".9"/><circle cx="989" cy="810" r="3" fill="#FFC93A"/><circle cx="202" cy="879" r="7" opacity=".9"/><circle cx="202" cy="879" r="3" fill="#FFC93A"/></g></svg>
+<picture><source media="(max-aspect-ratio:1/1)" srcset="manzara/telefon.webp"><img class="fon" src="manzara/genis.webp" alt=""></picture>
 <div class="ad"><h1>Okuma Treni</h1><p>1. Sınıflar · 2026–2027</p></div>
 <div class="peron"><button class="maskot" id="m" aria-label="Maskot"><img src="maskot/selam.webp" alt="El sallayan küçük ladin ağacı"></button>
 <div class="tren">
