@@ -8,9 +8,9 @@ const _olcT = (t, px, w) => Math.min(px, Math.floor(px * w / Math.max(1, olc(t, 
 function kartSVG(t, w, h, renk, resim){
   if (resim && resim.startsWith('<')) return `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="16" fill="#fffdf6" stroke="${renk}" stroke-width="4"/><g transform="translate(0 ${t ? -12 : 0})">${resim}</g>${t ? `<text y="${h / 2 - 10}" text-anchor="middle" class="ttkb" font-size="${_olcT(t, 24, w - 16)}">${_kes(t)}</text>` : ''}`;
   if (resim) return `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="16" fill="#fffdf6" stroke="${renk}" stroke-width="4"/><image href="${resim}" x="${-h * .42}" y="${-h / 2 + 6}" width="${h * .84}" height="${h * .84 - 18}"/><text y="${h / 2 - 10}" text-anchor="middle" class="ttkb" font-size="${_olcT(t, 24, w - 16)}">${_kes(t)}</text>`;
-  let px = 26, sat = [t];
+  let px = 30, sat = [t];
   if (olc(t, px) > w - 24) { const k = t.split(' '), i = Math.ceil(k.length / 2); sat = [k.slice(0, i).join(' '), k.slice(i).join(' ')]; }
-  px = Math.min(px, ...sat.map(s => _olcT(s, 26, w - 24)));
+  px = Math.min(px, Math.floor((h - 14) / (sat.length * 1.15)), ...sat.map(s => _olcT(s, 30, w - 24)));
   return `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="16" fill="#fffdf6" stroke="${renk}" stroke-width="4"/>${sat.map((s, i) => `<text y="${(i - (sat.length - 1) / 2) * px * 1.15 + px * .35}" text-anchor="middle" class="ttkb" font-size="${px}">${_kes(s)}</text>`).join('')}`;
 }
 

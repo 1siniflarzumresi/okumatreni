@@ -65,6 +65,7 @@
 #sv .ok,#sv .dugum,#sv .koltuk,#sv .yazili,#sv .bossirik,#sv .ksirik,#sv .ksimit,#sv .skart{cursor:pointer}
 #eylem{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px 12px calc(8px + env(safe-area-inset-bottom));min-height:68px;box-sizing:border-box;background:#fffdf6;border-top:3px solid #f1e4cf;z-index:1}
 .cta{all:unset;cursor:pointer;background:#3a86ff;color:#fff;border-radius:999px;padding:10px 24px;font-weight:700;font-size:20px;font-family:Andika,sans-serif;box-shadow:0 4px 0 #1d5fc4;text-align:center}
+.tutT.secili{filter:drop-shadow(0 0 5px #e03131) drop-shadow(0 0 3px #e03131)}
 .cta:active{transform:translateY(3px);box-shadow:0 1px 0 #1d5fc4}
 .cta:focus-visible{outline:3px solid #1d4e89;outline-offset:2px}
 .cta.alt{background:#fff;color:#1d4e89;box-shadow:0 0 0 2px #9cc3ff inset}
@@ -185,11 +186,15 @@
 <script src="oyun2/yerler2.js"></script>
 <script src="oyun2/yerler3.js"></script>
 <script src="oyun2/yerler4.js"></script>
+<script src="oyun2/etkilesim.js"></script>
+<script src="oyun2/yerler5.js"></script>
+<script src="oyun2/yerler6.js"></script>
+<script src="oyun2/yerler7.js"></script>
 <script src="oyun2/gorsel.js"></script>
 <script>
 "use strict";
 (function(){
-  const sira = ['firin', 'teleferik', 'saat', 'pazar', 'fidanlik', 'pastane', 'terzi', 'orman', 'postane', 'kutuphane', 'tabelaci', 'ayna'].filter(id => YER[id]);
+  const sira = ['firin', 'teleferik', 'saat', 'pazar', 'fidanlik', 'pastane', 'terzi', 'orman', 'atolye', 'limonata', 'kurye', 'dondurma', 'hikaye', 'postane', 'kutuphane', 'tabelaci', 'ayna', 'saglik', 'trafik', 'mevsim', 'bayram'].filter(id => YER[id]);
   // giriş görseli: kasabanın binaları tepede
   $('onizle').innerHTML = `<rect width="1200" height="430" fill="#bfe6ff"/>${bulut(700, 60, .8)}${bulut(1020, 120, .6)}<circle cx="1110" cy="70" r="40" fill="#ffd23f"/>
     <path d="M0 300 Q300 230 600 280 Q900 330 1200 260 L1200 430 L0 430 Z" fill="#8cc97b"/><path d="M0 350 Q400 300 800 350 Q1000 375 1200 340 L1200 430 L0 430 Z" fill="#7cc46a"/>
@@ -200,7 +205,7 @@
     const kart = id => { const Y = YER[id], top = yildizlar(id).reduce((a, b) => a + b, 0);
       return `<button class="yerk" style="--r:${Y.renk}" data-yer="${id}"><svg viewBox="-150 -265 300 295" aria-hidden="true"><path d="M-150 8 Q0 -16 150 8 L150 30 L-150 30 Z" fill="#a9df86"/>${Y.bina()}</svg>
         <span class="ic"><span class="ders">${esc(Y.ders)}</span><b>${esc(Y.ad)}</b><small>${esc(Y.beceri)}</small><span class="yil" aria-label="${top} yıldız">${'★'.repeat(top)}<i>${'★'.repeat(9 - top)}</i></span></span></button>`; };
-    $('yerler').innerHTML = ['Matematik', 'Türkçe'].map(d => `<h2 class="bolum">${d}</h2><div class="yerler">${sira.filter(id => YER[id].ders === d).map(kart).join('')}</div>`).join('');
+    $('yerler').innerHTML = ['Matematik', 'Türkçe', 'Hayat Bilgisi'].map(d => `<h2 class="bolum">${d}</h2><div class="yerler">${sira.filter(id => YER[id].ders === d).map(kart).join('')}</div>`).join('');
     $('yerler').querySelectorAll('.yerk').forEach(b => b.onclick = () => ac(b.dataset.yer));
   }
   kartlar();
