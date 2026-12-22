@@ -192,10 +192,12 @@
 <script src="oyun4/kazi.js"></script>
 <script src="oyun4/gozlem.js"></script>
 <script src="oyun4/isik.js"></script>
+<script src="oyun4/atolye.js"></script>
+<script src="oyun4/dedektif.js"></script>
 <script>
 "use strict";
 (function(){
-  const sira = ['istanbul', 'kapadokya', 'antalya', 'konya', 'efes', 'safranbolu', 'kazi', 'gozlem', 'isikses', 'pamukkale', 'karadeniz', 'ankara', 'erzurum'].filter(id => YER[id]);
+  const sira = ['istanbul', 'kapadokya', 'antalya', 'konya', 'efes', 'safranbolu', 'dedektif', 'teleskop', 'kagit', 'marangoz', 'hava', 'kazi', 'gozlem', 'isikses', 'pamukkale', 'karadeniz', 'ankara', 'erzurum'].filter(id => YER[id]);
   // giriş görseli: kasabanın binaları tepede
   $('onizle').innerHTML = `<rect width="1200" height="430" fill="#9fdcff"/>${bulut(700, 70, .8)}${bulut(1020, 120, .6)}<circle cx="1110" cy="70" r="40" fill="#ffd23f"/>
     <path d="M0 330 Q300 280 600 320 Q900 360 1200 300 L1200 430 L0 430 Z" fill="#c3e6a5"/><path d="M0 380 Q400 340 800 380 Q1000 400 1200 370 L1200 430 L0 430 Z" fill="#a9d18e"/>
