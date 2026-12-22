@@ -6,7 +6,7 @@ Yayın: GitHub Pages, depo `1siniflarzumresi/okumatreni`. Velilerin linki depo k
 ## Dosyalar
 | Dosya | Ne | Nasıl değiştirilir |
 |---|---|---|
-| `index.html` | Giriş ekranı: maskot + tren; iki vagon = Hızlı Okuma, Oyunlar | Doğrudan düzenlenir |
+| `index.html` | Giriş ekranı: maskot + tren; iki vagon = Hızlı Okuma, Oyunlar; altta Öbür Sınıflar (2-4) | Doğrudan düzenlenir |
 | `hizli-okuma.html` | Hece/kelime/cümle hızlı okuma uygulaması (eski Okuma Treni). `?harfler=aneti` ile harf alır | Doğrudan düzenlenir; velilerin kayıtlı ayarları localStorage'da (`hece-hizli-okuma-v1`), anahtarı değiştirme |
 | `akici-okuma.html` | Akıcı okuma merdivenleri (N'den M'ye, harf başına 2 merdiven, R/I/M'de hikâye). Robot okumaz; satırlar sırayla yanar (🐢🐇🐆), satıra dokununca durur, her okuma 1 yıldız (en çok 3, `ak_<harf>_<set>`). `?harfler=` ile yalnız öğretilmiş harflerin sekmeleri çıkar. Oyunlardaki "Akıcı Okuma" kartı harf yoluna göre bağlanır | Doğrudan düzenlenir; yeni metinde yalnız öğretilmiş harf, zengin kelimeler |
 | `oyunlar.html` | ÜRETİLEN dosya, elle düzenleme | `kaynak/oyunlar-sablon.html` düzenlenir, sonra `python3 kaynak/derle.py` |
@@ -112,7 +112,7 @@ Değişiklikten sonra: `python3 kaynak/derle.py` → `node kaynak/test/kontrol.j
 - Manzaralı başlık bandı `.manzara` (ana sayfa, Oyunlar, Konu Anlatımı, Takvim), logo ve bant maskotu `../maskot/`. Sayfada emoji simge yok; ders simgeleri boyalı küçük resim, düğmelerde SVG.
 - `deneme/oyunlar.html`: dört dünyanın girişi (menüdeki Oyunlar buraya gider). Ana sayfada sınıf seçilince o sınıfın oyun şeridi çıkar (`OYUN`).
 - Resimler: sınıf kartları `deneme/kapak/1-4.webp` (`python3 kaynak/sinif-kapak.py`); oyun yeri kartları `deneme/oyun<sınıf>/kapak/<yer>.webp`, oyunun kendi sahnesinden (`node kaynak/kapak-cek.js [sınıf:yer,yer]`; sahne, görsel ya da yeni yer eklenince yeniden çek). Seviye penceresi de aynı resmi kullanır (`DUNYA.kapak`).
-- Sıradaki birleştirme adımı (kullanıcıya sorulacak): kök giriş ile `deneme/`yi tek site yapmak. Velilerin linki depo kökü olarak kalır.
+- BİRLEŞTİRME, 1. adım (22.12.2026, kullanıcı: "Öbür sınıfları ekle"): kök girişte tren ve iki vagon ilk ekranda aynen durur, altında "Öbür Sınıflar" (2, 3, 4 → `deneme/oyunlar-N.html`; resimler `deneme/kapak/`). Başlık ilk ekranın altından görünür (`.sahne` yüksekliği ekrandan 66 px kısa). Kökten konu anlatımına ve çalışma kâğıtlarına doğrudan bağlantı yok (üyelik istiyor); eklemek kullanıcının kararı. Velilerin linki depo kökü olarak kalır.
 
 ## Ladin Ormanı — sıradaki işler (devralan için)
 Kullanıcı her şeye onay verdi; onay sormadan yap, kısa yaz, kota hassas.
