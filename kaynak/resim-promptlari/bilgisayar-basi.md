@@ -28,11 +28,11 @@ One single wide image, aspect ratio 16:9, plain solid pure white background, no 
 ## A2 · Seçilen maskotun pozları (A1 sohbetinde devam et)
 DOSYA ADI: `maskot-pozlar.png`
 SIRA: selam, goster, dusun, sevin, oku, uzul, uyu, kos
-[SEÇİLEN] yerine Mirza'nın seçtiğini yaz: `the LEFT spruce tree` / `the MIDDLE spruce tree` / `the RIGHT spruce tree`
+SEÇİLDİ (22.12.2026): ortadaki ladin (kırmızı fular, sarı sırt çantası, şapka yok).
 
 PROMPT:
 ```
-Use [SEÇİLEN] from the image above. Keep exactly the same character: same face, same colors, same clothes, same proportions, same 3D look. Create exactly ONE 4x2 grid: exactly 4 columns and exactly 2 rows, 8 equal square cells separated by thin light-gray lines, image ratio 2:1, plain solid pure white background, no ground shadow. It must not look like a Christmas tree: no star, no ornaments, no lights, no snow. Only this one character in every cell, full body, centered, same size, never cut off by the cell edge. Poses in order, left to right, top row then bottom row: 1) waving hello with one hand, 2) pointing with an open hand to its own left side, looking there, 3) thinking with a hand on the chin, 4) jumping with joy, both arms up, 5) sitting and reading a blank open book, 6) a gentle encouraging face with a small shrug, not sad and not crying, 7) sleeping while sitting, 8) running happily to the right. Absolutely no text, no letters, no numbers, no speech bubbles.
+Use the MIDDLE spruce tree from the image above. Keep exactly the same character: same face, same colors, same clothes, same proportions, same 3D look. Create exactly ONE 4x2 grid: exactly 4 columns and exactly 2 rows, 8 equal square cells separated by thin light-gray lines, image ratio 2:1, plain solid pure white background, no ground shadow. It must not look like a Christmas tree: no star, no ornaments, no lights, no snow. Only this one character in every cell, full body, centered, same size, never cut off by the cell edge. Poses in order, left to right, top row then bottom row: 1) waving hello with one hand, 2) pointing with an open hand to its own left side, looking there, 3) thinking with a hand on the chin, 4) jumping with joy, both arms up, 5) sitting and reading a blank open book, 6) a gentle encouraging face with a small shrug, not sad and not crying, 7) sleeping while sitting, 8) running happily to the right. Absolutely no text, no letters, no numbers, no speech bubbles.
 ```
 
 ## A3 · Konuşan maskot (aynı sohbette devam et)
