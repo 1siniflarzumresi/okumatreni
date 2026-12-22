@@ -48,7 +48,7 @@ Değişiklikten sonra: `python3 kaynak/derle.py` → `node kaynak/test/kontrol.j
 - Velilere sitenin yapay zekâyla yapıldığı hissettirilmez (Claude linki kullanılmaz).
 
 ## Bekleyen
-- LOGO YOK (kullanıcı, 22.12.2026): okul, IB ve PYP logoları bütün sayfalardan kaldırıldı; geri ekleme.
+- LOGO YOK (kullanıcı, 22.12.2026): okul, IB ve PYP logoları, okul adı ve "PYP planı" yazısı bütün sayfalardan kaldırıldı; geri ekleme.
 - SIRA (kullanıcı, 22.12.2026): önce görseller, sonra görünüm, EN SON velilere mesaj (yenilenen oyunlar; "1. Sınıflar Zümresi"). Mesaj, kullanıcı bilgisayarı açıp görseller yerine konmadan yazılmaz.
   - Çizim paketi hazır: `kaynak/resim-promptlari/bilgisayar-basi.md` (15 çizim: maskot 3, giriş manzarası 2, kelime ızgarası 10; elde olan 22 resmin listesi ve gelince yapılacaklar dosyanın sonunda). 2-3. sınıfın 29 çizimi mesajı bekletmez.
   - Görünüm: kullanıcı daha yumuşak, köşesiz, daha etkili bir tasarım ve 3 boyutlu görünen TEK maskot istiyor; Claude Design'dan yararlanılabilir. MASKOT LADİN AĞACI (kullanıcı kararı, 22.12.2026; yılbaşı ağacına benzemez: yıldız, süs, ışık, kar yok); seçilen: ORTADAKİ ladin (sivri tepe, kırmızı fular, sarı sırt çantası, şapka yok; `kaynak/maskot/adaylar.jpg`). Taslak onaylanmadan kök sayfaların tasarımı değişmez. Pozlar geldi: `maskot/*.webp` (selam, goster, dusun, sevin, oku, uzul, uyu, kos; `python3 kaynak/maskot-isle.py <dosya> <sütun> <satır> adlar [ortak]`). Giriş taslağı `taslak/giris.html` (`taslak/sablon.html` + `python3 taslak/yap.py`): tren vagonları = düğmeler; onay bekliyor. B1/B2 manzarası gelince arka plan SVG'sinin yerine geçer.
