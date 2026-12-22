@@ -1,8 +1,5 @@
 // Balon Yolculuğu: Işık ve Ses Evi (Fen, aydınlatma ve ses teknolojileri). Işık haritası gerçekten hesaplanır, gölge ölçülür, gürültü duyulur.
 "use strict";
-const yeniC = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; };
-const isikT = (x, cx, cy, r, c, a) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); [[0, 1], [.15, .8], [.35, .42], [.6, .16], [1, 0]].forEach(([q, k]) => g.addColorStop(q, rgb(c, a * k))); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); };
-const alevC = (x, a, b, h, t) => { x.save(); x.globalCompositeOperation = 'lighter'; [[1, 'rgba(255,110,20,.75)'], [.7, 'rgba(255,180,50,.85)'], [.38, 'rgba(255,250,210,.95)']].forEach(([k, c], i) => { const s = Math.sin(t * 13 + i) * h * .06 + Math.sin(t * 7.3) * h * .05; x.fillStyle = c; x.beginPath(); x.moveTo(a, b + h * .1); x.bezierCurveTo(a - h * .34 * k, b - h * .1, a - h * .16 * k + s, b - h * .6 * k, a + s * 1.6, b - h * k); x.bezierCurveTo(a + h * .16 * k + s, b - h * .6 * k, a + h * .34 * k, b - h * .1, a, b + h * .1); x.fill(); }); x.restore(); };
 // [ad, güç, renk, titreme, duman, ışık yüksekliği, çizim]
 const LAMBA = [
   ['Meşale', .62, [255, 150, 70], .2, 1, 170, (x, t, y) => { x.fillStyle = ahsap(x, -10, 10); x.beginPath(); x.moveTo(-9, 0); x.lineTo(-13, -128); x.lineTo(13, -128); x.lineTo(9, 0); x.fill(); x.fillStyle = '#5a3a20'; x.fillRect(-18, -150, 36, 30); if (y) alevC(x, 0, -146, 74, t); }],
