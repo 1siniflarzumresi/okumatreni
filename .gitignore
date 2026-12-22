@@ -13,3 +13,6 @@ deneme/materyaller/*/*/*-hafta-[0-9][0-9]-[0-9][0-9].pdf
 # Depoya girmez: GitHub Pages 1 GB sınırı ve depo büyümesi. Kaynak resimler (resimler-*/) depoda kalır.
 deneme/materyaller/**/*.pdf
 deneme/materyaller/**/*-onizleme.png
+
+# ses kontrolünün ara kaydı
+kaynak/ses/kontrol.json

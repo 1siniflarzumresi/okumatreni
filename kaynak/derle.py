@@ -30,6 +30,7 @@ RES = {w.translate(SL) for w in re.search(r'const SS = \{\}; `([^`]+)`', s).grou
 RD = K.parent / 'oyun-resim'; RD.mkdir(exist_ok=True)
 KEL = {f.stem for f in (K / 'gorsel-kelime').glob('*.webp')}   # kelime resimleri (resim-isle.py kelime)
 s = s.replace('__KELIME__', ' '.join(sorted(KEL)))
+s = s.replace('__SESLER__', ' '.join(sorted(f.stem for f in (K.parent / 'ses').glob('*.mp3'))))   # maskotun hazır ses kayıtları (ses-uret.py)
 for f in RD.glob('*.webp'):
     if f.stem not in RES | KEL | {'tilki-teyze'}: f.unlink()
 for n in sorted(RES) + ['tilki-teyze']:

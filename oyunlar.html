@@ -951,22 +951,37 @@ let SOUND = true, VOICE = null, AC = null;
 function loadVoice(){ try { const v = speechSynthesis.getVoices().filter(x => /^tr/i.test(x.lang));
   VOICE = v.find(x => /tolga|ahmet|erkek|male(?!.*female)|tr-tr-x-(mfm|tmc|ama)/i.test(x.name + ' ' + x.voiceURI)) || v.find(x => x.localService) || v[0] || null; } catch(e){} }
 if ('speechSynthesis' in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
-// calm voice: slower rate, each sentence spoken separately so there is a short pause between them
-function queueSay(t){
-  String(t).split(/(?<=[.!?])\s+/).filter(Boolean).forEach(part => {
-    const u = new SpeechSynthesisUtterance(part); u.lang = 'tr-TR'; if (VOICE) u.voice = VOICE; u.rate = .72; u.pitch = 1; speechSynthesis.speak(u);
-  });
+/* Maskotun sesi: her cümlenin hazır kaydı ses/<anahtar>.mp3 (kaynak/ses-uret.py üretir, derle.py var olanları SESV'e yazar).
+   Kaydı olmayan ya da açılmayan cümleyi cihazın sesi okur. Sözler tek sırada: biri bitmeden öbürü başlamaz.
+   SES_ACIK = false iken kayıtlar yalnız ?ses=1 ile açılır (deneme). */
+const SES_ACIK = false, SESV = new Set(SES_ACIK || /[?&]ses=1/.test(location.search) ? '102yteo 108f4p5 10acmcj 10anl5b 10sgdw5 10ut6bw 111jy7g 1126lsd 112xs8j 1149vou 11r44kx 126csz0 12dv121 12h43ou 12nild9 12s2g99 12w9n5f 134b28d 13tgxpc 14c4r49 161dog0 16fs9ke 16ijd9u 16ik4u0 16iv84k 16jgi7s 16qr28s 16xwyyb 16zngz1 170qh6j 179nzix 17me00z 17vutcp 17wiyv0 193gm5z 1983gib 19au6t2 19kkupk 19xqdhj 1a1ibeg 1a3ae4k 1ab9m4n 1amhbtd 1ao6mmy 1axz6xw 1bfu1kt 1bn0hip 1bvpta6 1bwmqpc 1c6cvlf 1c91z8t 1ccpa17 1cdxc61 1cfoiuc 1ch8bte 1cm15ct 1cp6hvp 1ctuhuu 1cu3f5v 1d24alc 1d28ur8 1d3kcbd 1d62al9 1dn8wwu 1e968tm 1ec7gtq 1f104zy 1f54cdl 1f8f1ny 1fhmvs6 1fskwl7 1ftrb2s 1fvau18 1g3yx13 1g6yzi3 1gi7xn1 1gjuh3u 1gttic 1h5rhkz 1hhds8f 1i1wcp7 1i3jv3e 1iyzk49 1jmau7x 1joaxrs 1jopngc 1jxthr3 1k2ajm1 1k3z8cp 1kkl375 1kocr14 1l5amst 1lejd36 1lpdtm7 1m0muap 1mab3jw 1mnmusj 1mw0ajl 1mzsvq9 1mzwoyi 1n3mwo6 1nfbb3g 1nn07f4 1nx70cy 1ovzg9h 1p45l38 1p6n7vc 1pm62z9 1pqdcgm 1pvr4lu 1pxs1gu 1rmej43 1rp9f93 1rwlt 1s1surs 1scoywg 1slelx7 1ssl852 1sst6g6 1stfej6 1sw1c5r 1t2jp4e 1t3fr43 1tkc4o8 1tvgpl 1tvnssk 1tvzcuz 1u2z4au 1uccpud 1uo9sk2 1v10ey 1vllhmy 1vzb25z 1w1s60g 1w31lga 1w69rup 1wepuck 1woquh 1wqvxfu 1wvne43 1xkyfys 1xsvg5f 1xxxgij 1y0aqqv 1y7tjp3 1ycerdd 1yltlsx 1yt32gt 1yteuo6 2jb1lf 2p3s1y 3981oe 3d64d1 3p7s5 41njun 499l5g 4s5go6 51n3ks 5ap7pe 5evgla 5s8ywc 5wtoiy 65xs5c 6rlt05 779krp 78vlpc 79nmn 79uvuq 82nfa8 89t9im 8u5iq8 91j1lt 93wijw 9799vm 98slvi 9df8cd 9jajgk 9pg8sg 9vc3j0 a7pkes ag2fzt ah0cmp au52bo awomo7 b07fhb b0ewqz b2g4i8 ba1jbj bde8op bfih2w boyye6 btgqnf cfb6z8 cjn74f clkxv4 d3kmyj d6765i db7avv djha9p dlxun7 dvo88b dw8cdd e5mxk ee3kqq eh3kjk ewlhtq f2i9gg f4uwc7 f4w1r4 fp8e3w ft9aea fz5ywf gb7mkb gfeyti gjwfnu h86pn9 h9rkd2 hbgk9j hwyswl ib0lur ic3mnp ir7jas iyxoqb j1zuhw j3r0a8 jmbvh4 jq8av0 jyvj7 k68cqo kczwm5 kdbese kejg0l ki2y18 kul3ck lg9ltj llhogx loke0p loztsy m1ipye m769i9 md4124 mf40l3 mwi7t3 mx3n01 nc8kw8 nwf136 o0msn5 o5imkc oso2fg ouimyf p99x0y patppb pfq1xj pn0vgl pqyxtf q6hzrj qmxg7g r00wr4 r5dn9l rf31e rluuwx sd7qko socyc5 spxk0e svjo0o tfabyn tqj1i tshcci tyiyn1 u36xzl vmwd28 vw11ux w4k0jj w6y9n5 w76nq1 w9du2h wqh2vv wqls8h xdl14f xe7lvz xmr7ft xqszy y5abpt yar77e yganvr ypkukn yxt8vj zl6k1o zlriwj zot3hl zxkpm5 zxxmt5'.split(' ') : []), SESC = new Audio();
+let SESQ = [], SESN = 0, SESS = false;   // sıra, söz numarası, konuşuyor mu
+const sesK = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619) >>> 0; return h.toString(36); };
+function sesKes(){ SESQ = []; SESN++; SESS = false; try { SESC.pause(); } catch(e){} try { speechSynthesis.cancel(); } catch(e){} }
+function sesSonra(){
+  if (!SESQ.length) { SESS = false; return; }
+  SESS = true; const t = SESQ.shift(), n = ++SESN, k = sesK(t); let bek = 0;
+  const bitti = () => { if (n !== SESN) return; clearTimeout(bek); SESN++; setTimeout(() => { if (SESN === n + 1) sesSonra(); }, 160); };
+  // calm voice: slower rate, each sentence spoken separately so there is a short pause between them
+  const cihaz = () => { if (n !== SESN) return; clearTimeout(bek);
+    if (!('speechSynthesis' in window)) return bitti();
+    try { const u = new SpeechSynthesisUtterance(t); u.lang = 'tr-TR'; if (VOICE) u.voice = VOICE; u.rate = .72; u.pitch = 1; u.onend = u.onerror = bitti; speechSynthesis.speak(u); } catch(e){ return bitti(); }
+    const bak = () => { if (n !== SESN) return; let k = false; try { k = speechSynthesis.speaking || speechSynthesis.pending; } catch(e){} if (k) bek = setTimeout(bak, 300); else bitti(); }; bek = setTimeout(bak, 500); };
+  if (!SESV.has(k)) return cihaz();
+  SESC.onended = bitti; SESC.onerror = cihaz; SESC.src = `ses/${k}.mp3`; bek = setTimeout(() => { if (n === SESN && !SESC.currentTime) { SESC.onerror = null; SESC.pause(); cihaz(); } else bek = setTimeout(bitti, 12000); }, 3500);
+  try { const p = SESC.play(); if (p) p.catch(e => { if (e.name !== 'AbortError') cihaz(); }); } catch(e){ cihaz(); }
+  const s = SESQ[0] && sesK(SESQ[0]); if (s && SESV.has(s) && location.protocol !== 'file:') fetch(`ses/${s}.mp3`).catch(() => {});
 }
+function queueSay(t){ SESQ.push(...String(t).split(/(?<=[.!?])\s+/).map(x => x.trim()).filter(Boolean)); if (!SESS) sesSonra(); }
 // speak = the child just did something: stop what is being said and answer
-function speak(t){ if (!('speechSynthesis' in window)) return; try { speechSynthesis.cancel(); queueSay(t); } catch(e){} }
+function speak(t){ sesKes(); queueSay(t); }
 // sayAfter = automatic speech: wait in line, never cut the sentence being read
-function sayAfter(t){ if (!('speechSynthesis' in window)) return; try { queueSay(t); } catch(e){} }
+function sayAfter(t){ queueSay(t); }
 // afterSay = go to the next screen only when the robot has finished talking (at most 12 s); dropped if the game was closed or reopened
 let GEN = 0;
 function afterSay(fn, ms){
   const g = GEN, t0 = Date.now();
-  const busy = () => { try { return speechSynthesis.speaking || speechSynthesis.pending; } catch(e){ return false; } };
-  const go = () => { if (g !== GEN) return; if (busy() && Date.now() - t0 < 12000) { setTimeout(go, 200); return; } fn(); };
+  const go = () => { if (g !== GEN) return; if (SESS && Date.now() - t0 < 12000) { setTimeout(go, 200); return; } fn(); };
   return setTimeout(go, ms || 0);
 }
 function tone(f, d, type='sine', vol=.14, delay=0){
@@ -1263,7 +1278,7 @@ function openGame(id, arg){
   stage.hidden = false; document.body.style.overflow = 'hidden'; stage.scrollTop = 0;
   document.getElementById('stageTitle').textContent = GNAME[id];
   drawStars();
-  setTimeout(() => { document.getElementById('novoice').hidden = !!VOICE; queueFit(); }, 800);
+  setTimeout(() => { document.getElementById('novoice').hidden = !!VOICE || SESV.size > 1; queueFit(); }, 800);
   if (RUN && RUN.stop) RUN.stop();
   RUN = GAMES[id](arg); RUN.id = id;
 }
@@ -1272,7 +1287,7 @@ function closeGame(){
   try { const d = document; if (AUTOFS && (d.fullscreenElement || d.webkitFullscreenElement)) (d.exitFullscreen || d.webkitExitFullscreen).call(d); } catch(e){}
   AUTOFS = false;
   if (RUN && RUN.stop) RUN.stop(); RUN = null;
-  try { speechSynthesis.cancel(); } catch(e){}
+  sesKes();
   stage.hidden = true; document.body.style.overflow = ''; sb.innerHTML = '';
 }
 document.getElementById('backBtn').onclick = closeGame;
