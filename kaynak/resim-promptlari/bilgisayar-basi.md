@@ -17,22 +17,22 @@ Gemini'de (gemini.google.com) aşağıdaki promptları SIRAYLA çizdir. Her çiz
 
 # BÖLÜM A · MASKOT (3 boyutlu görünüm)
 
-## A1 · Üç aday
+## A1 · Ladin ağacının üç hâli
 DOSYA ADI: `maskot-adaylar.png`
 
 PROMPT:
 ```
-One single wide image, aspect ratio 16:9, plain solid pure white background, no ground shadow. Three DIFFERENT original mascot characters for a Turkish first-grade reading and maths games website, standing side by side with clear empty space between them, full body, all facing the viewer and smiling. High-quality 3D animated-film look: soft rounded shapes, big expressive eyes, matte soft-clay and felt textures, gentle studio light, simple readable silhouettes that still work at very small size. Each character uses only a few colors, mainly deep navy blue, bright red and warm yellow. 1) LEFT: a small cheerful squirrel train driver with a big fluffy tail, a navy train driver's cap with a plain yellow band and a red neckerchief. 2) MIDDLE: a small living toy steam locomotive with big friendly eyes in its front cab window, two little arms with white gloves, red body, navy roof, yellow wheels; it must not have a gray human face and must not look like any existing cartoon train. 3) RIGHT: a small round owl conductor with a red cap and a yellow whistle on a string. Completely original designs, not similar to any existing brand or cartoon character. Absolutely no text, no letters, no numbers, no logos.
+One single wide image, aspect ratio 16:9, plain solid pure white background, no ground shadow. Three DIFFERENT design versions of one original mascot: a small, friendly, living young SPRUCE TREE for a Turkish primary school reading and maths games website. They stand side by side with clear empty space between them, full body, all facing the viewer and smiling. High-quality 3D animated-film look: soft rounded shapes, plump layered fresh-green branches like soft felt, big expressive eyes and a clear friendly mouth in the middle of the tree, two flexible leafy branch arms with simple little hands that can point and wave, a short brown trunk with two small feet, gentle studio light, simple readable silhouette that still works at very small size. 1) LEFT: a chubby, rounded, egg-shaped little spruce with a navy blue train driver's cap with a plain yellow band. 2) MIDDLE: a slightly taller spruce with three clear soft layers, a red neckerchief and a small yellow school backpack. 3) RIGHT: a tiny baby spruce with a big head, very large eyes, a navy blue train driver's cap and a red neckerchief. It must NOT look like a Christmas tree: no star, no ornaments, no baubles, no lights, no snow, no gifts. Completely original designs, not similar to any existing brand or cartoon character. Absolutely no text, no letters, no numbers, no logos.
 ```
 
 ## A2 · Seçilen maskotun pozları (A1 sohbetinde devam et)
 DOSYA ADI: `maskot-pozlar.png`
 SIRA: selam, goster, dusun, sevin, oku, uzul, uyu, kos
-[SEÇİLEN] yerine Mirza'nın seçtiğini yaz: `the squirrel train driver` / `the toy locomotive` / `the owl conductor`
+[SEÇİLEN] yerine Mirza'nın seçtiğini yaz: `the LEFT spruce tree` / `the MIDDLE spruce tree` / `the RIGHT spruce tree`
 
 PROMPT:
 ```
-Use [SEÇİLEN] from the image above. Keep exactly the same character: same face, same colors, same clothes, same proportions, same 3D look. Create exactly ONE 4x2 grid: exactly 4 columns and exactly 2 rows, 8 equal square cells separated by thin light-gray lines, image ratio 2:1, plain solid pure white background, no ground shadow. Only this one character in every cell, full body, centered, same size, never cut off by the cell edge. Poses in order, left to right, top row then bottom row: 1) waving hello with one hand, 2) pointing with an open hand to its own left side, looking there, 3) thinking with a hand on the chin, 4) jumping with joy, both arms up, 5) sitting and reading a blank open book, 6) a gentle encouraging face with a small shrug, not sad and not crying, 7) sleeping while sitting, 8) running happily to the right. Absolutely no text, no letters, no numbers, no speech bubbles.
+Use [SEÇİLEN] from the image above. Keep exactly the same character: same face, same colors, same clothes, same proportions, same 3D look. Create exactly ONE 4x2 grid: exactly 4 columns and exactly 2 rows, 8 equal square cells separated by thin light-gray lines, image ratio 2:1, plain solid pure white background, no ground shadow. It must not look like a Christmas tree: no star, no ornaments, no lights, no snow. Only this one character in every cell, full body, centered, same size, never cut off by the cell edge. Poses in order, left to right, top row then bottom row: 1) waving hello with one hand, 2) pointing with an open hand to its own left side, looking there, 3) thinking with a hand on the chin, 4) jumping with joy, both arms up, 5) sitting and reading a blank open book, 6) a gentle encouraging face with a small shrug, not sad and not crying, 7) sleeping while sitting, 8) running happily to the right. Absolutely no text, no letters, no numbers, no speech bubbles.
 ```
 
 ## A3 · Konuşan maskot (aynı sohbette devam et)
