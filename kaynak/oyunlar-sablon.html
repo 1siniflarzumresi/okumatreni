@@ -348,6 +348,21 @@ a.game{text-decoration:none}
 .rfok:disabled{opacity:.4;cursor:default}
 .kulewrap #fb{position:absolute;left:50%;top:12%;transform:translateX(-50%);width:max-content;max-width:88%;background:rgba(255,255,255,.93);border-radius:16px;padding:6px 16px;box-shadow:0 3px 0 rgba(0,0,0,.08);pointer-events:none;min-height:0}
 .kulewrap #fb:empty{display:none}
+.shw #fb{top:3%;font-size:clamp(19px,2.6vw,28px);z-index:2}
+.shSVG{touch-action:none;user-select:none;-webkit-user-select:none}
+.shSVG image{pointer-events:none}
+.shopt{margin-top:12px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.shopt:empty{display:none}
+.ust{display:grid;place-items:center}.ust>*{grid-area:1/1}
+.bek{visibility:hidden!important}
+.sr{gap:7px!important;margin:0!important;flex-wrap:wrap;justify-content:center}
+@media (max-width:699px){.sr.s5{display:grid;grid-template-columns:repeat(5,54px)}.sr.s7{display:grid;grid-template-columns:repeat(7,46px);gap:5px!important}.sr.s7 .ncard{width:46px;height:48px;font-size:23px}}
+.shb{gap:14px;justify-content:center;flex-wrap:nowrap}
+.shpic{border:0;width:104px;height:100px;border-radius:20px;background:#fff;box-shadow:0 4px 0 var(--line),0 0 0 3px var(--line);font-family:var(--display);font-size:30px;font-weight:700;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.shpic img{width:84px;height:84px;object-fit:contain;pointer-events:none}
+.shpic:active{transform:translateY(2px)}
+.emi{width:1.35em;height:1.35em;object-fit:contain;vertical-align:middle}
+.kimg{height:auto;object-fit:contain}
 .oycum{font-size:clamp(30px,4.2vw,46px);font-weight:700;color:#1E2464;background:#FFFFFF;border:3px solid #1E2464;border-radius:18px;padding:8px 22px;margin:0 auto 10px;text-align:center;max-width:96%;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .oycum:empty{display:none}
 .ckSVG,.gzSVG{touch-action:none;user-select:none;-webkit-user-select:none}
@@ -618,13 +633,10 @@ footer .wrap{display:flex;flex-direction:column;gap:4px}
           <div><h3>Akıcı Okuma</h3><p>Satırlar uzadıkça sen de akıcı oku, yıldızları topla.</p></div></a>
         <button class="game g1" data-game="sepet"><span class="tag">Sınıflandırma</span>
           <div class="art">🧺<span class="kb" style="font-size:40px">Tt</span></div>
-          <div><h3>Ses Sepeti</h3><p>Resmin adını dinle. İlk sesine göre doğru sepete at.</p></div></button>
+          <div><h3>Ses Sepeti</h3><p>Resmi tut, adını dinle, ilk sesinin sepetine at.</p></div></button>
         <button class="game g5" data-game="hece"><span class="tag">Hece kurma</span>
           <div class="art"><span>🌿</span><span class="kb" style="font-size:34px">na + ne</span></div>
           <div><h3>Hece Ustası</h3><p>Resmin adını hece kartlarıyla kur.</p></div></button>
-        <button class="game g7" data-game="ilk"><span class="tag">İlk ses</span>
-          <div class="art">🐇<span style="font-size:28px">➜</span><span class="kb" style="font-size:40px">T?</span></div>
-          <div><h3>İlk Harf</h3><p>Resmin adı hangi harfle başlıyor?</p></div></button>
         <button class="game g2" data-game="kelime"><span class="tag">Kelime yazma</span>
           <div class="art">🐴<span class="kb" style="font-size:38px">a t</span></div>
           <div><h3>Kelime Kur</h3><p>Resmin adını harflerle yaz.</p></div></button>
@@ -662,8 +674,8 @@ footer .wrap{display:flex;flex-direction:column;gap:4px}
           <div class="art dogruart"></div>
           <div><h3>Sayı Doğrusu</h3><p>Kurbağayla zıpla, asansörle kat çık.</p></div></button>
         <button class="game g6" data-game="kac" data-mat="1.1.2"><span class="tag">Sayma</span>
-          <div class="art">🍓<span style="font-size:30px">🍓🍓</span><span class="kb" style="font-size:40px">?</span></div>
-          <div><h3>Kaç Tane?</h3><p>Dağınık nesneleri say, doğru sayıyı seç.</p></div></button>
+          <div class="art"><img class="kimg" src="oyun-resim/elma.webp" alt="" loading="lazy" style="width:50px"><img class="kimg" src="oyun-resim/elma.webp" alt="" loading="lazy" style="width:50px"><span class="kb" style="font-size:40px">?</span></div>
+          <div><h3>Kaç Tane?</h3><p>Tek tek kutuya koy, koyarken say.</p></div></button>
         <button class="game g2" data-game="tren" data-mat="1.1.3 1.1.5"><span class="tag">Kavram zinciri</span>
           <div class="art">🚂<span style="font-size:34px">🚃🚃</span></div>
           <div><h3>Sayı Treni</h3><p>Vagonlar karıştı. Treni doğru sırayla doldur.</p></div></button>
@@ -671,8 +683,8 @@ footer .wrap{display:flex;flex-direction:column;gap:4px}
           <div class="art">🚪<span style="font-size:32px">🐶🐱🐰</span></div>
           <div><h3>Sıra Kimde?</h3><p>Kapıdan say: üçüncü kim?</p></div></button>
         <button class="game g7" data-game="cokaz" data-mat="1.1.4"><span class="tag">Karşılaştırma</span>
-          <div class="art" style="font-size:34px">🍎🍎<span style="opacity:.5">|</span>🍎</div>
-          <div><h3>Hangisi Çok?</h3><p>İki tabağı karşılaştır: çok mu, az mı, eşit mi?</p></div></button>
+          <div class="art" style="font-size:34px"><img class="kimg" src="oyun-resim/sincap.webp" alt="" loading="lazy" style="width:60px"><img class="kimg" src="oyun-resim/ceviz.webp" alt="" loading="lazy" style="width:40px"></div>
+          <div><h3>Hangisi Çok?</h3><p>Eşleştir, artan var mı gör.</p></div></button>
         <button class="game g5" data-game="ritim" data-mat="1.1.5"><span class="tag">Ritmik sayma</span>
           <div class="art"><span style="font-size:34px">🐸</span><span class="kb" style="font-size:30px">2 4 ?</span></div>
           <div><h3>Ritmik Sayma</h3><p>Kurbağayla ikişer, beşer, onar zıpla.</p></div></button>
@@ -701,8 +713,8 @@ footer .wrap{display:flex;flex-direction:column;gap:4px}
           <div class="art havuzart"></div>
           <div><h3>Havuz</h3><p>Kovalar gelip gidiyor. Su çizginin neresinde?</p></div></button>
         <button class="game g1" data-game="islem" data-mat="1.2.1 1.2.2"><span class="tag">Problem</span>
-          <div class="art"><span style="font-size:34px">🌳🐦🐦</span></div>
-          <div><h3>Ne Oldu?</h3><p>Hikâyeyi dinle, kaç tane kaldı bul.</p></div></button>
+          <div class="art"><img class="kimg" src="oyun-resim/kus.webp" alt="" loading="lazy" style="width:50px"><img class="kimg" src="oyun-resim/kus.webp" alt="" loading="lazy" style="width:50px"><span class="kb" style="font-size:40px">?</span></div>
+          <div><h3>Ne Oldu?</h3><p>Kuşlar geldi, gitti. Şimdi kaç tane?</p></div></button>
         <button class="game g2" data-game="terazi" data-mat="1.2.3"><span class="tag">Eşittir</span>
           <div class="art"><span style="font-size:40px">⚖️</span></div>
           <div><h3>Terazi</h3><p>İki kefeyi dengele.</p></div></button>
@@ -710,8 +722,8 @@ footer .wrap{display:flex;flex-direction:column;gap:4px}
           <div class="art"><span style="font-size:40px">🏠</span><span class="kb" style="font-size:30px">3 + 4</span></div>
           <div><h3>Sayı Evleri</h3><p>Evin eksik sayısını bul.</p></div></button>
         <button class="game g8" data-game="market" data-mat="1.1.9"><span class="tag">Paralarımız</span>
-          <div class="art"><span style="font-size:36px">🛒</span><span style="font-size:30px;font-weight:700">5 ₺</span></div>
-          <div><h3>Market</h3><p>Fiyatı tam paralarla öde.</p></div></button>
+          <div class="art"><img class="kimg" src="oyun-resim/ekmek.webp" alt="" loading="lazy" style="width:58px"><span style="font-size:28px;font-weight:700">5 TL</span></div>
+          <div><h3>Market</h3><p>Paraları tezgâha koy, alışveriş yap.</p></div></button>
       </div>
       <h3 class="mathgroup">Geometri ve ölçme</h3>
       <div class="games five">
@@ -722,8 +734,8 @@ footer .wrap{display:flex;flex-direction:column;gap:4px}
           <div class="art"><span style="font-size:36px">🔷</span><span style="font-size:28px">=</span><span style="font-size:36px">🔷</span></div>
           <div><h3>İkizini Bul</h3><p>Şeklin tıpatıp aynısını bul.</p></div></button>
         <button class="game g6" data-game="olc" data-mat="1.1.8"><span class="tag">Ölçme</span>
-          <div class="art"><span style="font-size:36px">✏️📎📎</span></div>
-          <div><h3>Ölç Bakalım</h3><p>Önce tahmin et, sonra ataçla ölç.</p></div></button>
+          <div class="art"><svg viewBox="0 0 160 84" width="130" height="68" class="olcart"></svg></div>
+          <div><h3>Ölç Bakalım</h3><p>Önce tahmin et, sonra ataçları uç uca diz.</p></div></button>
         <button class="game g4" data-game="agir" data-mat="1.1.4 1.1.8"><span class="tag">Akıl yürütme</span>
           <div class="art agirart"></div>
           <div><h3>Hangisi Ağır?</h3><p>İpuçlarından torbaları sırala.</p></div></button>
@@ -954,9 +966,8 @@ function drawLetterCards(){
   const wHece = okH.length ? [okH[0].e || '', okH[0].w] : null;
   const sy = sylFor(L, upTo(L));
   const set = (g, html) => { const c = document.querySelector(`.game[data-game="${g}"]`); if (!c) return; c.dataset.arg = L; c.querySelector('.art').innerHTML = html; };
-  set('sepet', `🧺<span class="kb" style="font-size:40px">${L}${l}</span>`);
+  set('sepet', `<img class="kimg" src="${OTIMG.sepet[0]}" alt="" style="width:74px"><span class="kb" style="font-size:40px">${L}${l}</span>`);
   set('hece', wHece ? `<span>${wHece[0]}</span><span class="kb" style="font-size:30px">${hecele(wHece[1]).slice(0,2).join(' + ')}</span>` : `<span class="kb" style="font-size:32px">${sy.slice(0,3).join(' · ')}</span>`);
-  set('ilk', `<span>${w1[0]}</span><span style="font-size:28px">➜</span><span class="kb" style="font-size:40px">${L}?</span>`);
   set('kelime', wShort ? `<span>${wShort[0]}</span><span class="kb" style="font-size:32px">${[...wShort[1]].join(' ')}</span>` : `<span class="kb" style="font-size:40px">${L}${l}</span>`);
   set('hafiza', `<span class="kb" style="display:flex;gap:8px;font-size:36px"><span class="mcard">${L}</span><span class="mcard">${l}</span><span class="mcard q">?</span></span>`);
   set('iz', `✍️<span class="kb" style="font-size:44px;opacity:.55">${l}</span>`);
@@ -1388,53 +1399,8 @@ function letterPick(onPick, title){
   sb.querySelector('.pick').onclick = e => { const b = e.target.closest('button'); if (b) onPick(b.dataset.l); };
 }
 
-/* ---------- Ses Sepeti ---------- */
-GAMES.sepet = function(arg){
-  let tm = null;
-  function go(L){
-    const N = 14;
-    const K = KNOWN(L === '*' ? SELL : L);
-    const pool = L === '*' ? K.filter(x => WORDS[x]) : [L];
-    // with "Hepsi", each card is checked against a letter that changes every few cards
-    let items;
-    if (L === '*') items = shuffle(pool.flatMap(x => shuffle(WORDS[x]).slice(0,4).map(w => ({e:w[0], w:w[1], L:x})))).slice(0, N).map((it,i) => ({...it, ask: i % 2 ? it.L : shuffle(pool)[0]}));
-    else {
-      const tg = shuffle(WORDS[L]).slice(0, N/2);
-      const ot = shuffle(BANK.filter(x => first(x.w) !== L)).slice(0, N - tg.length).map(x => [x.e, x.w]);
-      items = shuffle([...tg, ...ot]).map(x => ({e:x[0], w:x[1], L:first(x[1]), ask:L}));
-    }
-    let k = 0, busy = false;
-    sb.innerHTML = `${progBar(items.length, 0)}
-      <button class="card1" id="c1" aria-label="Resmin adını dinle"><span class="em"></span><span class="w"></span></button>
-      <div class="baskets"><button class="basket red" data-k="1"><span class="rim"></span><span class="body blab"><span class="lab" id="labA"></span></span></button>
-      <button class="basket blue" data-k="0" aria-label="Başka sesle başlayanlar"><span class="rim"></span><span class="body blab"><span class="lab">✕<small>başka ses</small></span></span></button></div>
-      <div class="feedback" id="fb"></div>`;
-    const c1 = document.getElementById('c1');
-    function show(){
-      const it = items[k]; busy = false;
-      document.getElementById('labA').innerHTML = `${it.ask}${lower(it.ask)}<small>ile başlar</small>`;
-      c1.className = 'card1'; c1.querySelector('.em').textContent = it.e; c1.querySelector('.w').innerHTML = '';
-      document.getElementById('fb').textContent = ''; document.getElementById('fb').className = 'feedback';
-      if (k === 0) setInstr(`Resmin adını söyle ya da dinle. Adı sepetteki harfle başlıyorsa kırmızı sepete, başlamıyorsa mavi sepete at.`);
-      sayAfter(it.w);
-    }
-    c1.onclick = () => speak(items[k].w);
-    sb.querySelectorAll('.basket').forEach(b => b.onclick = () => {
-      if (busy) return;
-      const it = items[k], yes = it.L === it.ask;
-      if ((b.dataset.k === '1') === yes) {
-        busy = true; sOk();
-        c1.querySelector('.w').innerHTML = revealW(it.w, K);
-        sb.querySelectorAll('.prog i')[k].classList.add('d'); speak(it.w);
-        tm = setTimeout(() => c1.classList.add(yes ? 'fly-a' : 'fly-b'), 800);
-        tm = setTimeout(() => { k++; if (k < items.length) show(); else { sWin(); addStar(); exitCard('sepet'); } }, 1250);
-      } else { sBad(); shake(c1); document.getElementById('fb').textContent = 'Bir daha dinle.'; speak('Bir daha dinle. ' + it.w); }
-    });
-    show();
-  }
-  if (arg && WORDS[arg]) go(arg); else letterPick(go, 'Hangi sesin sepetini doldurmak istersin?');
-  return { stop(){ clearTimeout(tm); } };
-};
+
+__SAHNE__
 
 /* ---------- letter-safety helpers: children only see letters taught up to the chosen letter ---------- */
 const KNOWN = L => upTo(L || SELL);
@@ -1458,7 +1424,7 @@ GAMES.hece = function(arg){
     const cards = shuffle([...parts, ...extra]);
     let got = [], used = [];
     sb.innerHTML = `${progBar(list.length, k)}
-      ${it.e ? `<button class="card1" id="c1" style="width:min(180px,48vw)" aria-label="Resmin adını dinle"><span class="em">${it.e}</span></button>` : plainCard(it.w)}
+      ${it.e ? `<button class="card1" id="c1" style="width:min(180px,48vw)" aria-label="Resmin adını dinle"><span class="em">${kelimeResmi(it)}</span></button>` : plainCard(it.w)}
       <div class="slots" id="slots">${parts.map(() => '<div class="slot hs"></div>').join('')}</div>
       <div class="feedback" id="fb"></div>
       <div class="cards">${cards.map((t,i) => `<button class="ncard hc" data-i="${i}" data-t="${t}">${t}</button>`).join('')}</div>
@@ -1481,34 +1447,6 @@ GAMES.hece = function(arg){
   return { stop(){ clearTimeout(tm); } };
 };
 
-/* ---------- İlk Harf ---------- */
-GAMES.ilk = function(arg){
-  const L0 = arg || SELL, K = KNOWN(L0), KL = K.filter(L => WORDS[L]);
-  const mix = shuffle(KL.flatMap(L => shuffle(WORDS[L]).slice(0, 6).map(x => ({e:x[0], w:x[1], L}))));
-  const mine = WORDS[L0] ? shuffle(WORDS[L0]).slice(0, 6).map(x => ({e:x[0], w:x[1], L:L0})) : [];
-  const items = shuffle([...mine, ...mix.filter(x => x.L !== L0).slice(0, 12 - mine.length)]);
-  let k = 0, tm = null;
-  function play(){
-    if (k >= items.length) { sWin(); addStar(); return exitCard('ilk'); }
-    const it = items[k];
-    const opts = shuffle([it.L, ...shuffle(K.filter(L => L !== it.L)).slice(0, 2)]);
-    sb.innerHTML = `${progBar(items.length, k)}
-      <button class="card1" id="c1" aria-label="Resmin adını dinle"><span class="em">${it.e}</span><span class="w"></span></button>
-      <div class="feedback" id="fb"></div>
-      <div class="pick">${opts.map(L => `<button data-l="${L}">${L}${lower(L)}</button>`).join('')}</div>`;
-    if (k === 0) setInstr('Resmin adını söyle. Adı hangi harfle başlıyor? Resme dokunursan adını duyarsın.');
-    sayAfter(it.w);
-    document.getElementById('c1').onclick = () => speak(it.w);
-    sb.querySelector('.pick').onclick = e => {
-      const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.l === it.L) {
-        sOk(); b.classList.add('cur'); document.getElementById('c1').querySelector('.w').innerHTML = revealW(it.w, K);
-        FB('Doğru!', true); sayAfter(it.w); k++; tm = afterSay(play, 1800);
-      } else { sBad(); shake(b); FB('Bir daha dinle.'); sayAfter(it.w); }
-    };
-  }
-  play(); return { stop(){ clearTimeout(tm); } };
-};
 
 /* ---------- Kelime Kur: picture → write its name with the letter tiles below ---------- */
 GAMES.kelime = function(arg){
@@ -1527,7 +1465,7 @@ GAMES.kelime = function(arg){
     const tiles = shuffle([...parts, ...extra]);
     let got = [], used = [];
     sb.innerHTML = `${progBar(list.length, k)}
-      <button class="card1" id="c1" style="width:min(180px,48vw)" aria-label="Resmin adını dinle"><span class="em">${it.e}</span></button>
+      <button class="card1" id="c1" style="width:min(180px,48vw)" aria-label="Resmin adını dinle"><span class="em">${kelimeResmi(it)}</span></button>
       <div class="slots" id="slots">${parts.map(() => '<div class="slot"></div>').join('')}</div>
       <div class="feedback" id="fb"></div>
       <div class="cards">${tiles.map((t,i) => `<button class="ncard" data-i="${i}" data-t="${t}">${t}</button>`).join('')}</div>
@@ -1581,70 +1519,7 @@ GAMES.hafiza = function(arg){
 };
 
 
-/* ---------- Kaç Tane? ---------- */
-GAMES.kac = function(){
-  const R = [[3,7],[5,9],[7,11],[9,13],[11,15],[12,17],[14,19],[15,20]], EM = shuffle(['🍓','🐞','⭐','🍪','🐟','🌼','🍋','🐥']);
-  let k = 0, tm = null;
-  function play(){
-    if (k >= R.length) { sWin(); addStar(); return exitCard('kac'); }
-    const n = rint(...R[k]), em = EM[k];
-    const cells = shuffle([...Array(30).keys()]).slice(0, n);
-    const opts = shuffle([n, ...shuffle([n-2,n-1,n+1,n+2].filter(x => x >= 1 && x <= 20)).slice(0,2)]);
-    sb.innerHTML = `<div class="prog">${R.map((_,i) => `<i class="${i<k?'d':''}"></i>`).join('')}</div>
-      <div class="field" id="fld">${cells.map(c => { const x = (c%6 + .5)/6*100 + (Math.random()-.5)*8, y = (Math.floor(c/6) + .5)/5*100 + (Math.random()-.5)*8; return `<button class="obj" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%" aria-label="nesne">${em}</button>`; }).join('')}</div>
-      <button class="small-btn" id="reset">Baştan say</button>
-      <div class="feedback" id="fb"></div>
-      <div class="cards">${opts.map(o => `<button class="ncard" data-n="${o}">${o}</button>`).join('')}</div>`;
-    setInstr(k === 0 ? 'Kaç tane var? Saydıklarına dokunabilirsin. Sonra doğru sayıyı seç.' : 'Bunlar kaç tane? Say ve doğru sayıyı seç.');
-    document.getElementById('fld').onclick = e => { const o = e.target.closest('.obj'); if (o) { o.classList.toggle('m'); sPop(); } };
-    document.getElementById('reset').onclick = () => sb.querySelectorAll('.obj.m').forEach(o => o.classList.remove('m'));
-    sb.querySelector('.cards').onclick = e => {
-      const b = e.target.closest('.ncard'); if (!b) return;
-      if (+b.dataset.n === n) { sOk(); LOCK = true; document.getElementById('fb').className = 'feedback good'; document.getElementById('fb').textContent = `Evet, ${n} tane!`; speak(`Evet, ${n} tane!`); k++; tm = afterSay(play, 1500); }
-      else { sBad(); shake(b); document.getElementById('fb').textContent = 'Bir daha say.'; speak('Bir daha say.'); }
-    };
-  }
-  play(); return { stop(){ clearTimeout(tm); } };
-};
 
-/* ---------- Hangisi Çok? ---------- */
-GAMES.cokaz = function(){
-  const EM = ['🍎','🍊','🧁','🐣','🍐','🥚'];
-  let k = 0, tm = null; const N = 14;
-  function play(){
-    if (k >= N) { sWin(); addStar(); return exitCard('cokaz'); }
-    if (k >= 10) return extra();
-    const ask = Math.random() < .5 ? 'çok' : 'az', eq = Math.random() < .25;
-    const a = rint(2,10); let b = a;
-    if (!eq) { do { b = a + (Math.random() < .5 ? -1 : 1) * rint(1,3); } while (b < 1 || b > 12 || b === a); }
-    const em = EM[k % EM.length];
-    const size = (m, o) => m < o ? 'clamp(34px,8vw,52px)' : m > o ? 'clamp(18px,4.2vw,26px)' : 'clamp(24px,5.5vw,34px)';
-    sb.innerHTML = `<div class="prog">${Array.from({length:N},(_,i) => `<i class="${i<k?'d':''}"></i>`).join('')}</div>
-      <div class="tabaklar"><button class="tabak" data-s="a" style="font-size:${size(a,b)}" aria-label="Sol tabak">${em.repeat(a)}</button><button class="tabak" data-s="b" style="font-size:${size(b,a)}" aria-label="Sağ tabak">${em.repeat(b)}</button></div>
-      <button class="cta alt" id="eq">Eşit</button><div class="feedback" id="fb"></div>`;
-    setInstr(`Hangi tabakta daha ${ask}? Tabağa dokun. Eşitse Eşit düğmesine dokun.`);
-    const right = eq ? 'eq' : ((ask === 'çok') === (a > b) ? 'a' : 'b');
-    const answer = (v, el) => {
-      if (v === right) { sOk(); LOCK = true; if (el.classList.contains('tabak')) el.classList.add('right'); document.getElementById('fb').className = 'feedback good'; document.getElementById('fb').textContent = eq ? 'Evet, eşitler!' : 'Doğru!'; speak(eq ? 'Evet, eşitler!' : 'Doğru!'); k++; tm = afterSay(play, 1400); }
-      else { sBad(); shake(el); document.getElementById('fb').textContent = 'Bir daha bak.'; speak('Bir daha bak.'); }
-    };
-    sb.querySelectorAll('.tabak').forEach(t => t.onclick = () => answer(t.dataset.s, t));
-    document.getElementById('eq').onclick = e => answer('eq', e.currentTarget);
-  }
-  function extra(){
-    const sets = [['🍓','🍇'],['🍎','🍊'],['🐟','🐥'],['⭐','🌙']], [ea, eb] = sets[rint(0, sets.length-1)];
-    const a = rint(3, 13); let b; do { b = rint(3, 13); } while (Math.abs(a - b) < 4);
-    sb.innerHTML = `${progBar(N,k)}<div class="tabaklar"><button class="tabak" data-s="a" style="font-size:${a < b ? 'clamp(30px,7vw,46px)' : 'clamp(18px,4.2vw,26px)'}">${ea.repeat(a)}</button><button class="tabak" data-s="b" style="font-size:${b < a ? 'clamp(30px,7vw,46px)' : 'clamp(18px,4.2vw,26px)'}">${eb.repeat(b)}</button></div><div class="feedback" id="fb"></div>`;
-    setInstr('Çabuk bak! Saymadan karar ver: hangi tabakta daha çok meyve var?');
-    tm = setTimeout(() => { sb.querySelectorAll('.tabak').forEach(t => t.classList.add('hid')); }, 2600);
-    sb.querySelectorAll('.tabak').forEach(t => t.onclick = () => {
-      if (!t.classList.contains('hid')) return;
-      if ((t.dataset.s === 'a') === (a > b)) { sOk(); sb.querySelectorAll('.tabak').forEach(x => x.classList.remove('hid')); t.classList.add('right'); FB(`Evet! ${Math.max(a,b)} ve ${Math.min(a,b)} vardı.`, true); k++; tm = afterSay(play, 2200); }
-      else { sBad(); sb.querySelectorAll('.tabak').forEach(x => x.classList.remove('hid')); FB('Bir daha bak, sonra karar ver.'); tm = setTimeout(() => sb.querySelectorAll('.tabak').forEach(x => x.classList.add('hid')), 2200); }
-    });
-  }
-  play(); return { stop(){ clearTimeout(tm); } };
-};
 
 /* ---------- Yön Bul ---------- */
 GAMES.yon = function(){
@@ -1875,42 +1750,6 @@ GAMES.tahmin = function(){
   play(); return { stop(){ tm.forEach(clearTimeout); } };
 };
 
-/* ---------- Ne Oldu? hikâye problemleri (1.2.1, 1.2.2) ---------- */
-GAMES.islem = function(){
-  const ST = [
-    {e:'🐦', ad:'kuş', bas:a => `Dalda ${a} kuş var.`, art:b => `${b} kuş daha geldi.`, eks:b => `${b} kuş uçup gitti.`},
-    {e:'🍎', ad:'elma', bas:a => `Sepette ${a} elma var.`, art:b => `Annem ${b} elma daha koydu.`, eks:b => `${b} elmayı yedik.`},
-    {e:'🐟', ad:'balık', bas:a => `Akvaryumda ${a} balık var.`, art:b => `${b} balık daha aldık.`, eks:b => `${b} balığı başka akvaryuma koyduk.`},
-    {e:'🚗', ad:'araba', bas:a => `Otoparkta ${a} araba var.`, art:b => `${b} araba daha geldi.`, eks:b => `${b} araba çıkıp gitti.`},
-    {e:'🎈', ad:'balon', bas:a => `Sınıfta ${a} balon var.`, art:b => `${b} balon daha şişirdik.`, eks:b => `${b} balon patladı.`},
-    {e:'🍪', ad:'kurabiye', bas:a => `Tabakta ${a} kurabiye var.`, art:b => `${b} kurabiye daha pişti.`, eks:b => `${b} kurabiyeyi yedik.`}
-  ];
-  const N = 10; let k = 0, tm = [];
-  function play(){
-    if (k >= N) { sWin(); addStar(); return exitCard('islem'); }
-    const s = ST[rint(0, ST.length-1)], add = Math.random() < .5, mx = k < 6 ? 10 : 20;
-    let a, b;
-    if (add) { a = rint(1, mx-1); b = rint(1, mx - a); } else { a = rint(2, mx); b = rint(1, a-1); }
-    const res = add ? a + b : a - b, mental = k >= 6;
-    const text = `${s.bas(a)} ${add ? s.art(b) : s.eks(b)} Şimdi kaç ${s.ad} var?`;
-    sb.innerHTML = `${progBar(N,k)}<p class="story">${esc(text)}</p>
-      ${mental ? `<div class="scene2 mental"><span>${s.e}</span><b>Kafandan hesapla!</b></div>` : `<div class="scene2" id="sc">${Array.from({length:a}, () => `<span class="it">${s.e}</span>`).join('')}</div>`}
-      <div class="feedback" id="fb"></div><div id="opts"></div>`;
-    setInstr(text);
-    if (!mental) tm.push(setTimeout(() => {
-      const sc = document.getElementById('sc'); if (!sc) return;
-      if (add) for (let i = 0; i < b; i++) sc.insertAdjacentHTML('beforeend', `<span class="it in" style="animation-delay:${i*.15}s">${s.e}</span>`);
-      else [...sc.querySelectorAll('.it')].slice(-b).forEach((x,i) => { x.style.animationDelay = (i*.15) + 's'; x.classList.add('out'); });
-    }, 2200));
-    tm.push(setTimeout(() => {
-      document.getElementById('opts').innerHTML = numBtns(numOpts(res, 0, 20, 2));
-      document.getElementById('nb').onclick = e => { const bt = e.target.closest('.ncard'); if (!bt) return;
-        if (+bt.dataset.n === res) { sOk(); FB(`Evet, ${res} ${s.ad}!`, true); k++; tm.push(afterSay(play, 1600)); }
-        else { sBad(); shake(bt); FB(mental ? 'Hikâyeyi bir daha düşün.' : 'Resme bir daha bak.'); } };
-    }, mental ? 600 : 3200));
-  }
-  play(); return { stop(){ tm.forEach(clearTimeout); } };
-};
 
 /* ---------- Terazi (1.2.3) ---------- */
 GAMES.terazi = function(){
@@ -1987,35 +1826,6 @@ GAMES.ev = function(){
   play(); return { stop(){ clearTimeout(tm); } };
 };
 
-/* ---------- Market (1.1.9) ---------- */
-GAMES.market = function(){
-  const ITEMS = [['🍎','elma'],['🍞','ekmek'],['🥛','süt'],['🧸','oyuncak ayı'],['⚽','top'],['📓','defter'],['✏️','kalem'],['🍌','muz'],['🧀','peynir'],['🎈','balon'],['🍦','dondurma'],['📖','kitap'],['🪁','uçurtma'],['🧃','meyve suyu']];
-  const MONEY = [1,5,10,20,50];
-  const money = (v, i) => `<button class="mon m${v}" data-v="${v}"${i !== undefined ? ` data-i="${i}"` : ''} aria-label="${v} lira"><span>${v}</span><small>TL</small></button>`;
-  const N = 8; let k = 0, tm = null;
-  function play(){
-    if (k >= N) { sWin(); addStar(); return exitCard('market'); }
-    const [em, ad] = ITEMS[rint(0, ITEMS.length-1)];
-    const price = k < 3 ? rint(2, 10) : k < 6 ? rint(11, 30) : rint(25, 50);
-    let paid = [];
-    sb.innerHTML = `${progBar(N,k)}<div class="shop"><span class="sem">${em}</span><span class="tag2"><b class="kb">${price}</b> TL</span></div>
-      <p class="lbl" style="text-align:center">Tezgâh</p><div class="counter" id="ctr"></div>
-      <p class="lbl" style="text-align:center">Cüzdanın</p><div class="wallet" id="wal">${MONEY.map(v => money(v)).join('')}</div>
-      <div class="feedback" id="fb"></div><button class="cta" id="pay">Öde</button>`;
-    setInstr(`${ad[0].toLocaleUpperCase('tr-TR') + ad.slice(1)} ${price} lira. Cüzdandan paraları tezgâha koy, sonra Öde düğmesine dokun.`);
-    const draw = () => { document.getElementById('ctr').innerHTML = paid.map((v,i) => money(v, i)).join(''); };
-    document.getElementById('wal').onclick = e => { const b = e.target.closest('.mon'); if (!b || paid.length >= 12) return; paid.push(+b.dataset.v); sPop(); draw(); };
-    document.getElementById('ctr').onclick = e => { const b = e.target.closest('.mon'); if (!b) return; paid.splice(+b.dataset.i, 1); tone(500,.06,'square',.05); draw(); };
-    document.getElementById('pay').onclick = () => {
-      const sum = paid.reduce((x,y) => x + y, 0);
-      if (sum === price) { sOk(); FB(`Tam ${price} lira ödedin. Afiyet olsun!`, true); k++; tm = afterSay(play, 1800); }
-      else if (sum < price) { sBad(); FB('Para yetmedi. Biraz daha ekle.'); }
-      else { sBad(); FB('Fazla verdin. Tam fiyatı vermeyi dene.'); }
-    };
-    draw();
-  }
-  play(); return { stop(){ clearTimeout(tm); } };
-};
 
 /* ---------- shape helpers ---------- */
 const SHP = {
@@ -2075,52 +1885,6 @@ GAMES.ikiz = function(){
   play(); return { stop(){ clearTimeout(tm); } };
 };
 
-/* ---------- Ölç Bakalım (1.1.8) ---------- */
-GAMES.olc = function(){
-  const OBJ = [['kalem','#F6D928'],['kurdele','#E3051B'],['tahta','#B8642B'],['ip','#8048C4'],['pipet','#1E9AD6'],['dal','#2E9256']];
-  const N = 8; let k = 0, tm = null;
-  function play(){
-    if (k >= N) { sWin(); addStar(); return exitCard('olc'); }
-    if (k >= 6) return extra();
-    const [ad, col] = OBJ[k % OBJ.length], unit = k % 2 ? 'küp' : 'ataç';
-    const W0 = Math.min(sb.clientWidth - 40, 640), U = Math.floor(Math.min(46, W0 / 11)), L = rint(3, 10);
-    let guess = null, n = 0;
-    sb.innerHTML = `${progBar(N,k)}<div class="ruler" style="--u:${U}px"><div class="mobj" style="width:${L*U}px;background:${col}"><span>${ad}</span></div><div class="units" id="un"></div></div>
-      <div class="feedback" id="fb"></div><div id="ph"></div>`;
-    const ph = document.getElementById('ph');
-    document.getElementById('un').innerHTML = `<span class="unit1"><i class="${unit === 'ataç' ? 'clip' : 'cube2'}"></i>işte 1 ${unit}</span>`;
-    setInstr(`Altta 1 ${unit} var. Bu ${ad} kaç ${unit} uzunluğunda? Önce tahmin et.`);
-    ph.innerHTML = `<div class="cards" id="nb">${Array.from({length:11}, (_,i) => `<button class="ncard small" data-n="${i+2}">${i+2}</button>`).join('')}</div>`;
-    document.getElementById('nb').onclick = e => { const b = e.target.closest('.ncard'); if (!b) return; guess = +b.dataset.n; sPop(); measure(); };
-    function measure(){
-      setInstr(`Tahminin ${guess}. Şimdi ölç! ${unit === 'ataç' ? 'Ataçları' : 'Küpleri'} baştan sona boşluk bırakmadan diz.`);
-      ph.innerHTML = `<div class="row"><button class="pm" id="minus" aria-label="Çıkar">−</button><button class="pm" id="plus" aria-label="Ekle">+</button></div><button class="cta" id="done">Bitti</button>`;
-      const draw = () => { document.getElementById('un').innerHTML = `<i class="${unit === 'ataç' ? 'clip' : 'cube2'}"></i>`.repeat(n); };
-      document.getElementById('plus').onclick = () => { if (n < 12) { n++; sPop(); draw(); } };
-      document.getElementById('minus').onclick = () => { if (n > 0) { n--; draw(); } };
-      document.getElementById('done').onclick = () => {
-        if (n === L) { sOk(); const d = Math.abs(guess - L); FB(`${ad[0].toLocaleUpperCase('tr-TR') + ad.slice(1)} ${L} ${unit} uzunluğunda. ${d === 0 ? 'Tahminin tam tuttu!' : d <= 2 ? 'Tahminin çok yakındı!' : 'Tahminin ' + guess + ' idi.'}`, true); k++; tm = afterSay(play, 2800); }
-        else if (n < L) { sBad(); FB(`${unit === 'ataç' ? 'Ataçlar' : 'Küpler'} sona ulaşmadı.`); }
-        else { sBad(); FB(`${unit === 'ataç' ? 'Ataçlar' : 'Küpler'} ucu geçti.`); }
-      };
-      draw();
-    }
-  }
-  function extra(){
-    const W0 = Math.min(sb.clientWidth - 40, 640), U = Math.floor(Math.min(42, W0 / 11)), L = 2 * rint(2, 5);
-    const [ad, col] = [['masa','#B8642B'],['kurdele','#E3051B']][k - 6];
-    const opts = shuffle([['Küpler ataçlardan daha uzun.', 1], ['Ölçerken ' + ad + ' kısaldı.', 0], ['Yanlış saydık.', 0]]);
-    sb.innerHTML = `${progBar(N,k)}<div class="ruler" style="--u:${U}px"><div class="mobj" style="width:${L*U}px;background:${col}"><span>${ad}</span></div>
-      <div class="units">${'<i class="clip"></i>'.repeat(L)}<b class="ucount">${L} ataç</b></div>
-      <div class="units">${`<i class="cube2" style="width:${2*U}px"></i>`.repeat(L/2)}<b class="ucount">${L/2} küp</b></div></div>
-      <div class="feedback" id="fb"></div><div class="ask">${opts.map(([t,v]) => `<button class="optbtn" data-v="${v}">${t}</button>`).join('')}</div>`;
-    setInstr(`Aynı ${ad}yı önce ataçla, sonra büyük küplerle ölçtük. ${L} ataç ama ${L/2} küp çıktı. Sence neden?`.replace('masayı','masayı').replace('kurdeleyı','kurdeleyi'));
-    sb.querySelector('.ask').onclick = e => { const b = e.target.closest('.optbtn'); if (!b) return;
-      if (b.dataset.v === '1') { sOk(); b.classList.add('right'); FB('Evet! Birim uzadıkça sayı azalır. Bu yüzden ölçerken birimi de söyleriz: ' + L + ' ataç, ' + (L/2) + ' küp.', true); k++; tm = afterSay(play, 3200); }
-      else { sBad(); b.classList.add('wrong'); FB('Ataçlara ve küplere bir daha bak. Hangisi daha uzun?'); } };
-  }
-  play(); return { stop(){ clearTimeout(tm); } };
-};
 
 /* ---------- Şekil Avı (1.3.3–1.3.5) ---------- */
 GAMES.sekil = function(){
@@ -4795,6 +4559,7 @@ document.querySelector('.kuleart').innerHTML = `<svg viewBox="0 0 200 92" style=
 document.querySelector('.havuzart').innerHTML = `<svg viewBox="0 0 300 170" style="width:150px;display:block"><rect x="80" y="20" width="140" height="140" fill="#E8F6FD" stroke="#5A8FB0" stroke-width="6"/><rect x="83" y="78" width="134" height="79" fill="#3C9BCF"/><line x1="64" y1="96" x2="236" y2="96" stroke="#E3051B" stroke-width="6" stroke-dasharray="14 8"/>${pailSVG(36, 120, 1.3, '#43AA8B')}${pailSVG(264, 120, 1.3, '#F94144')}</svg>`;
 document.querySelector('.ciftlikart').innerHTML = `<svg viewBox="0 0 300 190" style="width:150px;display:block">${Array.from({length: 10}, (_, j) => baleSVG(26 + (j % 5) * 46, 84 - Math.floor(j / 5) * 34, 1)).join('')}<rect x="0" y="40" width="234" height="62" rx="8" fill="none" stroke="#8E5B2B" stroke-width="5"/><rect x="0" y="104" width="250" height="14" rx="4" fill="#8E5B2B"/><rect x="0" y="118" width="300" height="12" rx="4" fill="#4A5568"/><path d="M250 118 L250 50 Q250 36 264 36 L282 36 L298 70 L298 118 Z" fill="#2E9256"/><rect x="262" y="44" width="24" height="24" rx="4" fill="#CFEAF8"/>${[50, 200, 270].map(x => `<circle cx="${x}" cy="146" r="20" fill="#2D3748"/><circle cx="${x}" cy="146" r="8" fill="#CBD5E0"/>`).join('')}</svg>`;
 document.querySelector('.dogruart').innerHTML = `<svg viewBox="0 0 200 80" style="width:150px;display:block"><line x1="6" y1="56" x2="194" y2="56" stroke="#1E2464" stroke-width="4" stroke-linecap="round"/>${[0,1,2,3,4,5].map(i => `<line x1="${16+i*34}" y1="48" x2="${16+i*34}" y2="64" stroke="#1E2464" stroke-width="3"/>`).join('')}<path d="M50 50 Q67 10 84 50" stroke="#E3051B" stroke-width="3" fill="none" stroke-dasharray="5 4"/><g transform="translate(84 52) scale(.7)">${frogSVG()}</g></svg>`;
+document.querySelector('.olcart').innerHTML = `<g transform="translate(14 28)">${olcNes('kalem', 132)}</g>${[0, 1, 2].map(i => `<g transform="translate(${14 + i * 44} 64)">${atacS(44)}</g>`).join('')}`;
 document.querySelector('.agirart').innerHTML = ['#4CAF50','#8E5BC4','#F08A2B'].map(c => `<span style="width:40px;display:inline-block">${SACK(c)}</span>`).join('');
 document.querySelector('[data-game="tren"] .art').innerHTML = '<span style="display:flex;gap:4px;align-items:end"><i style="width:30px;height:26px;border:3px solid #1E2464;border-radius:6px;background:#F6D928;display:block"></i><i style="width:30px;height:26px;border:3px solid #1E2464;border-radius:6px;background:#FFFFFF;display:block"></i><span style="width:62px;display:block">' + TRAIN + '</span></span>';
 requestAnimationFrame(centerKid);

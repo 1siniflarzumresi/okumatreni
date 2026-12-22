@@ -4,6 +4,7 @@ K = pathlib.Path(__file__).resolve().parent
 s = (K / 'oyunlar-sablon.html').read_text(encoding='utf-8')
 A = json.loads((K / 'veri' / 'gorseller.json').read_text(encoding='utf-8'))
 W = json.loads((K / 'veri' / 'haftalar.json').read_text(encoding='utf-8'))
+s = s.replace('__SAHNE__', (K / 'oyunlar-sahne.js').read_text(encoding='utf-8'))
 s = s.replace('__WEEKS__', json.dumps(W, ensure_ascii=False))
 for k, v in [('FONT', 'font'), ('IB', 'ib'), ('SCHOOL', 'school'), ('PYP', 'pyp')]:
     s = s.replace('__%s__' % k, A[v])
@@ -19,6 +20,15 @@ for f in sorted((K / 'gorsel-ot').glob('*.webp')) + [K.parent / 'deneme' / 'oyun
     b = f.read_bytes(); w, h = webp_boyut(b)
     OT[f.stem] = ['data:image/webp;base64,' + base64.b64encode(b).decode(), w, h]
 s = s.replace('__OTIMG__', json.dumps(OT))
+# Sahneli oyunların resimleri ayrı dosya: deneme/oyun2/r → oyun-resim/ (gerekince yüklenir)
+import re, shutil
+SL = str.maketrans('çğıöşü', 'cgiosu')
+RES = {w.translate(SL) for w in re.search(r'const SS = \{\}; `([^`]+)`', s).group(1).split()}
+RD = K.parent / 'oyun-resim'; RD.mkdir(exist_ok=True)
+for f in RD.glob('*.webp'):
+    if f.stem not in RES | {'tilki-teyze'}: f.unlink()
+for n in sorted(RES) + ['tilki-teyze']:
+    shutil.copyfile(K.parent / 'deneme' / 'oyun2' / ('k' if n == 'tilki-teyze' else 'r') / (n + '.webp'), RD / (n + '.webp'))
 head, body = s.split('</style>', 1)
 out = ('<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n'
        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
