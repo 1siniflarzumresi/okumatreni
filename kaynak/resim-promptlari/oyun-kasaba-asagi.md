@@ -1,5 +1,7 @@
 # Ladin Kasabası · Aşağı Mahalle · 10 çizim (9 sahne + 1 bina ızgarası)
 
+**TAMAMLANDI (23.12.2026): çizimlerin hepsi geldi ve oyunlara yerleştirildi.**
+
 Kullanıcı kararı (22.12.2026): yeni yerlerin görselleri başka oyunlarla AYNI olmayacak. Oyunlar şimdi ödünç sahne ve binalarla çalışıyor; bunlar geçici. Çizimleri kullanıcı bilgisayar başına geçince, EN SON yaptıracak.
 
 ## Gemini'de nasıl çizdirilir

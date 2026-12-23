@@ -9,12 +9,12 @@ const yazi3 = n => { if (n === 1000) return 'bin'; const y = Math.floor(n / 100)
 /* ===================== ÖRDEK KÖPRÜSÜ: tek-çift, sıralama, ritmik sayma ===================== */
 const teknem = (v, renk) => `<g><path d="M-74 14 H74 L54 48 H-54 Z" fill="${renk}" stroke="#3b2f2a" stroke-width="4" stroke-linejoin="round"/><path d="M0 12 V-52 L58 4 H0" fill="#fff" stroke="#3b2f2a" stroke-width="4" stroke-linejoin="round"/><path d="M-6 6 V-44 L-50 6 Z" fill="#ffe8cc" stroke="#3b2f2a" stroke-width="4" stroke-linejoin="round"/>${`<text y="41" text-anchor="middle" class="ttkb" font-size="34" fill="#fff" stroke="#3b2f2a" stroke-width="5" paint-order="stroke">${v}</text>`}</g>`;
 YER.kopru = {
-  id: 'kopru', sayfa: 2, ad: 'Ördek Köprüsü', ders: 'Matematik', beceri: 'Tek-çift, sıralama ve ritmik sayma', ikon: '🦆', renk: '#e8a100', harita: { x: 848, y: 545 }, gorevSay: [5, 4, 5],
+  id: 'kopru', sayfa: 2, ad: 'Ördek Köprüsü', ders: 'Matematik', beceri: 'Tek-çift, sıralama ve ritmik sayma', ikon: '🦆', renk: '#e8a100', harita: { x: 164, y: 330, o: .8 }, gorevSay: [5, 4, 5],
   hikaye: 'Köprü çok dar, ördekler ikişer ikişer geçiyor. Acaba hepsi eş bulabilecek mi? Tekneleri sırala, taşlardan atlayarak karşıya geç.',
   seviyeler: [['Eşini bul', 'Tek mi, çift mi?'], ['Tekneleri sırala', '1000 sayısına kadar.'], ['Taştan taşa', 'Kaçar kaçar sayıyoruz?']],
-  bina: bina2('oyun2/k/kopru.webp', im2(R('ordek'), 0, 0, 38)),
+  bina: bina2('oyun3/r/bina-kopru.webp'),
   gorev(lvl, k, ctx){
-    const arka = sahne2('oyun4/s/istanbul.webp');
+    const arka = sahne2('oyun3/s/yeni-kopru.webp');
     if (lvl === 0) {
       const iki_ = k > 2, a = iki_ ? (k === 3 ? pick([5, 7, 9]) : pick([4, 6, 8])) : [rint(3, 4) * 2, rint(4, 6) * 2 + 1, rint(7, 9) * 2 - rint(0, 1)][k], b = iki_ ? pick([3, 5, 7]) : 0, n = a + b, P = [], es = [];
       const KOL = 6, X = i => 170 + (i % KOL) * 118 + (Math.floor(i / KOL) % 2) * 40, Y = i => 260 + Math.floor(i / KOL) * 125; for (let i = 0; i < n; i++) P.push([X(i) + rint(-14, 14), Y(i) + rint(-10, 10)]);
@@ -51,12 +51,12 @@ const blokS = (t, renk) => { const k = renkKoyu(renk), s = `fill="${renk}" strok
 const BAD = ['birlik', 'onluk', 'yüzlük'], BX = [905, 565, 210], BW_ = [250, 320, 330];
 const blokYer = (t, i) => t === 2 ? [BX[2] - 100 + (i % 3) * 92, 300 + Math.floor(i / 3) * 90] : t === 1 ? [BX[1] - 126 + (i % 9) * 31, 300 + Math.floor(i / 9) * 92] : [BX[0] - 84 + (i % 5) * 42, 280 + Math.floor(i / 5) * 42];
 YER.kaleislem = {
-  id: 'kaleislem', sayfa: 2, ad: 'İşlem Kalesi', ders: 'Matematik', beceri: 'Eldeli toplama, onluk bozarak çıkarma, tahmin', ikon: '🏰', renk: '#9c36b5', harita: { x: 604, y: 395 }, gorevSay: [4, 4, 4],
+  id: 'kaleislem', sayfa: 2, ad: 'İşlem Kalesi', ders: 'Matematik', beceri: 'Eldeli toplama, onluk bozarak çıkarma, tahmin', ikon: '🏰', renk: '#9c36b5', harita: { x: 840, y: 192, o: .8 }, gorevSay: [4, 4, 4],
   hikaye: 'Kalenin duvarları sayı bloklarından örülüyor. On küçük blok bir çubuk, on çubuk bir levha eder. Topla, çıkar, bazen de yaklaşık söyle.',
   seviyeler: [['Blokları birleştir', '10 birlik = 1 onluk.'], ['Bloğu boz', 'Yetmezse soldakini boz.'], ['Yaklaşık kaç eder?', 'En yakın yüzlüğe yuvarla.']],
-  bina: bina2('oyun4/k/bina-erzurum.webp', '<path d="M-14 -8 H0 M-7 -15 V-1 M2 9 H15" stroke="#7048e8" stroke-width="5" stroke-linecap="round"/>'),
+  bina: bina2('oyun3/r/bina-kaleislem.webp'),
   gorev(lvl, k, ctx){
-    const arka = sahne2('oyun4/s/karadeniz.webp'), REN = ['#74c0fc', '#ffa94d'];
+    const arka = sahne2('oyun3/s/yeni-kale.webp'), REN = ['#74c0fc', '#ffa94d'];
     if (lvl < 2) {
       let a, b, g = 0; const e = v => [v % 10, Math.floor(v / 10) % 10, Math.floor(v / 100)];
       if (lvl === 0) do { a = rint(112, 480); b = rint(105, 390); const [x, y] = [e(a), e(b)], o = x[0] + y[0] > 9, t = x[1] + y[1] + (o ? 1 : 0) > 9; if (k === 0 ? o && !t : k === 1 ? !o && t && x[1] + y[1] > 9 : o && t && x[1] + y[1] > 8) break; } while (g++ < 3000);
@@ -90,12 +90,12 @@ const paraS = v => v >= 500 ? (() => { const c = { 500: '#b08968', 1000: '#e07a7
 const paraYaz = v => { const l = Math.floor(v / 100), k = v % 100; return [l ? l + ' TL' : '', k ? k + ' kr' : ''].filter(Boolean).join(' '); };
 const URUN3 = [['pusula defteri', 'kitap', [45, 85]], ['oyuncak gemi', 'gemi', [120, 180]], ['fener', 'fener', [90, 160]], ['çadır', 'cadir', [210, 340]], ['şapka', 'sapka', [55, 95]], ['sırt çantası', 'canta', [130, 220]], ['top', 'top', [40, 90]], ['uçurtma', 'ucurtma', [60, 110]]];
 YER.hazine = {
-  id: 'hazine', sayfa: 2, ad: 'Hazine Dükkânı', ders: 'Matematik', beceri: 'Lira-kuruş, alışveriş ve para üstü', ikon: '💰', renk: '#b8860b', harita: { x: 800, y: 284 }, gorevSay: [4, 4, 4],
+  id: 'hazine', sayfa: 2, ad: 'Hazine Dükkânı', ders: 'Matematik', beceri: 'Lira-kuruş, alışveriş ve para üstü', ikon: '💰', renk: '#b8860b', harita: { x: 500, y: 160, o: .8 }, gorevSay: [4, 4, 4],
   hikaye: 'Kaptan Papağan yolculuk için alışveriş yapıyor. Kuruşlar lirayı nasıl tamamlar? Kasada sen varsın, para üstünü doğru ver.',
   seviyeler: [['Kuruştan liraya', '100 kuruş = 1 lira.'], ['Kasada öde', 'İki ürünün parasını öde.'], ['Para üstü ver', 'Kasiyer sensin.']],
-  bina: bina2('oyun2/k/bina-pazar.webp', `<g transform="scale(.5)">${paraS(100)}</g>`),
+  bina: bina2('oyun3/r/bina-hazine.webp'),
   gorev(lvl, k, ctx){
-    const arka = sahne2('oyun4/s/konya.webp'), pap = kis('oyun3/r/kaptan-papagan.webp', 1125, 748, 190); let hed, ces, ust, soru, kart_, ipuc;
+    const arka = sahne2('oyun3/s/yeni-hazine.webp'), pap = kis('oyun3/r/kaptan-papagan.webp', 1125, 748, 190); let hed, ces, ust, soru, kart_, ipuc;
     if (lvl === 0) { hed = [100, 100, 200, 250][k]; ces = [[50, 25, 10], [25, 10, 5], [100, 50, 25], [100, 50, 25, 10]][k]; const yas = k === 1 ? 'Bu kez 50 kuruş yok!' : ''; soru = k === 0 ? 'Kese tam 1 lira istiyor. Kuruşları keseye sürükle ya da dokun. 100 kuruş 1 liradır.' : `Keseye tam ${hed === 250 ? '2 lira 50 kuruş' : hed / 100 + ' lira'} koy. ${yas}`; ust = yz(paraYaz(hed), 330, 178, 58, '#b8860b') + im2('oyun2/r/cuzdan.webp', 330, 262, 120); ipuc = 'Paraları yirmi beşer, onar say. 100 kuruş olunca 1 lira eder.'; }
     else { const U = shuffle(URUN3), f = u => rint(u[2][0] / 5, u[2][1] / 5) * 5; let p = U.slice(0, lvl === 1 ? 2 : 1).map(f), g = 0; while ((lvl === 1 ? p[0] + p[1] > 390 : p[0] % 50 === 0) && g++ < 200) p = U.slice(0, p.length).map(f); const t = p.reduce((x, y) => x + y, 0), ver = lvl === 2 ? [50, 100, 200, 400].find(v => v > t) : 0; ces = lvl === 1 ? [20000, 10000, 5000, 2000, 1000, 500] : [10000, 5000, 2000, 1000, 500]; hed = (lvl === 1 ? t : ver - t) * 100;
       ust = U.slice(0, p.length).map((u, i) => { const x = p.length > 1 ? 210 + i * 240 : 210; return `<rect x="${x - 98}" y="120" width="196" height="196" rx="20" fill="#fff" stroke="#d9b77c" stroke-width="4"/>${im2(R(u[1]), x, 196, 116)}<g transform="translate(${x} 284)"><rect x="-70" y="-24" width="140" height="44" rx="12" fill="#ffe066" stroke="#b8860b" stroke-width="3"/>${yz(p[i] + ' TL', 0, 9, 30)}</g>`; }).join('') + (lvl === 2 ? `<path d="M322 220 H372 m-14 -14 l14 14 l-14 14" stroke="#b8860b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${yz('Müşteri verdi:', 500, 160, 25, '#5b4a2a')}<g transform="translate(500 226) scale(1.05)">${ver === 400 ? `<g transform="translate(-10 -12)">${paraS(20000)}</g><g transform="translate(10 14)">${paraS(20000)}</g>` : paraS(ver * 100)}</g>` : '');
@@ -119,12 +119,12 @@ const CSM = { 'Küp': { V: [[-150, -70], [70, -70], [70, 150], [-150, 150], [-60
   'Üçgen prizma': { V: [[-190, 130], [20, 130], [-85, -60], [0, 30], [210, 30], [105, -160]], E: [[0, 1], [1, 2], [2, 0], [3, 4], [4, 5], [5, 3], [0, 3], [1, 4], [2, 5]], g: 3 } };
 const SIM = [['kare', '<rect x="-150" y="-150" width="300" height="300"/>', [0, 45, 90, 135], []], ['dikdörtgen', '<rect x="-190" y="-110" width="380" height="220"/>', [0, 90], [30, 150]], ['eşkenar üçgen', '<path d="M0 -190 L164.5 95 L-164.5 95 Z"/>', [90, 30, 150], [0]], ['kalp', '<path d="M0 170 C-210 20 -190 -150 -90 -150 C-40 -150 -10 -120 0 -90 C10 -120 40 -150 90 -150 C190 -150 210 20 0 170 Z"/>', [90], [0, 45, 135]], ['düzgün altıgen', '<path d="M170 0 L85 147 L-85 147 L-170 0 L-85 -147 L85 -147 Z"/>', [0, 30, 60, 90, 120, 150], []], ['ok', '<path d="M-190 -50 H20 V-120 L190 0 L20 120 V50 H-190 Z"/>', [0], [90, 45, 135]]];
 YER.burc = {
-  id: 'burc', sayfa: 2, ad: 'Şekil Burcu', ders: 'Matematik', beceri: 'Cisimlerin özellikleri, çokgenler ve simetri', ikon: '🔷', renk: '#1098ad', harita: { x: 972, y: 392 }, gorevSay: [4, 5, 5],
+  id: 'burc', sayfa: 2, ad: 'Şekil Burcu', ders: 'Matematik', beceri: 'Cisimlerin özellikleri, çokgenler ve simetri', ikon: '🔷', renk: '#1098ad', harita: { x: 988, y: 296, o: .8 }, gorevSay: [4, 5, 5],
   hikaye: 'Burcun ustası çubuk ve kille cisim yapıyor, lastikle şekil geriyor. Köşeleri say, çokgenler kur, şekilleri katlayacak çizgileri bul.',
   seviyeler: [['Çubuk ve kil', 'Kaç köşe, kaç ayrıt?'], ['Lastikli tahta', 'İstenen şekli ger.'], ['Katlama çizgisi', 'Bütün simetri doğrularını bul.']],
-  bina: bina2('oyun4/k/bina-istanbul.webp', '<path d="M0 -15 L14 -5 L9 12 H-9 L-14 -5 Z" fill="#3bc9db" stroke="#0b7285" stroke-width="2"/>'),
+  bina: bina2('oyun3/r/bina-burc.webp'),
   gorev(lvl, k, ctx){
-    const arka = sahne2('oyun4/s/erzurum.webp', 1.06), usta = kis('oyun4/k/kunduz-muhendis.webp', 1120, 748, 180);
+    const arka = sahne2('oyun3/s/yeni-burc.webp'), usta = kis('oyun4/k/kunduz-muhendis.webp', 1120, 748, 180);
     if (lvl === 0) {
       const [ad, tur] = [['Küp', 'k'], ['Dikdörtgen prizma', 'a'], ['Kare piramit', 'k'], ['Üçgen prizma', 'a']][k], C = CSM[ad], n = tur === 'k' ? C.V.length : C.E.length, is = new Set(), Z = 1.25, X = v => 480 + v[0] * Z, Y = v => 410 + v[1] * Z;
       sv.innerHTML = arka + pano2(110, 90, 760, 640, .94) + yz(ad, 480, 146, 38, '#0b7285') + '<g id="csK"></g>' + usta + pano2(900, 120, 250, 250, .94) + (tur === 'k' ? `<circle cx="1025" cy="210" r="30" fill="#f2546b" stroke="#a02a3f" stroke-width="4"/>${yz('köşe: kil', 1025, 300, 30)}` : `<path d="M960 210 H1090" stroke="#f08c00" stroke-width="18" stroke-linecap="round"/>${yz('ayrıt: çubuk', 1025, 300, 30)}`);
@@ -160,12 +160,12 @@ YER.burc = {
 /* ===================== ÖLÇÜM İSKELESİ: çevre, birimler, litre ===================== */
 const BAHCE3 = [[[1, 1, 4, 3]], [[1, 1, 5, 2]], [[1, 0, 3, 4], [4, 2, 2, 2]], [[0, 1, 6, 2], [2, 3, 2, 1]]];
 YER.olcum = {
-  id: 'olcum', sayfa: 2, ad: 'Ölçüm İskelesi', ders: 'Matematik', beceri: 'Çevre, metre-santimetre, kilogram-gram, litre', ikon: '📐', renk: '#2f9e44', harita: { x: 427, y: 287 }, gorevSay: [4, 4, 4],
+  id: 'olcum', sayfa: 2, ad: 'Ölçüm İskelesi', ders: 'Matematik', beceri: 'Çevre, metre-santimetre, kilogram-gram, litre', ikon: '📐', renk: '#2f9e44', harita: { x: 734, y: 652, o: .8 }, gorevSay: [4, 4, 4],
   hikaye: 'İskelede her şey ölçüyle yapılır: bahçenin çiti, ipin boyu, çuvalın ağırlığı, deponun suyu. Ölç, topla, tamamla.',
   seviyeler: [['Çit çek', 'Bahçenin çevresi kaç metre?'], ['Tam olsun', '1 metre 100 cm, 1 kilogram 1000 g.'], ['Depoyu doldur', 'Litre ve yarım litre.']],
-  bina: bina2('oyun3/r/bina-liman.webp', '<rect x="-17" y="-7" width="34" height="14" rx="2" fill="#ffd43b" stroke="#8a6a14" stroke-width="2"/><path d="M-10 -7 v6 M-3 -7 v8 M4 -7 v6 M11 -7 v8" stroke="#8a6a14" stroke-width="2"/>'),
+  bina: bina2('oyun3/r/bina-olcum.webp'),
   gorev(lvl, k, ctx){
-    const arka = sahne2('oyun3/s/liman.webp'), or = kis('oyun3/r/kaptan-ordek.webp', 1125, 748, 180);
+    const arka = sahne2('oyun3/s/yeni-olcum.webp'), or = kis('oyun3/r/kaptan-ordek.webp', 1125, 748, 180);
     if (lvl === 0) {
       const C = 92, X0 = 150, Y0 = 150, H = new Set(); BAHCE3[k].forEach(([x, y, w, h]) => { for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) H.add((x + i) + ',' + (y + j)); }); const E = []; H.forEach(q => { const [c, r] = q.split(',').map(Number); [[0, -1, c, r, 0], [0, 1, c, r + 1, 0], [-1, 0, c, r, 1], [1, 0, c + 1, r, 1]].forEach(([a, b, x, y, d]) => { if (!H.has((c + a) + ',' + (r + b))) E.push([x, y, d]); }); }); const n = E.length, kon = new Set();
       sv.innerHTML = arka + `<rect x="100" y="100" width="760" height="620" rx="26" fill="#a9d68a" stroke="#5c8f45" stroke-width="6"/>` + [...H].map(q => { const [c, r] = q.split(',').map(Number); return `<rect x="${X0 + c * C}" y="${Y0 + r * C}" width="${C}" height="${C}" fill="${(c + r) % 2 ? '#c98f52' : '#bd8246'}"/>${im2(R(['havuc', 'cicek', 'domates', 'lale'][k]), X0 + (c + .5) * C, Y0 + (r + .5) * C, 46)}`; }).join('') + '<g id="ctC"></g>' + pano2(890, 120, 260, 200, .95) + `<path d="M930 190 H1022" stroke="#8a5a2b" stroke-width="16" stroke-linecap="round"/>${yz('= 1 metre', 1040, 200, 27, '#5b4a2a', 'start')}<g id="ctS"></g>` + or;
@@ -202,12 +202,12 @@ const BLK = [['levrek', '#4dabf7'], ['çupra', '#ffa94d'], ['barbun', '#ff8787']
 const balikS = (c, s, y) => `<g transform="scale(${(y ? -1 : 1) * s} ${s})"><path d="M26 0 L52 -20 V20 Z" fill="${c}" stroke="${renkKoyu(c)}" stroke-width="3" stroke-linejoin="round"/><ellipse rx="36" ry="21" fill="${c}" stroke="${renkKoyu(c)}" stroke-width="3"/><circle cx="-19" cy="-5" r="4.5" fill="#1f2a24"/><path d="M-4 -12 q10 12 0 24" fill="none" stroke="${renkKoyu(c)}" stroke-width="2.5"/></g>`;
 const cetele = (n, x, y) => Array.from({ length: n }, (_, i) => { const g = Math.floor(i / 5), j = i % 5, X = x + g * 70; return j < 4 ? `<path d="M${X + j * 12} ${y - 20} v40" stroke="#1f2a24" stroke-width="5" stroke-linecap="round"/>` : `<path d="M${X - 8} ${y + 14} L${X + 45} ${y - 14}" stroke="#c92a2a" stroke-width="5" stroke-linecap="round"/>`; }).join('');
 YER.hal = {
-  id: 'hal', sayfa: 2, ad: 'Balık Hali', ders: 'Matematik', beceri: 'Çetele, sütun grafiği ve nesne grafiği', ikon: '🐟', renk: '#1971c2', harita: { x: 620, y: 610 }, gorevSay: [3, 3, 5],
+  id: 'hal', sayfa: 2, ad: 'Balık Hali', ders: 'Matematik', beceri: 'Çetele, sütun grafiği ve nesne grafiği', ikon: '🐟', renk: '#1971c2', harita: { x: 914, y: 572, o: .8 }, gorevSay: [3, 3, 5],
   hikaye: 'Tekneler balıkla döndü. Kaç tane hangi balıktan var? Çetele tut, grafiğini çiz, balıkçıların sorularını yanıtla.',
   seviyeler: [['Çetele tut', 'Balıkları say, çiz.'], ['Grafiği çiz', 'Tablodan sütun grafiğine.'], ['Grafiği oku', 'Bir resim kaç balık?']],
-  bina: bina2('oyun3/r/bina-koy.webp', `<g transform="scale(.42)">${balikS('#4dabf7', 1)}</g>`),
+  bina: bina2('oyun3/r/bina-hal.webp'),
   gorev(lvl, k, ctx){
-    const arka = sahne2('oyun3/s/liman.webp');
+    const arka = sahne2('oyun3/s/yeni-hal.webp');
     if (lvl === 0) {
       const T = shuffle(BLK).slice(0, k ? 4 : 3), say = T.map(() => rint(3, k ? 7 : 8)), L = shuffle(T.flatMap((_, i) => Array(say[i]).fill(i))), kon = T.map(() => 0), al = new Set(), KOL = 6, PO = L.map((_, i) => [120 + (i % KOL) * 92 + rint(-10, 10), 190 + Math.floor(i / KOL) * 106 + rint(-10, 10)]), sr = k % 2 ? 'az' : 'cok'; let g = 0; let [p, q] = [say.indexOf(Math.max(...say)), say.indexOf(Math.min(...say))]; const cev = say[p] - say[q];
       sv.innerHTML = arka + `<rect x="50" y="110" width="600" height="600" rx="30" fill="#0b7285" opacity=".8"/><g id="clB"></g>` + pano2(680, 110, 480, 600, .96) + yz('Çetele tablosu', 920, 164, 34, '#1864ab') + '<g id="clT"></g>';

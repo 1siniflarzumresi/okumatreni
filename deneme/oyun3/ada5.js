@@ -13,12 +13,12 @@ const NEDSON = [
   { ad: 'Sessiz Kütüphane', m: 'Aras kütüphanede arkadaşına yüksek sesle seslendi. Masadaki herkes başını kaldırıp ona baktı. Aras utandı, özür diledi. Ertesi gün küçük kâğıtlara sorularını yazıp arkadaşına uzattı. Böylece kimseyi rahatsız etmeden konuşabildiler. Kütüphaneci bu fikri çok beğendi, masalara not kâğıtları koydu.', c: [['Aras yüksek sesle konuştu.', 'Herkes başını kaldırdı.'], ['Aras utandı.', 'Özür diledi.'], ['Kütüphaneci fikri beğendi.', 'Masalara not kâğıdı koydu.']], f: ['Hatamızdan ders alıp çözüm bulabiliriz.', 'Kütüphanede çok kitap vardır.', 'Kâğıt ağaçtan yapılır.'], ip: 'Aras hatasından sonra ne yaptı? Metnin asıl anlattığı bu.' },
 ];
 YER.defter = {
-  id: 'defter', sayfa: 2, ad: 'Kaptanın Defteri', ders: 'Türkçe', beceri: 'Okuduğunu anlama, neden-sonuç, yönerge', ikon: '📜', renk: '#7048e8', harita: { x: 365, y: 532 }, gorevSay: [4, 4, 4],
+  id: 'defter', sayfa: 2, ad: 'Kaptanın Defteri', ders: 'Türkçe', beceri: 'Okuduğunu anlama, neden-sonuç, yönerge', ikon: '📜', renk: '#7048e8', harita: { x: 1062, y: 452, o: .8 }, gorevSay: [4, 4, 4],
   hikaye: 'Kaptanın eski defterinde hikâyeler ve hazine tarifleri var. Dikkatli okuyan hem cevabı hem hazineyi bulur.',
   seviyeler: [['Satır arası', 'Cevabı metinde bul.'], ['Neden oldu?', 'Nedeni sonuca, metni ana fikre bağla.'], ['Hazine tarifi', 'Yönergeyi oku, yeri bul.']],
-  bina: bina2('oyun4/k/bina-antalya.webp', '<g transform="scale(.9)"><path d="M-14 -12 H10 q6 0 6 6 V12 H-8 q-6 0 -6 -6 Z" fill="#fff3bf" stroke="#8a6a3a" stroke-width="2.5"/><path d="M-7 -4 H9 M-7 3 H6" stroke="#8a6a3a" stroke-width="2"/></g>'),
+  bina: bina2('oyun3/r/bina-defter.webp'),
   gorev(lvl, k, ctx){
-    const arka = sahne2('oyun3/s/fener.webp'), ord = kis('oyun3/r/kaptan-papagan.webp', 1090, 745, 180);
+    const arka = sahne2('oyun3/s/yeni-defter.webp'), ord = kis('oyun3/r/kaptan-papagan.webp', 1090, 745, 180);
     if (lvl === 0) { kanitOyun(ctx, k, KANIT3[k], arka, ord); return; }
     if (lvl === 1) {
       const N = NEDSON[Math.floor(k / 2)], okuma = `<div style="width:min(62vw,760px);font-size:26px;line-height:1.5;text-align:left">${kes(N.m)}</div>`, bakD = () => { let ac_ = false; eylem('<button class="cta alt" id="nsBak">Metne bak</button>'); $('nsBak').onclick = () => { if (KILIT) return; ac_ = !ac_; if (ac_) kart(okuma); else kartKapat(); $('nsBak').textContent = ac_ ? 'Metni kapat' : 'Metne bak'; }; };
@@ -67,12 +67,12 @@ const CGRUP = { b: ['Bitki', '#2f9e44', [['ağaç', 'agac'], ['lale', 'lale'], [
 const ALAN3 = { o: ['Orman', '#2f9e44', [['sincap', 'sincap', 'Ağaç kovuğunda yaşar, palamut saklar.'], ['kuş', 'kus', 'Dallara yuva yapar.'], ['ayı', 'ayi', 'Ağaçların arasında bal ve meyve arar.']]], g: ['Göl', '#1c7ed6', [['ördek', 'ordek', 'Ayakları perdelidir, iyi yüzer.'], ['balık', 'balik', 'Solungacıyla suda soluk alır.'], ['kurbağa', 'kurbaga', 'Derisi hep nemli kalmalıdır.']]], c: ['Çöl', '#e8a100', [['deve', 'deve', 'Hörgücünde yağ depolar, uzun süre susuz kalır.'], ['kaktüs', '*kaktus', 'Gövdesinde su saklar, yaprakları dikendir.']]], k: ['Kutup', '#4dabf7', [['penguen', '*penguen', 'Kalın yağ tabakası onu soğuktan korur.'], ['kutup ayısı', '#buzul-ayi', 'Kalın, beyaz kürkü vardır.']]] };
 const csim = (r, w) => r[0] === '#' ? im2(H2(r.slice(1)), 0, 0, w * 1.15) : r[0] === '*' ? cz(CC[r.slice(1)], w / 100) : im2(R(r), 0, 0, w);
 YER.canli = {
-  id: 'canli', sayfa: 3, ad: 'Canlılar Koyu', ders: 'Fen Bilimleri', beceri: 'Canlı grupları, yaşam döngüsü, yaşam alanı', ikon: '🦋', renk: '#2f9e44', harita: { x: 352, y: 545 }, gorevSay: [3, 4, 3],
+  id: 'canli', sayfa: 3, ad: 'Canlılar Koyu', ders: 'Fen Bilimleri', beceri: 'Canlı grupları, yaşam döngüsü, yaşam alanı', ikon: '🦋', renk: '#2f9e44', harita: { x: 357, y: 336, o: .8 }, gorevSay: [3, 4, 3],
   hikaye: 'Bilimci Van Kedisi adadaki bütün canlıları deftere yazıyor. Kimi gözle görülmüyor, kimi büyürken bambaşka bir şeye dönüşüyor.',
   seviyeler: [['Hangi grupta?', 'Bitki, hayvan, mantar, mikroskobik canlı.'], ['Yaşam halkası', 'Aşamaları halkaya yerleştir.'], ['Kim nerede yaşar?', 'Vücuduna bak, yaşam alanını bul.']],
-  bina: bina2('oyun3/r/bina-bahce.webp', cz(CC.kelebek, .4)),
+  bina: bina2('oyun3/r/bina-canli.webp'),
   gorev(lvl, k, ctx){
-    const arka = sahne2('oyun3/s/bahce.webp'), kedi = kis('oyun4/k/van-kedisi-bilimci.webp', 1125, 748, 180);
+    const arka = sahne2('oyun3/s/yeni-canli.webp'), kedi = kis('oyun4/k/van-kedisi-bilimci.webp', 1125, 748, 180);
     if (lvl === 0) { const A = Object.keys(CGRUP), T = AKTIF.cg = AKTIF.cg || Object.fromEntries(A.map(a => [a, shuffle(CGRUP[a][2])])), L = A.flatMap(a => [T[a][k % T[a].length], ...((a === 'b' || a === 'h') ? [T[a][(k + 3) % T[a].length]] : [])].map(([t, r]) => ({ t, k: a, r: r[0] === '*' ? `<g transform="translate(0 0)">${csim(r, 82)}</g>` : R(r) })));
       setInstr(k === 0 ? 'Canlıları dört gruba ayırıyoruz. Mikroskobik canlılar gözle görülmez, burada çok büyütülmüş çizildi. Kartları doğru gruba sürükle.' : 'Bu canlılar hangi grupta?'); kutulara({ arka: arka + pano2(130, 105, 940, 400, .75), kartlar: shuffle(L), kutular: A.map(a => ({ id: a, ad: CGRUP[a][0], renk: CGRUP[a][1] })), w: 230, h: 150, ipucu: c => ({ b: 'Bu canlı kendi besinini kendisi üretir.', h: 'Bu canlı hareket eder, besinini dışarıdan alır.', m: 'Bu, bitkiye benzer ama besin üretemez. Hazır besinle beslenir.', k: 'Bu canlı tek başına gözle görülmez.' })[c.k], son: '<b>Dört canlı grubu</b><small>Bitkiler besinini üretir. Hayvanlar ve mantarlar dışarıdan alır. Mikroskobik canlılar gözle görülmez.</small>' }, ctx); return; }
     if (lvl === 1) {
@@ -104,12 +104,12 @@ const bitkiS = (b, h) => { const y = -b * 46, c = h ? '#40a040' : '#c2a64a', f =
 const SART = [['su', 'su'], ['ışık', 'isik'], ['uygun sıcaklık', 'sicak']];
 const sartS = (t, on) => t === 'su' ? `<path d="M0 -26 Q22 4 0 20 Q-22 4 0 -26 Z" fill="${on ? '#4dabf7' : '#dee2e6'}" stroke="${on ? '#1864ab' : '#868e96'}" stroke-width="4"/>` : t === 'isik' ? `<circle r="14" fill="${on ? '#ffd43b' : '#dee2e6'}" stroke="${on ? '#e8a100' : '#868e96'}" stroke-width="4"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M0 -20 V-29" stroke="${on ? '#e8a100' : '#adb5bd'}" stroke-width="5" stroke-linecap="round" transform="rotate(${a})"/>`).join('')}` : `<rect x="-7" y="-28" width="14" height="40" rx="7" fill="#fff" stroke="${on ? '#c92a2a' : '#868e96'}" stroke-width="4"/><circle cy="16" r="12" fill="${on ? '#ff6b6b' : '#dee2e6'}" stroke="${on ? '#c92a2a' : '#868e96'}" stroke-width="4"/><path d="M0 12 V${on ? -14 : 4}" stroke="${on ? '#ff6b6b' : '#adb5bd'}" stroke-width="6"/>`;
 YER.sera = {
-  id: 'sera', sayfa: 3, ad: 'Bitki Serası', ders: 'Fen Bilimleri', beceri: 'Bitki yetiştirme, bitkinin bölümleri, toprak', ikon: '🌱', renk: '#37b24d', harita: { x: 228, y: 392 }, gorevSay: [4, 2, 3],
+  id: 'sera', sayfa: 3, ad: 'Bitki Serası', ders: 'Fen Bilimleri', beceri: 'Bitki yetiştirme, bitkinin bölümleri, toprak', ikon: '🌱', renk: '#37b24d', harita: { x: 150, y: 296, o: .8 }, gorevSay: [4, 2, 3],
   hikaye: 'Kurbağa Bahçıvan deney yapıyor: susuz bitki büyür mü, ışıksız büyür mü? Sen de dene, gözle, sonucu söyle.',
   seviyeler: [['Büyütme deneyi', 'Bitki neye ihtiyaç duyar?'], ['Bitkinin bölümleri', 'Kök, gövde, yaprak, çiçek.'], ['Toprağın sırrı', 'Nasıl oluşur, içinde ne var?']],
-  bina: bina2('oyun2/k/bina-fidanlik.webp', `<g transform="translate(0 12) scale(.36)">${bitkiS(1, true)}</g>`),
+  bina: bina2('oyun3/r/bina-sera.webp'),
   gorev(lvl, k, ctx){
-    const arka = sahne2('oyun2/s/fidanlik.webp', 1.08), kur = kis('oyun2/k/bahcivan-kurbaga.webp', 1125, 748, 180), saksi = (x, y) => `<image href="oyun2/k/bos-saksi.webp" x="${x - 92}" y="${y - 40}" width="184" height="184"/>`;
+    const arka = sahne2('oyun3/s/yeni-sera.webp'), kur = kis('oyun2/k/bahcivan-kurbaga.webp', 1125, 748, 180), saksi = (x, y) => `<image href="oyun2/k/bos-saksi.webp" x="${x - 92}" y="${y - 40}" width="184" height="184"/>`;
     if (lvl === 0) {
       const eksik = k === 0 ? null : ['isik', 'su', 'sicak'][k - 1];
       if (k === 0) { const on = { su: 0, isik: 0, sicak: 0 }; let b = 1, hs = true, hf = 0, mes = false;
@@ -158,12 +158,12 @@ const UYAR = [['Gökkuşağının renkleri', 0], ['Gök gürültüsü', 1], ['Ta
 const HAYD = [[['Yarasa', 'Ses yankısıyla yolunu bulur.'], ['Köpek', 'Çok uzaktaki kokuyu alır.'], ['Kartal', 'Yüksekten küçük avını görür.'], ['Yılan', 'Diliyle havadaki kokuyu toplar.']], [['Kedi', 'Bıyığıyla dar yeri anlar.'], ['Kelebek', 'Ayaklarıyla tat alır.'], ['Baykuş', 'Karanlıkta çok iyi görür.'], ['Karınca', 'Duyargasıyla koku izini sürer.']]];
 const GIZEM = [['limon', ['Sarı ve oval.', 'Ses çıkarmaz.', 'Ferah, ekşi bir kokusu var.', 'Ağzını buruşturur, çok ekşi.', 'Kabuğu pürüzlü.'], ['muz', 'sabun', 'top']], ['zil', ['Metal gibi parlıyor.', 'Sallayınca çın çın öter.', 'Kokusu yok.', 'Yenmez!', 'Soğuk ve sert.'], ['anahtar', 'davul', 'kasik']], ['sabun', ['Pembe ve küçük.', 'Ses çıkarmaz.', 'Mis gibi çiçek kokuyor.', 'Yenmez!', 'Islanınca kayganlaşır.'], ['lokum', 'gul', 'seker']], ['kedi', ['Karanlıkta gözleri parlıyor.', 'Mırıl mırıl ses çıkarıyor.', 'Hafif bir kokusu var.', 'Yenmez!', 'Yumuşacık tüylü ve ılık.'], ['kazak', 'kus', 'fare']], ['dondurma', ['Renkli, tepesi yuvarlak.', 'Ses çıkarmaz.', 'Çilek kokuyor.', 'Çok tatlı.', 'Buz gibi soğuk, dokununca erir.'], ['cilek', 'kar', 'kek']]];
 YER.duyu = {
-  id: 'duyu', sayfa: 3, ad: 'Duyu Mağarası', ders: 'Fen Bilimleri', beceri: 'Duyu organları ve hayvanların algılaması', ikon: '👂', renk: '#e8590c', harita: { x: 400, y: 284 }, gorevSay: [3, 2, 5],
+  id: 'duyu', sayfa: 3, ad: 'Duyu Mağarası', ders: 'Fen Bilimleri', beceri: 'Duyu organları ve hayvanların algılaması', ikon: '👂', renk: '#e8590c', harita: { x: 328, y: 172, o: .8 }, gorevSay: [3, 2, 5],
   hikaye: 'Mağara karanlık. Gözün görmüyorsa kulağın, burnun, elin sana yol gösterir. Duyularını kullan, gizli eşyayı bul.',
   seviyeler: [['Hangi duyu?', 'Ne ile algılarız?'], ['Hayvanların süper gücü', 'Her hayvan çevresini başka algılar.'], ['Karanlıkta ne var?', 'İpuçlarını topla, bil.']],
-  bina: bina2('oyun3/r/bina-maden.webp', `<g transform="scale(.42)">${ORG.kulak}</g>`),
+  bina: bina2('oyun3/r/bina-duyu.webp'),
   gorev(lvl, k, ctx){
-    const arka = sahne2('oyun3/s/maden.webp');
+    const arka = sahne2('oyun3/s/yeni-duyu.webp');
     if (lvl === 0) {
       const L = shuffle(UYAR.slice(k * 5, k * 5 + 5)), OX = i => 160 + i * 220, OY = 590, dolu = {}; sv.innerHTML = arka + DUY.map(([o, d], i) => `<g transform="translate(${OX(i)} ${OY})"><rect x="-98" y="-86" width="196" height="210" rx="26" fill="#fffdf6" stroke="#e8590c" stroke-width="5"/>${ORG[o]}${yz(o, 0, 80, 32, '#c2410c')}${yz(d, 0, 110, 23, '#868e96')}</g>`).join('') + '<g id="dyD"></g><g id="dyK"></g>';
       const koy = (i, h) => { if (L[i][1] !== h) { ctx.yanlis(`Bunu ${DUY[h][1]} duyusuyla algılayamayız. Bir daha düşün.`); return false; } dolu[i] = 1; $('dyD').innerHTML += `<g transform="translate(${OX(h) + 74} ${OY - 66})"><circle r="22" fill="#2f9e44" stroke="#fff" stroke-width="4"/><path d="M-9 0 l7 7 l12 -14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`; sPop(); bildirimKapat(); if (Object.keys(dolu).length === 5) ctx.dogru('Harika! Beş duyunu da kullandın.', '<b>Beş duyu organı</b><small>Göz görür, kulak işitir, burun koklar, dil tadar, deri dokunur.</small>', 3000, 'sag'); return true; };
@@ -183,12 +183,12 @@ YER.duyu = {
 /* ===================== ELEKTRİK SANTRALİ ===================== */
 const ELK = [['ütü', 'p', R('utu')], ['televizyon', 'p', '<rect x="-40" y="-30" width="80" height="50" rx="6" fill="#1f2937"/><rect x="-34" y="-24" width="68" height="38" fill="#4dabf7"/><path d="M-14 20 h28 l6 12 h-40 Z" fill="#1f2937"/>'], ['fırın', 'p', R('ocak')], ['lamba', 'p', R('lamba')], ['buzdolabı', 'p', '<rect x="-24" y="-42" width="48" height="84" rx="6" fill="#dee2e6" stroke="#495057" stroke-width="4"/><path d="M-24 -10 H24 M14 -30 v12 M14 2 v18" stroke="#495057" stroke-width="4"/>'], ['el feneri', 'b', '<g transform="rotate(-25)"><rect x="-40" y="-12" width="52" height="24" rx="6" fill="#1971c2" stroke="#1f2a24" stroke-width="3"/><path d="M12 -12 L32 -22 V22 L12 12 Z" fill="#ffd43b" stroke="#1f2a24" stroke-width="3"/></g>'], ['duvar saati', 'b', R('saat')], ['oyuncak robot', 'b', R('robot')], ['kumanda', 'b', '<rect x="-16" y="-42" width="32" height="84" rx="9" fill="#343a40"/><circle cy="-28" r="6" fill="#e03131"/><g fill="#ced4da"><circle cx="-7" cy="-8" r="4"/><circle cx="7" cy="-8" r="4"/><circle cx="-7" cy="6" r="4"/><circle cx="7" cy="6" r="4"/><circle cx="-7" cy="20" r="4"/><circle cx="7" cy="20" r="4"/></g>'], ['makas', 'e', R('makas')], ['mum', 'e', R('mum')], ['uçurtma', 'e', R('ucurtma')], ['kitap', 'e', R('kitap')], ['tarak', 'e', R('tarak')]];
 YER.elektrik = {
-  id: 'elektrik', sayfa: 3, ad: 'Elektrik Santrali', ders: 'Fen Bilimleri', beceri: 'Elektrikli araçlar, güvenlik ve tasarruf', ikon: '⚡', renk: '#f59f00', harita: { x: 773, y: 287 }, gorevSay: [2, 2, 4],
+  id: 'elektrik', sayfa: 3, ad: 'Elektrik Santrali', ders: 'Fen Bilimleri', beceri: 'Elektrikli araçlar, güvenlik ve tasarruf', ikon: '⚡', renk: '#f59f00', harita: { x: 541, y: 246, o: .8 }, gorevSay: [2, 2, 4],
   hikaye: 'Santralden evlere elektrik gidiyor. Hangi araç elektrikle çalışır, nerede tehlike var, bu hafta ne kadar harcadık? Kunduz Mühendis yardımını bekliyor.',
   seviyeler: [['Neyle çalışır?', 'Priz mi, pil mi, hiçbiri mi?'], ['Tehlikeyi bul', 'Odadaki yanlışları düzelt.'], ['Sayacı oku', 'Harcamayı hesapla, tasarruf et.']],
-  bina: bina2('oyun4/k/bina-karadeniz.webp', '<path d="M4 -17 L-11 3 H-1 L-5 17 L11 -4 H1 Z" fill="#ffd43b" stroke="#b8860b" stroke-width="2.5" stroke-linejoin="round"/>'),
+  bina: bina2('oyun3/r/bina-elektrik.webp'),
   gorev(lvl, k, ctx){
-    const arka = sahne2('oyun4/s/karadeniz.webp'), kun = kis('oyun4/k/kunduz-muhendis.webp', 1125, 748, 180);
+    const arka = sahne2('oyun3/s/yeni-elektrik.webp'), kun = kis('oyun4/k/kunduz-muhendis.webp', 1125, 748, 180);
     if (lvl === 0) { const T = AKTIF.el = AKTIF.el || ['p', 'b', 'e'].map(t => shuffle(ELK.filter(q => q[1] === t))), L = shuffle(T.flatMap(q => q.slice(k * 2, k * 2 + 2 + (q.length > 4 && k ? 1 : 0)))); setInstr(k ? 'Bu araçlar neyle çalışır?' : 'Bazı araçlar prizden, bazıları pille çalışır. Bazıları elektrik kullanmaz. Kartları kutulara ayır.'); kutulara({ arka: arka + pano2(120, 105, 960, 400, .82), kar: kun, kartlar: L.map(([t, q, r]) => ({ t, k: q, r })), kutular: [{ id: 'p', ad: 'Prizle', renk: '#e8590c' }, { id: 'b', ad: 'Pille', renk: '#1971c2' }, { id: 'e', ad: 'Elektriksiz', renk: '#2f9e44' }], w: 220, h: 156, ipucu: c => ({ p: 'Bu aracın fişi ve kablosu var.', b: 'Bu aracın kablosu yok ama içinde pil yuvası var.', e: 'Bunun düğmesi, kablosu ya da pili var mı?' })[c.k], son: '<b>Neyle çalışır?</b><small>Fişi olan prizle, pil yuvası olan pille çalışır.</small>' }, ctx); return; }
     if (lvl === 1 && k === 1) { setInstr('Elektriği güvenli kullanmalıyız. Doğru davranışları yeşil, tehlikeli olanları kırmızı kutuya sürükle.'); kutulara({ arka: arka + pano2(60, 110, 1080, 400, .78), kartlar: shuffle([['Fişi prizden tutarak çekerim.', 'd'], ['Bozuk aleti büyüğüme söylerim.', 'd'], ['Odadan çıkarken ışığı söndürürüm.', 'd'], ['Elektrik direğine tırmanırım.', 'y'], ['Prize tel sokarım.', 'y'], ['Banyoda saç kurutma makinesi kullanırım.', 'y']]).map(([t, q]) => ({ t, k: q })), kutular: [{ id: 'd', ad: 'Güvenli', renk: '#2f9e44' }, { id: 'y', ad: 'Tehlikeli', renk: '#c92a2a' }], w: 340, h: 104, ipucu: c => c.k === 'y' ? 'Su, metal ve elektrik bir araya gelirse çarpılabiliriz.' : 'Bu davranış bizi ve aleti korur.', son: '<b>Elektrik güvenliği</b><small>Islak elle dokunmayız, prize bir şey sokmayız, direklerden uzak dururuz.</small>' }, ctx); return; }
     if (lvl === 1) {

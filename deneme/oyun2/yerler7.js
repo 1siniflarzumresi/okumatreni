@@ -26,9 +26,9 @@ YER.hikaye = {
   id: 'hikaye', sayfa: 2, ad: 'Hikâye Çadırı', ders: 'Türkçe', beceri: 'Okuduğunu anlama', ikon: '📖', renk: '#7048e8', harita: { x: 900, y: 372 }, gorevSay: [5, 4, 6],
   hikaye: 'Akşam olunca Baykuş çadırını kurar, herkes hikâye okumaya gelir. Sen de oku, sahneyi kur, cevabı metinde bul.',
   seviyeler: [['Oku, sahneyi kur', 'Metin ne diyorsa resmi öyle yap.'], ['Cevabı metinde bul', 'Kim, ne zaman, nerede, neden?'], ['Olaylar ve başlık', 'Sırala, sonra en uygun başlığı seç.']],
-  bina: bina2('oyun2/r/cadir.webp', im2('oyun2/k/kitap.webp', 0, 0, 34)),
+  bina: bina2('oyun2/k/bina-hikaye.webp'),
   gorev(lvl, k, ctx){
-    const gece = sahne2('oyun3/s/kule.webp');
+    const gece = sahne2('oyun2/s/asagi-hikaye.webp');
     if (lvl === 0) {
       AKTIF.sm = AKTIF.sm || [SAHNE_M[0], ...shuffle(SAHNE_M.slice(1))]; const [metin, D, Y] = AKTIF.sm[k], L = shuffle([...D.map(q => q[0]), ...Y]), kon = {}, Z = Object.keys(HB), px = 34;
       sv.innerHTML = gece + pano2(36, 84, 500, 420) + cokSatir(metin, 62, 136, px, 456, '#1f2a24', 'start') + pano2(36, 520, 500, 212, .9) + `<clipPath id="hkC"><rect x="560" y="84" width="604" height="648" rx="26"/></clipPath><g clip-path="url(#hkC)"><rect x="560" y="84" width="604" height="648" fill="#bfe6ff"/>${im2(R('bulut'), 830, 150, 130)}<path d="M560 480 Q760 430 1164 470 V740 H560 Z" fill="#a9d68a"/><ellipse cx="1085" cy="672" rx="120" ry="52" fill="#74c0fc" stroke="#4d96cf" stroke-width="5"/>${im2(R('agac'), 690, 370, 360)}${im2(R('masa'), 930, 540, 250)}</g><rect x="560" y="84" width="604" height="648" rx="26" fill="none" stroke="#d9b77c" stroke-width="5"/><g id="hkK"></g><g id="hkL"></g>`;

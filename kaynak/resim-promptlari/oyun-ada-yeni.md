@@ -1,5 +1,7 @@
 # Kâşif Adası · Mercan Adası ve Yunus Adası · 19 çizim (2 harita, 2 bina ızgarası, 15 sahne)
 
+**TAMAMLANDI (23.12.2026): çizimlerin hepsi geldi ve oyunlara yerleştirildi.**
+
 Kullanıcı kararı (22.12.2026): yeni yerlerin görselleri başka oyunlarla AYNI olmayacak. Oyunlar şimdi ödünç sahne ve binalarla çalışıyor; bunlar geçici. Çizimleri kullanıcı bilgisayar başına geçince, EN SON yaptıracak.
 
 ## Gemini'de nasıl çizdirilir

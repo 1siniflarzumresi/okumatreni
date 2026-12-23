@@ -16,9 +16,9 @@ YER.atolye = {
   id: 'atolye', sayfa: 2, ad: 'Oyuncak Atölyesi', ders: 'Matematik', beceri: 'Cisimler, şekiller ve simetri', ikon: '🧩', renk: '#e8590c', harita: { x: 730, y: 300 }, gorevSay: [3, 5, 4],
   hikaye: 'Kunduz Usta oyuncak yapıyor ama atölyesi çok dağınık. Cisimleri raflara ayır, şekillerle oyuncak kur, kelebeğin öbür kanadını boya.',
   seviyeler: [['Rafları düzenle', 'Eşyaları cisimlerine göre ayır.'], ['Şekillerle kur', 'Parçaları döndürerek yerlerine koy.'], ['Aynadaki yarı', 'Desenin öbür yarısını tamamla.']],
-  bina: bina2('oyun4/k/bina-karadeniz.webp', '<path d="M0 -14 L13 9 H-13 Z" fill="#f2546b" stroke="#a02a3f" stroke-width="2"/>'),
+  bina: bina2('oyun2/k/bina-atolye.webp'),
   gorev(lvl, k, ctx){
-    const arka = sahne2('oyun4/s/karadeniz.webp'), usta = kis('oyun4/k/kunduz-muhendis.webp', 1110, 745, 190);
+    const arka = sahne2('oyun2/s/asagi-atolye.webp'), usta = kis('oyun4/k/kunduz-muhendis.webp', 1110, 745, 190);
     if (lvl === 0) {
       const T = k === 0 ? ['Küp', 'Silindir', 'Küre'] : k === 1 ? ['Dikdörtgen prizma', 'Koni', 'Küp'] : shuffle(Object.keys(CISIM)).slice(0, 3);
       const L = shuffle(T.flatMap(t => shuffle(CISIM[t]).slice(0, 2).map(([ad, c]) => ({ t: ad, k: t, r: `<g transform="scale(1.12)">${c}</g>` }))));
@@ -78,9 +78,9 @@ YER.limonata = {
   id: 'limonata', sayfa: 2, ad: 'Limonata Bahçesi', ders: 'Matematik', beceri: 'Sıvı ölçme, tartma ve ölçü birimleri', ikon: '🍋', renk: '#d9a400', harita: { x: 545, y: 286 }, gorevSay: [4, 4, 3],
   hikaye: 'Tilki Teyze bahçede limonata satıyor. Hangi kap daha çok alır? Limon çuvalı kaç kilogram? Ölçmeden bilemeyiz, birlikte ölçelim.',
   seviyeler: [['Bardakla doldur', 'Hangi kap daha çok alıyor?'], ['Terazi', 'Ağırlıkları koy, dengeyi bul.'], ['Hangi birim?', 'Santimetre, metre ya da kilogram.']],
-  bina: bina2('oyun4/k/bina-antalya.webp', im2(R('limon'), 0, 0, 38)),
+  bina: bina2('oyun2/k/bina-limonata.webp'),
   gorev(lvl, k, ctx){
-    const arka = sahne2('oyun3/s/bahce.webp'), teyze = kis('oyun2/k/tilki-teyze.webp', 1120, 745, 190);
+    const arka = sahne2('oyun2/s/asagi-limonata.webp'), teyze = kis('oyun2/k/tilki-teyze.webp', 1120, 745, 190);
     if (lvl === 0) {
       const K = shuffle(KAPLAR[k]), kx = [300, 700], TY = 600, konan = [0, 0];
       sv.innerHTML = arka + pano2(80, 90, 1000, 640, .82) + `<rect x="110" y="${TY}" width="800" height="18" rx="8" fill="#b98046" stroke="#7a4a1c" stroke-width="3"/><g id="lmK"></g><g id="lmB"></g>` + kis('oyun2/k/tilki-teyze.webp', 1150, 745, 170);
@@ -132,11 +132,11 @@ YER.kurye = {
   id: 'kurye', sayfa: 2, ad: 'Kurye Yolu', ders: 'Matematik', beceri: 'Yön, mesafe ve en kısa yol', ikon: '🚲', renk: '#1971c2', harita: { x: 128, y: 446 }, gorevSay: [4, 4, 4],
   hikaye: 'Kurye Ördek mahalleye paket taşıyor. Tarifi izle, yolu oklarla kur. Az adımla giden kurye en hızlı kurye olur.',
   seviyeler: [['Tarifi izle', 'Kaç kare, hangi yöne?'], ['Yolu kur', 'Ok kartlarını diz, Ördek yürüsün.'], ['En kısa yol', 'Kart sayısı sınırlı.']],
-  bina: bina2('oyun4/k/bina-safranbolu.webp', `<g transform="scale(.42)">${okK('sag', 70)}</g>`),
+  bina: bina2('oyun2/k/bina-kurye.webp'),
   gorev(lvl, k, ctx){
     const U = 7, V = 5, C = 92, X0 = 62, Y0 = 186, kx = c => X0 + (c + .5) * C, ky = r => Y0 + (r + .5) * C;
     const ordek = (x, y) => `<image href="oyun2/k/ordek-pitircik.webp" x="${x - 40}" y="${y - 48}" width="80" height="80"/>`;
-    const zemin = `<rect x="-3000" y="-400" width="7200" height="1600" fill="#b7dba0"/>` + sahne2('oyun2/s/orman.webp') + `<rect x="${X0 - 18}" y="${Y0 - 18}" width="${U * C + 36}" height="${V * C + 36}" rx="24" fill="#d9c39a" stroke="#a5804a" stroke-width="5"/>` + Array.from({ length: U * V }, (_, i) => `<rect x="${X0 + i % U * C + 2}" y="${Y0 + Math.floor(i / U) * C + 2}" width="${C - 4}" height="${C - 4}" rx="10" fill="${(i % U + Math.floor(i / U)) % 2 ? '#f6edd8' : '#efe2c4'}"/>`).join('');
+    const zemin = `<rect x="-3000" y="-400" width="7200" height="1600" fill="#b7dba0"/>` + sahne2('oyun2/s/asagi-kurye.webp') + `<rect x="${X0 - 18}" y="${Y0 - 18}" width="${U * C + 36}" height="${V * C + 36}" rx="24" fill="#d9c39a" stroke="#a5804a" stroke-width="5"/>` + Array.from({ length: U * V }, (_, i) => `<rect x="${X0 + i % U * C + 2}" y="${Y0 + Math.floor(i / U) * C + 2}" width="${C - 4}" height="${C - 4}" rx="10" fill="${(i % U + Math.floor(i / U)) % 2 ? '#f6edd8' : '#efe2c4'}"/>`).join('');
     const bin = (b, c, r, ad) => `<g>${im2(b[1], kx(c), ky(r) - 7, 74)}${ad ? `<rect x="${kx(c) - 42}" y="${ky(r) + 22}" width="84" height="21" rx="7" fill="#fff" opacity=".92"/>${yz(b[0], kx(c), ky(r) + 38, 17)}` : ''}</g>`;
     if (lvl === 0) {
       let s, ad, hed, B, g = 0;
@@ -188,9 +188,9 @@ YER.dondurma = {
   id: 'dondurma', sayfa: 2, ad: 'Dondurma Kulübesi', ders: 'Matematik', beceri: 'Grafik kurma, okuma ve örüntü', ikon: '🍦', renk: '#e64980', harita: { x: 962, y: 572 }, gorevSay: [3, 5, 5],
   hikaye: 'Sahildeki kulübede bugün çok dondurma satıldı. En çok hangisi sevildi? Grafiği birlikte kuralım, sonra sıradaki külahı bulalım.',
   seviyeler: [['Grafiği kur', 'Satılan dondurmaları sütunlara diz.'], ['Grafiği oku', 'Kaç tane, kaç fazla?'], ['Sıradaki külah', 'Örüntünün kuralını bul.']],
-  bina: bina2('oyun3/r/bina-koy.webp', `<g transform="translate(0 -4) scale(.55)">${kulah('#ff8fa3', 1)}</g>`),
+  bina: bina2('oyun2/k/bina-dondurma.webp'),
   gorev(lvl, k, ctx){
-    const arka = sahne2('oyun3/s/koy.webp', 1.1), marti = kis('oyun4/k/marti-kaptan.webp', 1125, 745, 180);
+    const arka = sahne2('oyun2/s/asagi-dondurma.webp'), marti = kis('oyun4/k/marti-kaptan.webp', 1125, 745, 180);
     const eksen = (x, y, w, h, n, by, sayi) => `<path d="M${x} ${y} V${y + h} H${x + w}" fill="none" stroke="#5b4a2a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>` + Array.from({ length: n }, (_, i) => `<path d="M${x} ${y + h - (i + 1) * by} H${x + w}" stroke="#d9c9a3" stroke-width="2.5"/>${sayi ? yz(i + 1, x - 22, y + h - (i + 1) * by + 9, 25, '#5b4a2a') : ''}`).join('');
     if (lvl === 0) {
       const T = shuffle(TAT).slice(0, k ? 4 : 3); let say, g = 0; do { say = T.map(() => rint(1, k ? 4 : 5)); } while (g++ < 200 && (say.filter(v => v === Math.max(...say)).length > 1 || say.reduce((a, b) => a + b, 0) > 11 || say.filter(v => v === Math.min(...say)).length > 1));
