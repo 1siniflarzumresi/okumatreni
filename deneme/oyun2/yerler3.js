@@ -32,7 +32,7 @@ YER.terzi = {
         sv.innerHTML = s;
         sv.querySelector('.kutu').addEventListener('click', () => { if (KILIT || soruAcik) return; if (kon >= n + 2) { FB('Kurdelenin ucunu geçtin.', false); return; } kon++; sPop(); ciz(); }); }
       ciz();
-      setInstr(k === 0 ? `Kurdele kaç ataş uzunluğunda? Ataş kutusuna dokun. Her dokunuşta bir ataş, öncekinin ucuna boşluk bırakmadan dizilir. Kurdelenin sonuna gelince Ölçtüm düğmesine bas.` : silgiMi ? 'Bu kez silgiyle ölç. Silgi kutusuna dokunarak silgileri uç uca diz.' : 'Kurdeleyi ataşla ölç.');
+      setInstr(k === 0 ? `Kurdele kaç ataş uzunluğunda? Ataş kutusuna dokunarak ölç.|Ataşlar boşluk bırakmadan dizilir. Kurdelenin sonuna gelince Ölçtüm düğmesine bas.` : silgiMi ? 'Bu kez silgiyle ölç. Silgileri uç uca diz.' : 'Kurdeleyi ataşla ölç.');
       eylem('<button class="cta alt" id="tGeri">Bir tane geri al</button><button class="cta" id="tGo">Ölçtüm</button>');
       $('tGeri').onclick = () => { if (KILIT || soruAcik || !kon) return; kon--; sTik(); ciz(); };
       $('tGo').onclick = () => { if (KILIT || soruAcik) return; const b = silgiMi ? 'silgi' : 'ataş', bl = silgiMi ? 'Silgiler' : 'Ataşlar';
@@ -46,7 +46,7 @@ YER.terzi = {
         const g = $('kurd'); g.dataset.x = x;
         yatayCek(g, nx => { x = Math.max(C0 - 120, Math.min(C0 + (20 - L) * CM + 80, nx)); const cm = (x - C0) / CM; if (Math.abs(cm) < .3) x = C0; g.setAttribute('transform', `translate(${x} 480)`); }, () => { x = C0 + Math.round((x - C0) / (CM / 2)) * CM / 2; g.dataset.x = x; g.setAttribute('transform', `translate(${x} 480)`); if (x === C0) sPop(); }); }
       ciz();
-      setInstr(k === 0 ? 'Kurdele kaç santimetre? Önce kurdeleyi çekip ucunu cetvelin sıfırına getir. Sonra öbür ucunun hangi sayıda olduğunu oku.' : 'Kurdeleyi cetvelle ölç. Sıfırdan başlamayı unutma.');
+      setInstr(k === 0 ? 'Kurdele kaç santimetre? Çek, ucunu cetvelin sıfırına getir.|Sonra öbür ucunun hangi sayıda olduğunu oku.' : 'Kurdeleyi cetvelle ölç. Sıfırdan başlamayı unutma.');
       const son = L + bas;
       secButon(uc(L, son, L + 1), L, () => { x = C0; ciz(); ctx.dogru(`Evet! Kurdele ${sayiSoz(L)} santimetre.`, `<b>${L} cm</b><small>Sıfırdan başlayıp ucu okuduk.</small>`); },
         v => ctx.yanlis(+v === son && x !== C0 ? 'Kurdelenin başı sıfırda değil. Önce kurdeleyi sıfıra getir.' : 'Kurdelenin başı sıfırda mı? Öbür ucuna dikkatle bak.'));
@@ -60,7 +60,7 @@ YER.terzi = {
         yatayCek(g, nx => { x = Math.max(C0 + CM, Math.min(C0 + 19 * CM, nx)); g.setAttribute('transform', `translate(${x} 410)`); $('kesC').setAttribute('x1', x); $('kesC').setAttribute('x2', x); },
           () => { x = C0 + Math.round((x - C0) / CM) * CM; g.dataset.x = x; g.setAttribute('transform', `translate(${x} 410)`); $('kesC').setAttribute('x1', x); $('kesC').setAttribute('x2', x); sTik(); }); }
       ciz();
-      setInstr(ek ? `Müşteri önce ${a} santimetre istedi, sonra ${b} santimetre daha uzun olsun dedi. Makası çek, doğru yerden kes.` : (k === 0 ? `Müşteri ${N} santimetre kurdele istiyor. Kurdele cetvelin sıfırından başlıyor. Makası ${N} sayısına çek, sonra Kes düğmesine bas.` : `${N} santimetre kurdele kes.`));
+      setInstr(ek ? `Müşteri önce ${a} santimetre istedi, sonra ${b} santimetre daha ekletti. Doğru yerden kes.` : (k === 0 ? `Müşteri ${N} santimetre kurdele istiyor. Makası çek, sonra Kes düğmesine bas.|Kurdele cetvelin sıfırından başlıyor.` : `${N} santimetre kurdele kes.`));
       eylem('<button class="cta" id="tKes">Kes ✂️</button>');
       $('tKes').onclick = () => { if (KILIT) return; const cm = Math.round((x - C0) / CM);
         if (cm === N) { sv.innerHTML += `<g transform="translate(${C0} 600)">${kurdele(N * CM, renk)}</g>`; ctx.dogru(`Tam ${sayiSoz(N)} santimetre!`, ek ? `${a} + ${b} = <b>${N} cm</b><small>Önce toplayıp sonra kestik.</small>` : `<b>${N} cm</b><small>Sıfırdan ${N} sayısına kadar.</small>`); }
@@ -104,7 +104,7 @@ YER.tabelaci = {
     function bitir(){ const t = W.map(yaz).join(' ') + son;
       ctx.dogru('Tabela düzeldi!', `${esc(t)}<small>${lvl === 0 ? 'Cümlenin ilk harfi ve kişi, hayvan adları büyük harfle başlar.' : lvl === 1 ? 'Şehir, ülke, dağ, göl, ırmak adları büyük harfle başlar.' : 'Soru eki mı, mi, mu, mü ayrı yazılır.'}</small>`, 2600); }
     ciz(); void mood;
-    setInstr(k === 0 ? (lvl === 2 ? 'Tabelada yazım yanlışları var. Büyük harfle başlaması gereken sözcüğe ve soru eki bitişik yazılmış sözcüğe dokun.' : 'Tabelada büyük harf yanlışları var. Büyük harfle başlaması gereken her sözcüğe dokun.') : 'Tabeladaki yanlışları bul ve dokunarak düzelt.');
+    setInstr(k === 0 ? (lvl === 2 ? 'Büyük harf yanlışına ve bitişik yazılmış soru ekine dokun.|Büyük harfle başlaması gereken bir sözcük küçük yazılmış.' : 'Büyük harfle başlaması gereken her sözcüğe dokun.') : 'Tabeladaki yanlışları bul ve dokunarak düzelt.');
     eylem('<button class="cta alt" id="taDinle">Tabelayı oku 🔊</button>');
     $('taDinle').onclick = () => speak(W.map(yaz).join(' ') + son);
     if (window.__TEST) window.__coz = () => { W.forEach(o => { if (o.b || o.a) o.ok = true; }); ciz(); bitir(); };
@@ -153,7 +153,7 @@ YER.ayna = {
       if (w === dogru) { bitti = true; ciz(); yildizPatla(600, 440); ctx.dogru(cumle ? `Evet! ${esc(soz)} yerine ${dogru}.` : `Evet! ${soz} ile ${dogru} ${ne} anlamlı.`, `${esc(soz)} ↔ <b>${esc(dogru)}</b><small>${ne === 'zıt' ? 'Zıt anlamlı sözcükler karşıt anlam taşır.' : 'Eş anlamlı sözcükler aynı anlamı taşır.'}</small>`); }
       else { salla(g); ctx.yanlis(ne === 'zıt' ? `${w} sözcüğü ${soz} sözcüğünün zıttı değil. Karşıt anlamlı olanı bul.` : `${w} sözcüğü ${soz} ile aynı anlamda değil. Aynı anlama geleni bul.`); } }
     ciz();
-    setInstr(cumle ? `Altı çizili sözcüğün ${ne} anlamlısını bul. Nilüferi aynaya taşı ya da ona dokun.` : lvl === 0 ? (k === 0 ? `Ayna Gölü kıyıdaki sözcüğün zıttını gösterir. ${soz} sözcüğünün zıt anlamlısı hangi nilüferde? Nilüferi aynaya taşı.` : `${soz} sözcüğünün zıt anlamlısını bul.`) : (k === 0 ? `Bu kez göl ikiz sözcük arıyor. ${soz} sözcüğüyle aynı anlama gelen sözcük hangisi?` : `${soz} sözcüğünün eş anlamlısını bul.`));
+    setInstr(cumle ? `Altı çizili sözcüğün ${ne} anlamlısını bul, aynaya taşı.|Nilüfere dokunman da yeter.` : lvl === 0 ? (k === 0 ? `${soz} sözcüğünün zıt anlamlısı hangi nilüferde? Aynaya taşı.` : `${soz} sözcüğünün zıt anlamlısını bul.`) : (k === 0 ? `${soz} sözcüğüyle aynı anlama gelen sözcük hangisi?` : `${soz} sözcüğünün eş anlamlısını bul.`));
     if (window.__TEST) window.__coz = () => dene(sv.querySelector(`.nil[data-w="${dogru}"]`));
   },
 };

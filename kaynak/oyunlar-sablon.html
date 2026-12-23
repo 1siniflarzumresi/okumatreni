@@ -1102,12 +1102,14 @@ document.getElementById('filters')?.addEventListener('click', e => { const b = e
 
 /* ---------- game stage ---------- */
 const stage = document.getElementById('stage'), sb = document.getElementById('sb');
-let INSTR = '', RUN = null;
+let INSTR = '', RUN = null, EK = '', YNL = 0, SONY = '';
 ['selam', 'goster', 'sevin', 'uzul'].forEach(p => { const i = new Image(); i.src = MASKOT(p); });
 let LOCK = false;
 // maskot: yönergede gösterir, doğruda sevinir, yanlışta yüreklendirir; çocuk düşünürken kıpırdamaz
 function mkPoz(p, zip){ const i = document.getElementById('mk'); if (!i) return; if (!i.src.endsWith('/' + p + '.webp')) i.src = MASKOT(p); i.classList.remove('zipla'); if (zip) { void i.offsetWidth; i.classList.add('zipla'); } }
-function setInstr(t){ LOCK = false; mkPoz(/seviye/i.test(t) ? 'selam' : 'goster'); INSTR = t; document.getElementById('instr').textContent = t; sayAfter(t); }
+// "kısa yönerge|ayrıntı": yazılan ve söylenen kısa olandır; ayrıntı hoparlöre basınca ya da ikinci yanlışta söylenir.
+// Bir önceki turun aynısı olan uzunca yönerge yeniden okunmaz (yazısı durur).
+function setInstr(m){ const [t, ek = ''] = String(m).split('|'); LOCK = false; mkPoz(/seviye/i.test(t) ? 'selam' : 'goster'); EK = ek; YNL = 0; INSTR = ek ? `${t} ${ek}` : t; document.getElementById('instr').textContent = t; if (t !== SONY || t.split(' ').length < 5) sayAfter(t); SONY = t; }
 // a correct answer locks the board; it opens again when the next question is drawn (double taps no longer skip rounds)
 document.getElementById('sb').addEventListener('click', e => { if (LOCK && !e.target.closest('[data-say]')) { e.stopPropagation(); e.preventDefault(); } }, true);
 new MutationObserver(() => { LOCK = false; }).observe(document.getElementById('sb'), {childList:true});
@@ -1118,7 +1120,7 @@ function openGame(id, arg){
   try { const d = document, el = d.documentElement;
     if (matchMedia('(pointer: coarse)').matches && !(d.fullscreenElement || d.webkitFullscreenElement) && (el.requestFullscreen || el.webkitRequestFullscreen)) {
       const p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el); AUTOFS = true; if (p && p.catch) p.catch(() => { AUTOFS = false; }); } } catch(e){}
-  stage.hidden = false; document.body.style.overflow = 'hidden'; stage.scrollTop = 0;
+  SONY = ''; stage.hidden = false; document.body.style.overflow = 'hidden'; stage.scrollTop = 0;
   document.getElementById('stageTitle').textContent = GNAME[id];
   drawStars();
   setTimeout(() => { document.getElementById('novoice').hidden = !!VOICE || SESV.size > 1; queueFit(); }, 800);
@@ -1338,7 +1340,7 @@ const revealW = (w, K) => readableBy(w, K) ? `<b>${esc(w[0])}</b>${esc(w.slice(1
 
 
 /* ========== year-long math games ========== */
-const FB = (t, good) => { mkPoz(good ? 'sevin' : Date.now() - YANT < 700 ? 'uzul' : 'goster', good); const f = document.getElementById('fb'); if (f) { f.className = 'feedback' + (good ? ' good' : ''); f.textContent = t; } if (good) LOCK = true; speak(t); };
+const FB = (t, good) => { const yn = !good && Date.now() - YANT < 700; mkPoz(good ? 'sevin' : yn ? 'uzul' : 'goster', good); const f = document.getElementById('fb'); if (f) { f.className = 'feedback' + (good ? ' good' : ''); f.textContent = t; } if (good) LOCK = true; speak(t); if (yn && ++YNL === 2 && EK) sayAfter(EK); };
 function numOpts(n, lo, hi, spread){
   const set = new Set([n]); let guard = 0; spread = spread || 3;
   while (set.size < 3 && guard++ < 200) { const x = n + (Math.random() < .5 ? -1 : 1) * rint(1, spread); if (x >= lo && x <= hi) set.add(x); }
@@ -1440,7 +1442,7 @@ GAMES.tablo = function(){
     if (k < 3) {                                   // park the car
       const n = k === 0 ? rint(2, 9) : rint(11, 19), cars = decor([n], 7);
       sb.innerHTML = `${progBar(N,k)}<div class="parkwrap">${park({cars})}</div><div class="feedback" id="fb"></div>`;
-      setInstr(k === 0 ? `Otoparka hoş geldin! Arabayı ${n} numaralı park yerine park et. O yere dokun.` : `Şimdi arabayı ${n} numaralı yere park et.`);
+      setInstr(k === 0 ? `Arabayı ${n} numaralı yere park et. O yere dokun.` : `Şimdi arabayı ${n} numaralı yere park et.`);
       let busy = false;
       sb.querySelector('.parkSVG').onclick = e => { const h = e.target.closest('.hit'); if (!h || busy) return; const m = +h.dataset.n;
         if (m === n) { busy = true; driveTo(n, () => { sOk(); FB('Harika park ettin!', true); k++; tm = afterSay(play, 1500); }); }
@@ -1467,7 +1469,7 @@ GAMES.tablo = function(){
       const kinds = [[n + 1, 'yanındaki'], [n - 1, 'öbür yanındaki'], [n < 11 ? n + 10 : n - 10, 'karşısındaki']];
       const [t] = kinds[k - 6];
       sb.innerHTML = `${progBar(N,k)}<div class="parkwrap">${park({red:n, show:[n]})}</div><div class="feedback" id="fb"></div>`;
-      setInstr(`Numaralar silinmiş! Kırmızı araba ${n} numarada duruyor. ${t} numaralı park yeri nerede? Dokun.`);
+      setInstr(`Kırmızı araba ${n} numarada duruyor. ${t} numaralı yer nerede? Dokun.`);
       sb.querySelector('.parkSVG').onclick = e => { const h = e.target.closest('.hit'); if (!h) return; const m = +h.dataset.n;
         if (m === t) { sOk(); FB(`Evet, burası ${t}!`, true);
           sb.querySelectorAll('.plate.blank').forEach(p => { const v = +p.dataset.p; p.classList.remove('blank'); p.querySelector('rect').setAttribute('fill','#FFFFFF'); p.querySelector('text').textContent = v; });
@@ -1998,11 +2000,11 @@ GAMES.kule = function(){
     if (k === 0) {
       const [s1, s2] = slots(2);
       setup([[s1, rint(2, 4)], [s2, rint(2, 4)]], {mode: 'birlestir'});
-      setInstr('Burası bir inşaat alanı! Vinç küpleri taşıyor. Bir kulenin en alttaki küpüne dokun, vinç bütün kuleyi kaldırsın. Sonra öbür kuleye dokun.');
+      setInstr('Bir kulenin en alttaki küpüne dokun. Sonra öbür kuleye dokun.|Vinç bütün kuleyi kaldırıp taşır.');
     } else if (k === 1) {
       const n = rint(6, 9);
       setup([[rint(1, 3), n]], {mode: 'ayir', target: n});
-      setInstr('Şimdi bu kuleyi ikiye ayır. Ortadan bir küpe dokun, vinç o küpü ve üstündekileri kaldırır. Sonra boş bir yere dokun.');
+      setInstr('Kuleyi ikiye ayır. Ortadan bir küpe, sonra boş bir yere dokun.|Vinç o küpü ve üstündekileri kaldırır.');
     } else if (k === 2) {
       const n = rint(3, 4); let p;
       do { p = Array.from({length: n}, () => rint(1, 3)); } while (p.reduce((a, b) => a + b) > 10);
@@ -2012,8 +2014,8 @@ GAMES.kule = function(){
       const ghost = k < 6, t = ghost ? rint(4, 8) : rint(5, 10), pad = rint(1, 4);
       const p = parts(t + rint(1, 3), ghost ? 2 : 3, [t]);
       setup(slots(p.length, [pad]).map((s, i) => [s, p[i]]), {mode: 'yuva', pads: [pad], target: t, ghost});
-      setInstr(ghost ? (k === 3 ? 'Vinç limana geldi! Bayraklı yerde kesik çizgili bir kule var. Vinçle küp taşıyarak tam o boyda bir kule kur.' : 'Bayraklı yere kesik çizgili kule kadar küp koy.')
-        : (k === 6 ? 'Akşam oldu ve çizgi yok! Bayraklı yerin önündeki noktaları say. Bayraklı yere noktalar kadar küpten bir kule kur.' : 'Noktalar kadar küpten bir kule kur.'));
+      setInstr(ghost ? (k === 3 ? 'Vinç limana geldi! Bayraklı yere kesik çizgili kule kadar küp koy.' : 'Bayraklı yere kesik çizgili kule kadar küp koy.')
+        : (k === 6 ? 'Akşam oldu! Noktaları say, bayraklı yere o kadar küp koy.' : 'Noktalar kadar küpten bir kule kur.'));
     } else {
       const spare = k >= 11; let a, b, c = 0;
       for (let g = 0; g < 500; g++) {
@@ -2023,8 +2025,8 @@ GAMES.kule = function(){
       const [p1, p2] = shuffle([1, 2, 3, 4]).slice(0, 2).sort((x, y) => x - y);
       const tw = [[p1, a], [p2, b]]; if (spare) tw.push([slots(1, [p1, p2])[0], c]);
       setup(tw, {mode: 'denge', pads: [p1, p2]});
-      setInstr(k === 9 ? 'Kar yağıyor! İki bayraklı yerdeki kuleler aynı boyda olsun. Vinçle küp taşıyarak eşitle.'
-        : spare ? (k === 11 ? 'Yerde bir kule daha var! Bütün küpleri kullanarak iki bayraklı kuleyi eşit yap.' : 'Bütün küpleri kullan, iki bayraklı kule eşit olsun.') : 'İki bayraklı kuleyi eşitle.');
+      setInstr(k === 9 ? 'Kar yağıyor! İki bayraklı kule aynı boyda olsun.|Vinçle küp taşıyarak eşitle.'
+        : spare ? (k === 11 ? 'Bütün küpleri kullan, iki bayraklı kuleyi eşitle.|Yerde bir kule daha var.' : 'Bütün küpleri kullan, iki bayraklı kule eşit olsun.') : 'İki bayraklı kuleyi eşitle.');
     }
   }
   function levelDone(){
@@ -2038,15 +2040,15 @@ GAMES.kule = function(){
     if (mode === 'hedef') {
       const t = rint(4, 10), p = parts(t + rint(1, 3), 3, [t]);
       setup(slots(3, [pad]).map((s, i) => [s, p[i]]), {...o, target: t});
-      setInstr(k === 0 ? 'Seviye 2: artık sayılar var! Bayrakta yazan sayı kadar küpten bir kule kur.' : 'Bayraktaki sayı kadar küpten bir kule kur.');
+      setInstr(k === 0 ? 'Bayrakta yazan sayı kadar küpten bir kule kur.' : 'Bayraktaki sayı kadar küpten bir kule kur.');
     } else if (mode === 'eksik') {
       const t = rint(5, 10), have = rint(2, t - 2), need = t - have, p = parts(need + rint(1, 3), 2, [need]);
       setup([[pad, have], ...slots(2, [pad]).map((s, i) => [s, p[i]])], {...o, target: t});
-      setInstr(k === 3 ? 'Bayraklı yerde biraz küp var ama yetmiyor. Kuleyi bayraktaki sayıya tamamla.' : 'Kuleyi bayraktaki sayıya tamamla.');
+      setInstr(k === 3 ? 'Küpler yetmiyor. Kuleyi bayraktaki sayıya tamamla.' : 'Kuleyi bayraktaki sayıya tamamla.');
     } else {
       const t = rint(2, 7), have = rint(t + 2, 10);
       setup([[pad, have]], {...o, target: t, minus: true, start: have});
-      setInstr(k === 6 ? 'Bu sefer kule fazla yüksek! Fazla küpleri vinçle al, bayraktaki sayı kadar kalsın.' : 'Fazla küpleri al, bayraktaki sayı kadar kalsın.');
+      setInstr(k === 6 ? 'Kule fazla yüksek! Fazla küpleri al, bayraktaki sayı kadar kalsın.' : 'Fazla küpleri al, bayraktaki sayı kadar kalsın.');
     }
   }
   function relayout(){
@@ -2226,7 +2228,7 @@ GAMES.ciftlik = function(){
     }
   }
   function afterTie(){
-    if (st.mode === 'pack' || st.mode === 'fis') setInstr('Palette 10 balya oldu, palet bağlandı! Palete dokun, traktör kamyona yüklesin.');
+    if (st.mode === 'pack' || st.mode === 'fis') setInstr('Palette 10 balya oldu! Palete dokun, traktör yüklesin.');
     else if (st.mode === 'ayni' && !st.asked) { st.asked = true; showAns(); setInstr('Şimdi karşılaştır: senin samanın komşunun kamyonundakiyle aynı mı?'); }
   }
   function tapPallet(){
@@ -2244,7 +2246,7 @@ GAMES.ciftlik = function(){
     }
     if (st.mode === 'pack' || st.mode === 'fis') {
       if (!p.tied) return hint('Palet daha dolmadı. Tarladaki balyalara dokun.');
-      if (p.at === 'ground') return tractorToTruck(() => { if (st.mode === 'fis') setInstr('Palet kamyonda. Şimdi fişteki sayıya göre balya ekle, sonra Gönder düğmesine bas.'); else if (left().length) setInstr('Şimdi tarlada kalan balyaları da kamyona yükle.'); else truckGo(() => cardPack()); });
+      if (p.at === 'ground') return tractorToTruck(() => { if (st.mode === 'fis') setInstr('Fişteki sayıya göre balya ekle, sonra Gönder düğmesine bas.'); else if (left().length) setInstr('Şimdi tarlada kalan balyaları da kamyona yükle.'); else truckGo(() => cardPack()); });
     }
     if (st.mode === 'ayni' && !p.tied) hint('Palet daha dolmadı. Balyalara dokun.');
   }
@@ -2350,19 +2352,19 @@ GAMES.ciftlik = function(){
     if (k < 3) {
       const T = rint(11, 19);
       setup(T, {mode: 'pack', pal: {at: 'ground', n: 0, tied: false}});
-      setInstr(k === 0 ? 'Çiftliğe hoş geldin! Kamyon samanları şehre götürecek. Balyalara dokun, palete dizilsinler. Palette 10 balya olunca palet bağlanır.' : 'Balyaları palete diz, sonra hepsini kamyona yükle.');
+      setInstr(k === 0 ? 'Çiftliğe hoş geldin! Balyalara dokun, palete dizilsinler.|Palette 10 balya olunca palet bağlanır. Kamyon samanları şehre götürecek.' : 'Balyaları palete diz, sonra hepsini kamyona yükle.');
     } else if (k < 6) {
       const a = rint(1, 9), b = Math.random() < .5 ? a : Math.max(1, Math.min(9, a + (Math.random() < .5 ? -1 : 1) * rint(1, 2)));
       setup(10 + b, {mode: 'ayni', a, b, pal: {at: 'ground', n: 0, tied: false}});
-      setInstr(k === 3 ? 'Komşunun kamyonu yüklendi: bir palet ve birkaç balya. Sen de balyalarını palete diz, sonra karşılaştır.' : 'Balyalarını palete diz, sonra komşunun kamyonuyla karşılaştır.');
+      setInstr(k === 3 ? 'Balyalarını palete diz, sonra komşunun kamyonuyla karşılaştır.|Komşunun kamyonunda bir palet ve birkaç balya var.' : 'Balyalarını palete diz, sonra komşunun kamyonuyla karşılaştır.');
     } else if (k < 9) {
       const m = rint(2, 8), extra = rint(1, 3);
       setup(10 - m + extra, {mode: 'tamamla', m, pal: {at: 'truck', n: m, tied: false}});
-      setInstr(k === 6 ? 'Kamyondaki palet yarım kaldı. Balyalara dokun, palet dolsun. Palet dolunca bağlanır, kamyon yola çıkar.' : 'Kamyondaki paleti tam doldur.');
+      setInstr(k === 6 ? 'Palet yarım kaldı. Balyalara dokun, palet dolsun.|Palet dolunca bağlanır, kamyon yola çıkar.' : 'Kamyondaki paleti tam doldur.');
     } else {
       const a = rint(1, 5), s = rint(a + 1, 9);
       setup(a, {mode: 'ac', a, target: s, pal: {at: 'ground', n: 10, tied: true}});
-      setInstr(k === 9 ? 'Çiftçi römorkuna saman istiyor. Römorktaki noktalı yerleri doldur. Balya yetmezse palete dokun, paletin bağı çözülür.' : 'Çiftçinin römorkunu doldur.');
+      setInstr(k === 9 ? 'Römorktaki noktalı yerleri doldur. Balya yetmezse palete dokun.|Paletin bağı çözülür, balyalar ayrılır.' : 'Çiftçinin römorkunu doldur.');
     }
   }
   /* ===== Seviye 2: Çiftlik Pazarı ===== */
@@ -2476,23 +2478,23 @@ GAMES.ciftlik = function(){
     if (k < 3) {
       const m = rint(6, 9), q = rint(11 - m, Math.min(9, 19 - m));
       setup(q, {mode: 'gec', m, q, pal: {at: 'truck', n: m, tied: false}});
-      setInstr(k === 0 ? 'Seviye 2: Çiftlik Pazarı! Kamyondaki palet neredeyse dolu. Balyalara dokun: önce palet dolar, sonra kalanlar yanına gider.' : 'Önce paleti doldur, kalan balyaları yanına koy.');
+      setInstr(k === 0 ? 'Balyalara dokun. Önce palet dolsun, kalanlar yanına gitsin.' : 'Önce paleti doldur, kalan balyaları yanına koy.');
     } else if (k < 6) {
       let a, b; do { a = rint(2, 8); b = rint(2, 8); } while (a === b || a + b === 10);
       setup(0, {mode: 'esle', sel: null, loaded: [], hps: []});
       const sp = halfSpots(); st.hps = shuffle([a, 10 - a, b, 10 - b]).map((n, i) => ({id: i, n, x: sp[i][0], y: sp[i][1], gone: false}));
       drawHalf();
-      setInstr(k === 3 ? 'Tarlada yarım paletler var. 10 eden iki paleti bul: önce birine, sonra ötekine dokun.' : '10 eden iki yarım paleti birleştir.');
+      setInstr(k === 3 ? '10 eden iki paleti bul. Önce birine, sonra ötekine dokun.' : '10 eden iki yarım paleti birleştir.');
     } else if (k < 9) {
       setup(0, {mode: 'gec2', r: rint(1, 9), pal: {at: 'truck', n: 10, tied: true}, shown: false});
       st.load = st.r; st.tx = -(VW + 200); drawScene();
-      setInstr(k === 6 ? 'Dikkat! Bir kamyon geçecek. İyi bak: kamyonda kaç balya var?' : 'Kamyon geliyor. Kaç balya taşıyor?');
+      setInstr(k === 6 ? 'Kamyon geçecek, iyi bak. Kaç balya taşıyor?' : 'Kamyon geliyor. Kaç balya taşıyor?');
       afterSay(() => { if (alive && st.mode === 'gec2' && !st.shown) drive(); }, 300);
     } else {
       const T = rint(11, 19);
       setup(T + rint(1, 3), {mode: 'fis', T, pal: {at: 'ground', n: 0, tied: false}});
       document.getElementById('kab').innerHTML = fisSVG();
-      setInstr(k === 9 ? 'Pazardan sipariş geldi! Fişteki sayı kadar balya gönder. Sonra Gönder düğmesine bas.' : 'Fişteki kadar balya hazırla ve gönder.');
+      setInstr(k === 9 ? 'Fişteki sayı kadar balya hazırla, sonra Gönder düğmesine bas.' : 'Fişteki kadar balya hazırla ve gönder.');
     }
   }
   function relayout(){
@@ -2739,7 +2741,7 @@ GAMES.havuz = function(){
   function play(){
     if (k >= N) return levelDone();
     setup();
-    const intro = k > 0 ? '' : LVL === 1 ? 'Havuza iyi bak. Kırmızı çizgi suyun başta nerede olduğunu gösteriyor. ' : LVL === 2 ? 'Seviye 2: kovalar karışık gelip gidecek. ' : 'Seviye 3: havuzun üstü örtülü! Suyu göremiyorsun, sadece kovaları görüyorsun. ';
+    const intro = k > 0 ? '' : LVL === 1 ? 'Kırmızı çizgi suyun başta nerede olduğunu gösteriyor. ' : LVL === 2 ? 'Seviye 2: kovalar karışık gelip gidecek. ' : 'Suyu göremiyorsun, sadece kovaları görüyorsun. ';
     if (k === 0) { setInstr(intro + 'Şimdi kovalar gelip gidecek.'); afterSay(() => runEvents(0), 600); }
     else setTimeout(() => runEvents(0), 700);
   }
@@ -2964,7 +2966,7 @@ GAMES.resfebe = function(arg){
     if (k >= list.length) return levelDone();
     st.it = list[k]; st.got = []; st.marks = null; st.wrong = 0; st.hintOn = false; st.go = false; st.busy = true;
     render();
-    const first = LVL === 1 ? 'Resim ile harfleri birleştir. Çıkan kelimeyi alttaki harflere dokunarak deftere yaz. Sonra Bitti düğmesine bas.'
+    const first = LVL === 1 ? 'Resim ile harfleri birleştir. Çıkan kelimeyi deftere yaz.|Alttaki harflere dokunarak yaz. Sonra Bitti düğmesine bas.'
                             : 'Şimdi çıkarma var. Resmin adından o harfleri at. Kalan kelimeyi deftere yaz.';
     setInstr(k === 0 ? first : 'Bu bilmeceyi çöz.');
     afterSay(() => { if (alive) st.busy = false; }, 200);
@@ -3164,7 +3166,7 @@ GAMES.okuyap = function(arg){
     st.items = R.tray.map((t, i) => ({...t, n: i}));
     sb.innerHTML = `${progBar(N, k)}<div class="oycum kb" id="oycum">${esc(R.sent)}</div><div class="kulewrap">${scene(R)}<div class="feedback" id="fb"></div></div>`;
     st.items.forEach((it, i) => { [it.x, it.y] = trayPos(i); it.hx = it.x; it.hy = it.y; drawItem(it); });
-    setInstr(k === 0 ? (LVL === 1 ? 'Cümleyi oku. Ne diyorsa onu yap. Aşağıdaki rafta duranları sürükleyerek yerine koy.' : LVL === 2 ? 'Seviye 2. Cümleyi dikkatle oku, bütün işleri yap.' : 'Seviye 3. Cümleyi dikkatle oku. Kaç tane istiyor?') : 'Yeni cümleyi oku.');
+    setInstr(k === 0 ? (LVL === 1 ? 'Cümleyi oku. Ne diyorsa onu yap.|Aşağıdaki rafta duranları sürükleyerek yerine koy.' : LVL === 2 ? 'Seviye 2. Cümleyi dikkatle oku, bütün işleri yap.' : 'Seviye 3. Cümleyi dikkatle oku. Kaç tane istiyor?') : 'Yeni cümleyi oku.');
     bind();
   }
   const back = it => { const [x0, y0, s0] = [it.x, it.y, it.s || 1]; it.drag = false; st.sel = null;
@@ -3261,14 +3263,14 @@ GAMES.sayiyeri = function(){
       const o = new Set([st.n]); const sp = M === 10 ? 3 : 5; let g = 0;
       while (o.size < 3 && g++ < 200) { const v = st.n + (Math.random() < .5 ? -1 : 1) * rint(2, sp); if (v > 0 && v < M) o.add(v); }
       document.getElementById('opts').innerHTML = numBtns(shuffle([...o]));
-      setInstr(k === 0 ? 'Kuşun taşıdığı sayı silinmiş. Teldeki yerine bak. Kuş hangi sayının yerinde? Seç.' : 'Bu kuş hangi sayının yerinde?');
+      setInstr(k === 0 ? 'Teldeki yerine bak. Kuş hangi sayının yerinde?|Kuşun taşıdığı sayı silinmiş. Doğru sayıyı seç.' : 'Bu kuş hangi sayının yerinde?');
       document.getElementById('nb').onclick = e => { const b = e.target.closest('.ncard'); if (!b || st.busy) return;
         if (+b.dataset.n === st.n) { st.busy = true; sOk(); ticks(st.n); drawBird(st.n); FB(`Evet! Kuş ${st.n} sayısının yerinde.`, true); k++; tm = afterSay(play, 1800); }
         else { sBad(); shake(b); FB(`Uçlardaki 0 ve ${M} sayılarına bak. Kuş hangisine daha yakın?`); } };
       return;
     }
     st.bx = VW / 2; st.by = 528; drawBird(st.n);
-    setInstr(k === 0 ? `Kuş ${st.n} sayısını taşıyor. Telin bir ucunda 0, öbür ucunda ${M} var. ${st.n} sayısının yeri neresi? Kuşu tele sürükle.` : `Şimdi ${st.n} sayısını taşıyan kuşu tele kondur.`);
+    setInstr(k === 0 ? `${st.n} sayısının yeri neresi? Kuşu tele sürükle.|Telin bir ucunda 0, öbür ucunda ${M} var.` : `Şimdi ${st.n} sayısını taşıyan kuşu tele kondur.`);
     bind();
   }
   function land(x){
@@ -3507,7 +3509,7 @@ GAMES.cumle = function(arg){
     st.cards = order.map((i, n) => ({t: st.words[i], i, n, col: cols[n % 5], slot: -1, ok: false, bad: false, sx: 0}));
     st.slots = st.words.map(() => ({c: null}));
     render(); st.busy = false;
-    setInstr(k === 0 ? (LVL === 1 ? 'Kelimeleri oku. Onları sırayla defterin çizgisine sürükle ve cümleyi kur.' : `Seviye ${LVL}. Bu kez ${st.words.length} kelime var. Oku ve cümleyi kur.`) : 'Yeni cümleyi kur.');
+    setInstr(k === 0 ? (LVL === 1 ? 'Kelimeleri oku. Sırayla çizgiye sürükle, cümleyi kur.' : `Seviye ${LVL}. Bu kez ${st.words.length} kelime var. Oku ve cümleyi kur.`) : 'Yeni cümleyi kur.');
   }
   function levelDone(){
     LV.open('cumle', LVL + 1); addStar(); st.busy = true; setInstr(`Harika! Seviye ${LVL} bitti.`);
@@ -3709,8 +3711,8 @@ GAMES.gizli = function(){
     const cols = shuffle([0, 1, 2, 3, 4]);
     st.cards = shuffle([...R.nums.filter(n => n !== st.known), ...traps(R.nums)]).map((n, i) => ({n, i, col: cols[i % 5], used: false, sx: 0}));
     render(); st.busy = false;
-    setInstr(k ? 'Sarı karelere hangi sayılar gelir?' : LVL === 1 ? 'Tablodaki sayılar gizlendi. Yalnız mavi karedeki sayı görünüyor. Sincabın palamuda giden yolundaki sarı karelere doğru sayıları sürükle.'
-      : LVL === 2 ? 'Şimdi tablo yüze kadar. Mavi karedeki sayıya bak. Sarı karelere hangi sayılar gelir?' : 'Bu kez yol aşağı ve yukarı da gidiyor. Sarı karelere hangi sayılar gelir?');
+    setInstr(k ? 'Sarı karelere hangi sayılar gelir?' : LVL === 1 ? 'Sincap palamuda gidecek. Sarı karelere doğru sayıları sürükle.|Yalnız mavi karedeki sayı görünüyor. Ona bakarak bul.'
+      : LVL === 2 ? 'Mavi karedeki sayıya bak. Sarı karelere hangi sayılar gelir?' : 'Yol aşağı ve yukarı da gidiyor. Sarı karelere hangi sayılar gelir?');
   }
   function levelDone(){
     LV.open('gizli', LVL + 1); addStar(); st.busy = true; setInstr(`Harika! Seviye ${LVL} bitti.`);

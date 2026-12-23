@@ -39,7 +39,7 @@ YER.liman = {
           if ((t === 'k' && a >= 9) || (t === 's' && b >= 9) || (t === 'c' && c >= 9)) { FB('Gemide bu yükten en çok 9 tane olabilir.', false); return; }
           if (t === 'k') a++; else if (t === 's') b++; else c++; sPop(); ciz(); })); };
       ciz();
-      setInstr(k === 0 ? `Siparişte ${n} çuval un var. Yüklere dokunarak gemiye konteyner, sandık ve çuval koy. Bitince Gemi hazır düğmesine bas.` : `Sipariş ${n} çuval. Gemiyi yükle.`);
+      setInstr(k === 0 ? `Sipariş ${n} çuval un. Yüklere dokunarak gemiyi yükle.|Bitince Gemi hazır düğmesine bas.` : `Sipariş ${n} çuval. Gemiyi yükle.`);
       eylem('<button class="cta alt" id="lSil">Hepsini boşalt</button><button class="cta" id="lGo">Gemi hazır</button>');
       $('lSil').onclick = () => { if (KILIT) return; a = b = c = 0; sTik(); ciz(); };
       $('lGo').onclick = () => { if (KILIT) return;
@@ -50,7 +50,7 @@ YER.liman = {
     } else if (lvl === 1) {
       const a = rint(1, 9), b = k % 3 === 1 ? 0 : rint(0, 9), c = k % 3 === 2 ? 0 : rint(1, 9), n = a * 100 + b * 10 + c;
       sv.innerHTML = limanArka() + gemi(a, b, c) + kaptan;
-      setInstr(k === 0 ? 'Gemi yüklendi. Gemide kaç çuval un var? Konteynerleri, sandıkları ve çuvalları say.' : 'Gemide kaç çuval un var?');
+      setInstr(k === 0 ? 'Gemide kaç çuval un var?|Konteynerleri, sandıkları ve çuvalları say.' : 'Gemide kaç çuval un var?');
       const ad = [...new Set([n, c * 100 + b * 10 + a, b === 0 ? a * 10 + c : a * 100 + c * 10 + b, a * 100 + b + c * 10, a + b + c].filter(v => v !== n && v > 0))].slice(0, 3);
       secT([{ t: String(n), ok: true }, ...ad.map(v => ({ t: String(v) }))], () => ctx.dogru(`Evet! ${n} çuval.`, kart3(n)),
         o => ctx.yanlis(+o.t === a + b + c ? 'Yükleri tek tek sayma. Bir konteyner 100, bir sandık 10 çuvaldır.' : b === 0 && +o.t === a * 10 + c ? 'Hiç sandık yok. Onlar basamağına sıfır yazılır.' : 'Önce konteynerlere, sonra sandıklara, en son çuvallara bak.'));
@@ -64,7 +64,7 @@ YER.liman = {
         secT([{ t: String(n), ok: true }, ...[...new Set([n + 10, n - 10, a + b + c].filter(v => v !== n && v > 0))].slice(0, 2).map(v => ({ t: String(v) }))],
           () => ctx.dogru(`Evet! Paketleyince sayı değişmedi: ${n} çuval.`, kart3(n)), () => ctx.yanlis('Paketlemek un miktarını değiştirmez. Konteynerleri, sandıkları ve çuvalları say.')); } };
       ciz();
-      setInstr(k === 0 ? 'Gemide her yükten en çok 9 tane olmalı. 10 çuvalı bir sandığa, 10 sandığı bir konteynere koy. Düğmelerle paketle.' : 'Fazla yükleri paketle.');
+      setInstr(k === 0 ? 'Her yükten en çok 9 tane olmalı. Fazlasını düğmelerle paketle.|10 çuval bir sandığa, 10 sandık bir konteynere girer.' : 'Fazla yükleri paketle.');
       if (window.__TEST) window.__coz = () => { a = Math.floor(n / 100); b = Math.floor(n / 10) % 10; c = n % 10; son(); zaman(() => [...$('eylem').querySelectorAll('.sec3')].find(x => x.textContent === String(n)).click(), 30); };
     }
   },

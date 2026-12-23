@@ -22,7 +22,7 @@ YER.atolye = {
     if (lvl === 0) {
       const T = k === 0 ? ['Küp', 'Silindir', 'Küre'] : k === 1 ? ['Dikdörtgen prizma', 'Koni', 'Küp'] : shuffle(Object.keys(CISIM)).slice(0, 3);
       const L = shuffle(T.flatMap(t => shuffle(CISIM[t]).slice(0, 2).map(([ad, c]) => ({ t: ad, k: t, r: `<g transform="scale(1.12)">${c}</g>` }))));
-      setInstr(k === 0 ? 'Kunduz Usta eşyaları rafa kaldıracak. Her eşyayı, benzediği cismin kutusuna sürükle.' : 'Eşyaları cisimlerine göre kutulara ayır.');
+      setInstr(k === 0 ? 'Her eşyayı, benzediği cismin kutusuna sürükle.' : 'Eşyaları cisimlerine göre kutulara ayır.');
       kutulara({ arka: arka + pano2(130, 105, 940, 395, .8), kar: usta, kartlar: L, kutular: T.map((t, i) => ({ id: t, ad: t, renk: ['#1971c2', '#e8590c', '#2f9e44'][i] })), w: 200, h: 158, ipucu: c => CIS_IPUCU[c.k], son: `<b>Cisimler</b><small>${T.map(t => t + ': ' + { 'Küp': 'yüzleri eş kare', 'Dikdörtgen prizma': 'yüzleri dikdörtgen', 'Silindir': 'altı ve üstü daire', 'Koni': 'bir ucu sivri', 'Küre': 'her yöne yuvarlanır' }[t]).join('<br>')}</small>` }, ctx); return;
     }
     if (lvl === 1) {
@@ -41,7 +41,7 @@ YER.atolye = {
         if (dolu.every(Boolean)) { yildizPatla(OX, OY); const say = {}; P.forEach(p => say[p[0]] = (say[p[0]] || 0) + 1); ctx.dogru(`Harika! ${ad} hazır.`, `<b>${ad}</b><small>${Object.entries(say).map(([t, n]) => `${n} ${SEKAD[t]}`).join(', ')}<br>Şekli döndürünce adı değişmez.</small>`, 3200, 'sag'); }
         return true; };
       const G = tasima(kat, ol, bul, koy);
-      setInstr(k === 0 ? 'Oyuncağın parçaları tepside dönmüş duruyor. Her parçayı kendi yerine sürükle. Parça yerine gelince kendisi döner.' : `Şimdi parçalarla ${ad.toLocaleLowerCase('tr')} yapalım.`);
+      setInstr(k === 0 ? 'Oyuncağı kuralım. Her parçayı kendi yerine sürükle.|Parça yerine gelince kendisi döner.' : `Şimdi parçalarla ${ad.toLocaleLowerCase('tr')} yapalım.`);
       if (window.__TEST) window.__coz = () => G.forEach((g, i) => { if (koy(i, L[i])) g.remove(); });
       return;
     }
@@ -64,7 +64,7 @@ YER.atolye = {
       if (!eksik && !fazla && !yan) { yildizPatla(600, 400); ctx.dogru('Harika! İki yarı birbirinin aynısı.', `<b>Simetri</b><small>Mavi çizgiden katlarsak iki yarı üst üste gelir.</small>`, 3000, 'sag'); return; }
       isik = fazla || yan || eksik; ciz(); ctx.yanlis(fazla ? 'Kırmızı çerçeveli kare fazla. Mavi çizgiye uzaklığını say.' : yan ? 'Kırmızı çerçeveli karenin rengine bak. Aynadaki eşi hangi renk?' : 'Eksik kare var. Kırmızı çerçeveye bak.'); };
     eylem('<button class="cta" id="syGo">Tamam</button>'); $('syGo').onclick = bak;
-    setInstr(k === 0 ? 'Mavi çizgi bir ayna. Desenin öbür yarısını aynadaki gibi boya. Kareye dokununca boyanır, bir daha dokununca silinir.' : k === 3 ? 'Bu kez ayna yatay duruyor. Alt yarıyı tamamla.' : 'İki renk var. Önce rengi seç, sonra aynadaki yarıyı boya.');
+    setInstr(k === 0 ? 'Mavi çizgi bir ayna. Desenin öbür yarısını boya.|Kareye dokununca boyanır, bir daha dokununca silinir.' : k === 3 ? 'Bu kez ayna yatay duruyor. Alt yarıyı tamamla.' : 'İki renk var. Önce rengi seç, sonra aynadaki yarıyı boya.');
     if (window.__TEST) window.__coz = () => { Object.entries(D).forEach(([a, v]) => { const [c, r] = a.split(',').map(Number); B[es(c, r).join(',')] = v; }); ciz(); bak(); };
   },
 };
@@ -89,14 +89,14 @@ YER.limonata = {
       let bitti = false;
       const ciz = () => { $('lmK').innerHTML = kap(0) + kap(1); $('lmK').querySelectorAll('.lmKap').forEach(g => g.addEventListener('click', () => { if (KILIT) return; const i = +g.dataset.i; if (bitti) sec(i); else dok(i); })); };
       const dok = i => { if (konan[i] >= K[i][3]) { ctxBilgi('Bu kap doldu. Öbür kabı doldur.'); return false; } konan[i]++; tone(420 + konan[i] * 40, .16, 'sine', .1); ciz();
-        if (konan.every((n, j) => n === K[j][3])) { bitti = true; $('lmB').innerHTML = `<g class="lmEsit" style="cursor:pointer" transform="translate(500 330)"><rect x="-62" y="-32" width="124" height="64" rx="32" fill="#7048e8" stroke="#fff" stroke-width="4"/>${yz('Eşit', 0, 11, 30, '#fff')}</g>`; $('lmB').firstChild.addEventListener('click', () => { if (!KILIT) sec(2); }); zaman(() => setInstr('İki kap da doldu. Hangi kap daha çok limonata aldı? O kaba dokun. Eşitse Eşit yazısına dokun.'), 300); } return false; };
+        if (konan.every((n, j) => n === K[j][3])) { bitti = true; $('lmB').innerHTML = `<g class="lmEsit" style="cursor:pointer" transform="translate(500 330)"><rect x="-62" y="-32" width="124" height="64" rx="32" fill="#7048e8" stroke="#fff" stroke-width="4"/>${yz('Eşit', 0, 11, 30, '#fff')}</g>`; $('lmB').firstChild.addEventListener('click', () => { if (!KILIT) sec(2); }); zaman(() => setInstr('Hangi kap daha çok limonata aldı, yoksa eşit mi?|O kaba ya da Eşit yazısına dokun.'), 300); } return false; };
       const ctxBilgi = t => { speak(t); const f = $('bildirim'); f.innerHTML = kes(t); f.className = 'kotu'; clearTimeout(FB.t); FB.t = setTimeout(() => { f.className = ''; }, 2200); };
       const sec = i => { const [a, b] = [K[0][3], K[1][3]], d = a === b ? 2 : a > b ? 0 : 1; if (i !== d) { ctx.yanlis('Kabın boyuna aldanma. Altındaki bardakları say.'); return; }
         ctx.dogru(d === 2 ? 'Evet! İkisi de aynı miktarda aldı.' : `Evet! ${BUYUK(K[d][0])} daha çok aldı.`, `<b>${a} bardak ${a > b ? '&gt;' : a < b ? '&lt;' : '='} ${b} bardak</b><small>Uzun kap her zaman daha çok almaz. Ölçünce anlarız.</small>`, 3200, 'sag'); };
       ciz(); const bul = (x, y) => kx.findIndex((c, i) => Math.abs(x - c) < K[i][1] / 2 + 60 && y > 150 && y < TY + 40);
       const kat = S(sv, '<g></g>'), bar = [{ x: 990, y: 420, svg: `<circle r="62" fill="#fff" opacity=".7"/>${im2(R('bardak'), 0, 0, 104)}` }];
       tasima(kat, bar, bul, (i, h) => { if (!bitti) dok(h); return false; });
-      setInstr(k === 0 ? 'Sence hangi kap daha çok limonata alır? Önce tahmin et. Sonra bardağı kaplara sürükle ya da kaba dokun. Her dokunuşta bir bardak dökülür. İkisini de doldur.' : 'Tahmin et, sonra iki kabı da bardakla doldur.');
+      setInstr(k === 0 ? 'Hangi kap daha çok limonata alır? Tahmin et, sonra ikisini de doldur.|Bardağı kaplara sürükle ya da kaba dokun. Her dokunuşta bir bardak dökülür.' : 'Tahmin et, sonra iki kabı da bardakla doldur.');
       if (window.__TEST) window.__coz = () => { [0, 1].forEach(i => { while (konan[i] < K[i][3]) dok(i); }); setInstr('…'); sec(K[0][3] === K[1][3] ? 2 : K[0][3] > K[1][3] ? 0 : 1); };
       return;
     }
@@ -113,12 +113,12 @@ YER.limonata = {
         rakamKur([{ t: h, ok: true }, { t: '0' }], () => ctx.dogru(`Evet! ${BUYUK(sayiSoz(M))} kilogram.`, `${[...konan].sort((a, b) => b - a).join(' + ')} = <b>${M} kg</b>`, 2800, 'sag'), () => ctx.yanlis('Kefedeki ağırlıkların üstünde yazan sayıları topla. En büyükten başla.')); };
       ciz(); const kat = $('tzA'), koy = w => { if (tam) return; if (konan.length >= 8) { ctx.yanlis('Kefede çok ağırlık var. Küçüklerin yerine büyük ağırlık koy.'); return; } konan.push(w); sPop(); ciz(); const t = konan.reduce((a, b) => a + b, 0); if (t > M) { speak('Ağırlıklar fazla geldi. Birini geri al.'); } };
       const Gk = tasima(kat, AG.map((w, i) => ({ x: 300 + i * 160, y: 655, svg: agirlik(w, 1) })), (x, y) => icinde(x, y, [560, 180, 940, 580]) ? 0 : -1, i => { koy(AG[i]); return false; }, true);
-      setInstr(k === 0 ? 'Yük bir kefede. Öbür kefeye ağırlıkları sürükle, terazi dengede dursun. Fazla gelirse kefedeki ağırlığa dokun, geri alınır.' : 'Ağırlıkları kefeye koy, dengeyi bul.');
+      setInstr(k === 0 ? 'Boş kefeye ağırlıkları sürükle, teraziyi dengele.|Fazla gelirse kefedeki ağırlığa dokun, geri alınır.' : 'Ağırlıkları kefeye koy, dengeyi bul.');
       if (window.__TEST) window.__coz = () => { let t = M; [10, 5, 2, 1].forEach(w => { while (t >= w) { koy(w); t -= w; } }); setInstr('…'); $('eylem').querySelector('.sec3[data-i="0"]').click(); };
       return;
     }
     const L = (AKTIF.br = AKTIF.br || shuffle(BIRIM)).slice(k * 5, k * 5 + 5);
-    setInstr(k === 0 ? 'Neyi hangi birimle ölçeriz? Kartları doğru birimin kutusuna sürükle. Kısa uzunluklar için santimetre, büyük uzunluklar için metre, ağırlık için kilogram kullanırız.' : 'Kartları doğru ölçü birimine sürükle.');
+    setInstr(k === 0 ? 'Neyi hangi birimle ölçeriz? Kartları doğru kutuya sürükle.|Kısa uzunluklar için santimetre, büyük uzunluklar için metre, ağırlık için kilogram kullanırız.' : 'Kartları doğru ölçü birimine sürükle.');
     kutulara({ arka: arka + pano2(170, 105, 860, 400, .75), kar: teyze, kartlar: L.map(([t, b, r]) => ({ t, k: b, r: R(r) })), kutular: [{ id: 'cm', ad: 'santimetre (cm)', renk: '#1971c2' }, { id: 'm', ad: 'metre (m)', renk: '#2f9e44' }, { id: 'kg', ad: 'kilogram (kg)', renk: '#e8590c' }], w: 240, h: 158,
       ipucu: (c, b) => c.k === 'kg' ? 'Burada uzunluk değil, ağırlık soruluyor.' : b === 'kg' ? 'Burada ağırlık değil, uzunluk soruluyor.' : c.k === 'm' ? 'Bu çok uzun. Cetvel yetmez, metre gerekir.' : 'Bu elimize sığacak kadar kısa. Cetvelle ölçeriz.', son: '<b>Ölçü birimleri</b><small>Kısa uzunluk: cm. Büyük uzunluk: m. Ağırlık: kg.</small>' }, ctx);
   },
@@ -151,7 +151,7 @@ YER.kurye = {
         ctx.dogru(`Evet! Ördek buraya vardı: ${B[0][0]}.`, `<b>${BUYUK(B[0][0])}</b><small>${ad.map(([y, m]) => `${m} kare ${KY[y][3]}`).join(', ')}</small>`, 1000 + P.length * 330, 'sag'); yuru(s, P, kat, true); return true; };
       function yuru(b, P, kat){ let i = 0, [c, r] = b; const iz = []; const ad_ = () => { if (i >= P.length) { yildizPatla(kx(c), ky(r)); return; } const [c1, r1] = P[i], x0 = kx(c), y0 = ky(r); tween(250, t => { kat.innerHTML = iz.map(q => `<circle cx="${kx(q[0])}" cy="${ky(q[1])}" r="10" fill="#1971c2" opacity=".6"/>`).join('') + ordek(x0 + (kx(c1) - x0) * t, y0 + (ky(r1) - y0) * t - Math.sin(t * Math.PI) * 12); }, () => { iz.push([c, r]); c = c1; r = r1; i++; sTik(); zaman(ad_, 50); }); }; ad_(); }
       tasima(kat, [{ x: kx(s[0]), y: ky(s[1]), svg: `<circle r="42" fill="#ffd43b" opacity=".55"/>${ordek(0, 0)}` }], (x, y) => { const c = Math.floor((x - X0) / C), r = Math.floor((y - Y0) / C); return c < 0 || r < 0 || c >= U || r >= V ? -1 : r * U + c; }, (i, h) => { gor([h % U, Math.floor(h / U)]); return false; });
-      setInstr(k === 0 ? 'Kurye Ördek tarife göre gidecek. Kareleri say, Ördeği vardığı binaya sürükle.' : 'Tarifi izle. Ördeği vardığı binaya sürükle.');
+      setInstr(k === 0 ? 'Tarifi izle. Ördeği vardığı binaya sürükle.|Kareleri sayarak git.' : 'Tarifi izle. Ördeği vardığı binaya sürükle.');
       if (window.__TEST) window.__coz = () => gor(hed);
       return;
     }
@@ -176,7 +176,7 @@ YER.kurye = {
         if (n[0] < 0 || n[1] < 0 || n[0] >= U || n[1] >= V || E.has(String(n))) { ciz(i); return son('Yol kapalı! Kırmızı karta bak, onu değiştir.'); }
         tween(280, t => { kat.innerHTML = ordek(x0 + a * C * t, y0 + b * C * t - Math.sin(t * Math.PI) * 12); }, () => { [c, r] = n; i++; sTik(); zaman(adim, 60); }); }; adim(); };
     eylem('<button class="cta" id="kuGo">Yürü</button><button class="cta alt" id="kuSil">Hepsini sil</button>'); $('kuGo').onclick = yurut; $('kuSil').onclick = () => { if (KILIT || mesgul) return; dizi.length = 0; sTik(); ciz(); };
-    setInstr(k === 0 ? (lvl === 1 ? 'Paketi binaya götürelim. Turuncu ok kartlarına dokun, kartlar sıraya dizilsin. Sonra Yürü düğmesine bas. Ağaçlardan ve gölden geçilmez.' : `Bu kez yalnız ${N} kartın var. En kısa yolu bul.`) : lvl === 1 ? 'Yolu ok kartlarıyla kur.' : `En kısa yolu bul. ${N} kartın var.`);
+    setInstr(k === 0 ? (lvl === 1 ? 'Turuncu ok kartlarıyla yolu kur, sonra Yürü düğmesine bas.|Ağaçlardan ve gölden geçilmez.' : `Bu kez yalnız ${N} kartın var. En kısa yolu bul.`) : lvl === 1 ? 'Yolu ok kartlarıyla kur.' : `En kısa yolu bul. ${N} kartın var.`);
     if (window.__TEST) window.__coz = () => { const D = {}, q = [[...s]]; D[s] = []; while (q.length) { const p = q.shift(); if (String(p) === String(h)) break; Object.entries(KY).forEach(([y, [a, b]]) => { const n = [p[0] + a, p[1] + b]; if (n[0] >= 0 && n[1] >= 0 && n[0] < U && n[1] < V && !E.has(String(n)) && !D[n]) { D[n] = [...D[p], y]; q.push(n); } }); } dizi.length = 0; dizi.push(...D[h]); ciz(); yurut(); };
   },
 };
@@ -203,7 +203,7 @@ YER.dondurma = {
       const soru = k === 1 ? 'az' : 'cok', dg = say.indexOf(soru === 'cok' ? Math.max(...say) : Math.min(...say));
       const sec = i => { if (i !== dg) { ctx.yanlis('Sütunların boyunu karşılaştır.'); return; } ciz(i); ctx.dogru(`Evet! ${soru === 'cok' ? 'En çok' : 'En az'} ${T[i][0]} dondurma satıldı.`, `<b>${BUYUK(T[i][0])}: ${say[i]}</b><small>${T.map((t, j) => `${t[0]} ${say[j]}`).join(', ')}</small>`, 3000, 'sag'); };
       ciz(); const G = tasima($('dnK'), L.map((t, i) => ({ x: 150 + (i % 3) * 120, y: 222 + Math.floor(i / 3) * 124, svg: `<circle r="50" fill="transparent"/>${kulah(T[t][1], 1)}` })), (x, y) => icinde(x, y, [GX, GY - 40, GX + GW, GY + GH + 90]) ? Math.floor((x - GX) / sw) : -1, koy);
-      setInstr(k === 0 ? 'Bugün satılan dondurmalar solda. Her birini grafikte kendi sütununa sürükle. Alttan yukarıya dizilirler.' : 'Dondurmaları sütunlarına diz.');
+      setInstr(k === 0 ? 'Her dondurmayı grafikte kendi sütununa sürükle.|Alttan yukarıya dizilirler.' : 'Dondurmaları sütunlarına diz.');
       if (window.__TEST) window.__coz = () => { G.forEach((q, i) => { if (koy(i, L[i])) q.remove(); }); setInstr('…'); sec(dg); };
       return;
     }
@@ -232,7 +232,7 @@ YER.dondurma = {
       tasima($('orT'), [{ x: 965, y: 330, svg: `<circle r="58" fill="#fff" opacity=".8"/><circle r="34" fill="${c}" stroke="${renkKoyu(c)}" stroke-width="4"/><ellipse cx="-11" cy="-12" rx="9" ry="6" fill="#fff" opacity=".6"/>` }], (x, y) => icinde(x, y, [X(3) - 90, 110, X(3) + 90, 690]) ? 0 : -1, () => { ekle(); return false; }, true);
       const bak = () => { if (KILIT) return; if (n !== D[3]) { ctx.yanlis(n < D[3] ? 'Daha top gerekli. Külahlarda her adımda kaç top artıyor?' : 'Fazla oldu. Külahlarda her adımda kaç top artıyor?'); return; } ctx.dogru(`Harika! Her adımda ${sayiSoz(d)} top artıyor.`, `${D.slice(0, 3).join(', ')}, <b>${D[3]}</b><small>Kural: her adımda ${d} artar.</small>`, 3000, 'sag'); };
       eylem('<button class="cta" id="orBak">Tamam</button>'); $('orBak').onclick = bak;
-      setInstr(k === 0 ? 'Külahlardaki toplar bir kurala göre artıyor. Dördüncü külahta kaç top olmalı? Dondurma topunu külaha sürükle. Fazla olursa külaha dokun.' : 'Dördüncü külaha kaç top koymalısın?');
+      setInstr(k === 0 ? 'Toplar bir kurala göre artıyor. Dördüncü külaha kaç top koymalısın?|Topu külaha sürükle. Fazla olursa külaha dokun.' : 'Dördüncü külaha kaç top koymalısın?');
       if (window.__TEST) window.__coz = () => { n = D[3]; ciz(); bak(); };
       return;
     }
@@ -242,7 +242,7 @@ YER.dondurma = {
     const ciz = () => { $('orS').innerHTML = D.map((v, i) => { const b = bos.includes(i) && !dolu[i]; return `${i < 5 ? `<path d="M${X(i) + 62} ${Y - 40} h44 m-13 -11 l13 11 l-13 11" stroke="#c9b58c" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : ''}<g transform="translate(${X(i)} ${Y})"><path d="M-46 0 L46 0 L0 110 Z" fill="#e3b47c" stroke="#8a5a2b" stroke-width="4" stroke-linejoin="round"/><circle cy="-36" r="56" fill="${b ? '#fff' : TAT[i % 4 === 2 ? 0 : i % 4][1]}" stroke="${b ? '#f08c00' : '#8a5a2b'}" stroke-width="5" ${b ? 'stroke-dasharray="12 9"' : ''}/>${b ? yz('?', 0, -16, 52, '#f08c00') : `<circle cy="-36" r="38" fill="#fff" opacity=".85"/>${yz(v, 0, -18, 44)}`}</g>`; }).join(''); };
     ciz(); const koy = (i, h) => { if (kart_[i] !== D[h]) { ctx.yanlis(`Yan yana iki sayıya bak. ${kural > 0 ? 'Sayılar her adımda kaç artıyor?' : 'Sayılar her adımda kaç azalıyor?'}`); return false; } dolu[h] = true; sPop(); bildirimKapat(); ciz(); if (bos.every(b => dolu[b])) ctx.dogru(`Harika! Kural: her adımda ${sayiSoz(Math.abs(kural))} ${kural > 0 ? 'artıyor' : 'azalıyor'}.`, `<b>${D.join(', ')}</b><small>Her adımda ${Math.abs(kural)} ${kural > 0 ? 'artar' : 'azalır'}.</small>`, 3200, 'sag'); return true; };
     const G = tasima($('orT'), kart_.map((v, i) => ({ x: 600 + (i - (kart_.length - 1) / 2) * 150, y: 600, svg: `<rect x="-58" y="-46" width="116" height="100" rx="20" fill="#e64980" opacity=".4"/><rect x="-58" y="-52" width="116" height="100" rx="20" fill="#fff0f6" stroke="#e64980" stroke-width="4"/>${yz(v, 0, 16, 52)}` })), (x, y) => bos.findIndex(b => !dolu[b] && Math.abs(x - X(b)) < 80 && y > 190 && y < 480) < 0 ? -1 : bos.find(b => !dolu[b] && Math.abs(x - X(b)) < 80), koy);
-    setInstr(k === 2 ? 'Şimdi külahlarda sayılar var. Kuralı bul, soru işaretlerinin yerine doğru sayıyı sürükle.' : 'Kuralı bul, eksik sayıları yerine koy.');
+    setInstr(k === 2 ? 'Kuralı bul, eksik sayıları yerine koy.' : 'Kuralı bul, eksik sayıları yerine koy.');
     if (window.__TEST) window.__coz = () => bos.forEach(b => { const i = kart_.indexOf(D[b]); if (koy(i, b)) G[i].remove(); });
   },
 };

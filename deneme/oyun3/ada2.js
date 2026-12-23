@@ -34,7 +34,7 @@ YER.bahce = {
     } else if (lvl === 1) {
       const n = pick([2, 3, 4, 5, 6, 8]), kk = rint(1, n - 1), boy = new Set(shuffle([...Array(n).keys()]).slice(0, kk));
       ciz(Array(n).fill(1), boy);
-      setInstr(k === 0 ? 'Turtanın boyalı parçalarını hangi kesir gösterir? Pay boyalı parça sayısı, payda bütün parça sayısıdır.' : 'Boyalı parçaları gösteren kesir hangisi?');
+      setInstr(k === 0 ? 'Boyalı parçaları gösteren kesir hangisi?|Pay boyalı parça sayısı, payda bütün parça sayısıdır.' : 'Boyalı parçaları gösteren kesir hangisi?');
       const ad = [[n, kk], [n - kk, n], [kk, n + 1], [kk + 1, n]].filter(([a, b]) => !(a === kk && b === n) && a > 0 && a !== b).map(String);
       const l = [{ h: kzH(kk, n), t: `${kk}/${n}`, ok: true }, ...[...new Set(ad)].slice(0, 2).map(x => { const [a, b] = x.split(','); return { h: kzH(a, b), t: `${a}/${b}` }; })];
       secT(l, () => ctx.dogru(`Evet! ${n} eş parçanın ${kk} tanesi boyalı.`, `${kzH(kk, n)}<small>Pay: boyalı parça (${kk}) · Payda: bütün parça (${n})</small>`, 2600, 'sag'),
@@ -45,7 +45,7 @@ YER.bahce = {
       const yenile = () => { ciz(Array(n).fill(1), boy, true); sv.innerHTML += kzS(kk, n, 140, 260, 64);
         sv.querySelectorAll('.parca').forEach(p => p.addEventListener('click', () => { if (KILIT) return; const i = +p.dataset.i; if (boy.has(i)) boy.delete(i); else boy.add(i); sPop(); yenile(); })); };
       yenile();
-      setInstr(k === 0 ? `Turtanın ${n} eş parçasından ${kk} tanesini boya. Parçaya dokununca boyanır, bir daha dokununca silinir. Bitince Tamam düğmesine bas.` : 'Kesir kadar parçayı boya.');
+      setInstr(k === 0 ? `Turtanın ${n} eş parçasından ${kk} tanesini boya. Sonra Tamam düğmesine bas.|Parçaya dokununca boyanır, bir daha dokununca silinir.` : 'Kesir kadar parçayı boya.');
       eylem('<button class="cta" id="bGo">Tamam</button>');
       $('bGo').onclick = () => { if (KILIT) return; if (boy.size === kk) ctx.dogru(`Evet! ${n} parçanın ${kk} tanesi.`, `${kzH(kk, n)}<small>${kk} boyalı parça, ${n} eş parça</small>`, 2400, 'sag'); else ctx.yanlis(boy.size < kk ? `Kesrin payı ${kk}. ${kk - boy.size} parça daha boya.` : `Fazla boyadın. ${kk} parça boyamalısın.`); };
       if (window.__TEST) window.__coz = () => { boy.clear(); for (let i = 0; i < kk; i++) boy.add(i); $('bGo').click(); };
@@ -66,7 +66,7 @@ YER.kervan = {
     if (lvl === 0) {
       const n = rint(2, 5), kk = rint(2, 6), t = n * kk;
       sv.innerHTML = colArka() + Array.from({ length: n }, (_, i) => deve(kk, 150 + i * (820 / (n - 1 || 1)) * (n > 1 ? 1 : 0), 470)).join('') + fil;
-      setInstr(k === 0 ? `Kervanda ${n} deve var. Her devenin üstünde eşit sayıda sandık var. Kervanda toplam kaç sandık var?` : 'Kervanda toplam kaç sandık var?');
+      setInstr(k === 0 ? `Her devede eşit sayıda sandık var. Kervanda toplam kaç sandık var?` : 'Kervanda toplam kaç sandık var?');
       secT([t, t + kk, t - kk, n + kk].filter((v, i, a) => v > 0 && a.indexOf(v) === i).slice(0, 3).map((v, i) => ({ t: String(v), ok: i === 0 })),
         () => ctx.dogru(`Evet! ${t} sandık.`, `${n} deve × ${kk} sandık = <b>${t}</b><small>${Array(n).fill(kk).join(' + ')} = ${t}</small>`, 2600, 'sag'),
         o => ctx.yanlis(+o.t === n + kk ? 'Deve sayısıyla sandık sayısını topladın. Her devedeki sandıkları ekle.' : `Her devede ${kk} sandık var. Deve deve say.`));
@@ -76,7 +76,7 @@ YER.kervan = {
       const ciz = () => { sv.innerHTML = colArka() + Array.from({ length: n }, (_, i) => deve(yuk[i], 150 + i * (700 / (n - 1)), 500)).join('') +
         `<g transform="translate(1040 260)"><rect x="-120" y="-100" width="240" height="190" rx="14" fill="#fff8e1" stroke="#b07a3a" stroke-width="4"/>${Array.from({ length: kalan }, (_, i) => `<g transform="translate(${-90 + (i % 6) * 36} ${-70 + Math.floor(i / 6) * 32}) scale(.85)">${sandik()}</g>`).join('')}<text y="122" text-anchor="middle" class="ttkb" font-size="26">Kalan: ${kalan}</text></g>`; };
       ciz();
-      setInstr(k === 0 ? `${t} sandık ${n} deveye eşit yüklenecek. Herkese birer ver düğmesine bas; her deveye birer sandık gider. Sandıklar bitene kadar devam et.` : `${t} sandığı ${n} deveye eşit paylaştır.`);
+      setInstr(k === 0 ? `${t} sandığı ${n} deveye eşit paylaştır. Herkese birer ver düğmesine bas.|Sandıklar bitene kadar devam et.` : `${t} sandığı ${n} deveye eşit paylaştır.`);
       const sor = () => { setInstr('Sandıklar bitti. Her deve kaç sandık taşıyor?');
         secT([kk, kk + 1, kk - 1, t - n].filter((v, i, a) => v > 0 && a.indexOf(v) === i).slice(0, 3).map((v, i) => ({ t: String(v), ok: i === 0 })),
           () => ctx.dogru(`Evet! Her deve ${kk} sandık taşıyor.`, `${t} ÷ ${n} = <b>${kk}</b><small>${t} sandık ${n} deveye eşit paylaştırıldı.</small>`, 2600, 'sag'), () => ctx.yanlis('Bir devenin üstündeki sandıkları say.')); };
@@ -126,7 +126,7 @@ YER.kule = {
       const H = rint(1, 12) * 60 + rint(0, 11) * 5; let T = ((H + rint(2, 9) * 60 + rint(1, 11) * 5) % 720) || 720;
       const ciz = () => { sv.innerHTML = kuleArka() + `<g transform="translate(470 380)">${saatC(T, 210)}</g><g transform="translate(960 220)"><rect x="-130" y="-60" width="260" height="110" rx="16" fill="#1f2a24"/><text y="22" text-anchor="middle" font-size="64" fill="#69db7c" font-family="monospace">${dijital(H)}</text><text y="-72" text-anchor="middle" class="ttkb" font-size="26" fill="#fff">Gözlem saati</text></g>`; };
       ciz();
-      setInstr(k === 0 ? `Gözlem başlama saati ekranda yazıyor: ${dijital(H)}. Duvar saatini bu saate kur. Düğmelerle yelkovanı beşer dakika, akrebi birer saat ilerlet ya da geri al. Bitince Tamam düğmesine bas.` : `Saati ${dijital(H)} olarak kur.`);
+      setInstr(k === 0 ? `Saati düğmelerle ${dijital(H)} olarak kur, sonra Tamam düğmesine bas.|Yelkovan beşer dakika, akrep birer saat ilerler.` : `Saati ${dijital(H)} olarak kur.`);
       eylem('<button class="cta alt" id="sGeri1">− 1 saat</button><button class="cta alt" id="sGeri5">− 5 dk</button><button class="cta alt" id="sIleri5">+ 5 dk</button><button class="cta alt" id="sIleri1">+ 1 saat</button><button class="cta" id="sGo">Tamam</button>');
       const oy = dk => () => { if (KILIT) return; T = ((T + dk) % 720 + 720) % 720 || 720; sTik(); ciz(); };
       $('sGeri1').onclick = oy(-60); $('sGeri5').onclick = oy(-5); $('sIleri5').onclick = oy(5); $('sIleri1').onclick = oy(60);

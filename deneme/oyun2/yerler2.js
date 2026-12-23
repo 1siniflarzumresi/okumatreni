@@ -54,9 +54,9 @@ YER.pazar = {
       const adim = () => { if (i < sira.length) { const [v, j] = sira[i]; t += v; const [x, y] = slot(j); S(u, `<g><circle cx="${x + 44}" cy="${y - 24}" r="22" fill="#12b886"/><text x="${x + 44}" y="${y - 17}" text-anchor="middle" font-family="Andika" font-weight="700" font-size="${t > 99 ? 16 : 19}" fill="#fff">${t}</text></g>`); tone(500 + i * 50, .1); i++; zaman(adim, 420); }
         else { mesgul = false; sonra(t); } }; adim(); }
     ciz();
-    if (lvl === 0) setInstr(k === 0 ? `Bir kilo ${uad} ${fiyat} lira. Cüzdandan paraları ödeme tabağına koy. Tam ${fiyat} lira olsun. Sonra Öde düğmesine bas.` : `Bir kilo ${uad} ${fiyat} lira. Tam parayı öde.`);
-    else if (lvl === 1) setInstr(k === 0 ? `Bir kilo ${uad} ${fiyat} lira. Bu kez en az sayıda parayla öde. Büyük paraları kullan.` : `Bir kilo ${uad} ${fiyat} lira. En az sayıda parayla öde.`);
-    else setInstr(k === 0 ? `Şimdi satıcı sensin. Fındık ${fiyat} liralık ${uad} aldı, ${verilen} lira verdi. Para üstünü kasadan ver. ${fiyat} sayısından başlayıp ${verilen} sayısına kadar say.` : `Fındık ${fiyat} liralık ${uad} aldı, ${verilen} lira verdi. Para üstünü ver.`);
+    if (lvl === 0) setInstr(k === 0 ? `Bir kilo ${uad} ${fiyat} lira. Tam parayı tabağa koy ve öde.|Cüzdandan paraları ödeme tabağına koy. Sonra Öde düğmesine bas.` : `Bir kilo ${uad} ${fiyat} lira. Tam parayı öde.`);
+    else if (lvl === 1) setInstr(k === 0 ? `Bir kilo ${uad} ${fiyat} lira. Bu kez en az sayıda parayla öde.|Büyük paraları kullan.` : `Bir kilo ${uad} ${fiyat} lira. En az sayıda parayla öde.`);
+    else setInstr(k === 0 ? `Satıcı sensin. Fındık ${fiyat} liralık ${uad} aldı, ${verilen} lira verdi. Para üstünü ver.|${fiyat} sayısından başlayıp ${verilen} sayısına kadar say.` : `Fındık ${fiyat} liralık ${uad} aldı, ${verilen} lira verdi. Para üstünü ver.`);
     eylem(`<button class="cta alt" id="pBos">Tabağı boşalt</button><button class="cta" id="pGo">${lvl === 2 ? 'Para üstünü ver' : 'Öde'}</button>`);
     $('pBos').onclick = () => { if (KILIT || mesgul) return; tabak = []; ciz(); };
     $('pGo').onclick = () => { if (KILIT || mesgul) return; if (!tabak.length) { FB(lvl === 2 ? 'Para üstü tabağı boş.' : 'Tabak boş. Önce para koy.', false); return; }
@@ -93,7 +93,7 @@ YER.fidanlik = {
         sv.innerHTML = s;
         sv.querySelectorAll('.saksi').forEach(g => g.addEventListener('click', e => { if (KILIT || soruAcik) return; const i = +g.dataset.i; if (e.target.closest('.fi')) { sak[i]--; sTik(); ciz(); return; } if (sak[i] >= 6) { FB('Bu saksı doldu.', false); return; } sak[i]++; sPop(); ciz(); })); }
       ciz();
-      setInstr(k === 0 ? `${n} saksının her birine ${m} fidan dik. Saksıya dokununca bir fidan dikilir. Fidana dokunursan geri alınır. Bitince Diktim düğmesine bas.` : `${n} saksının her birine ${m} fidan dik.`);
+      setInstr(k === 0 ? `${n} saksının her birine ${m} fidan dik. Bitince Diktim düğmesine bas.|Saksıya dokununca bir fidan dikilir. Fidana dokunursan geri alınır.` : `${n} saksının her birine ${m} fidan dik.`);
       eylem('<button class="cta" id="fiGo">Diktim</button>');
       const soru = () => { soruAcik = true; setInstr('Toplam kaç fidan diktin?');
         eylem(shuffle([...new Set([N, N + m, Math.max(1, N - m), n + m])]).slice(0, 3).concat([]).map(v => `<button class="cta sec" data-v="${v}">${v}</button>`).join(''));
@@ -116,7 +116,7 @@ YER.fidanlik = {
         sv.innerHTML = s;
         sv.querySelectorAll('.sira').forEach(g => g.addEventListener('click', () => { if (KILIT) return; const i = +g.dataset.i; if (i < dik) { dik = i; sTik(); } else { dik++; sPop(); } ciz(); })); }
       ciz();
-      setInstr(k === 0 ? `Bahçıvan ${N} fidan dikecek. Her sıraya ${c} fidan dikiliyor. Bir sıraya dokununca o sıra dikilir. Ritmik sayarak ${N} fidan olunca Tamam'a bas.` : `${N} fidan dikilecek. Her sırada ${c} fidan var. Sıraları dik.`);
+      setInstr(k === 0 ? `${N} fidan dikilecek. Her sırada ${c} fidan var. Sıralara dokunarak dik.|Ritmik say. ${N} fidan olunca Tamam'a bas.` : `${N} fidan dikilecek. Her sırada ${c} fidan var. Sıraları dik.`);
       eylem('<button class="cta" id="fiGo">Tamam</button>');
       $('fiGo').onclick = () => { if (KILIT) return; const t = dik * c;
         if (t === N) { ciz(true); ctx.dogru(`Evet! ${r} sıra, ${sayiSoz(N)} fidan.`, `${Array.from({ length: r }, (_, i) => (i + 1) * c).join(', ')}<br>${Array(r).fill(c).join(' + ')} = <b>${N}</b><small>${r} sıra, her sırada ${c}: ${r} × ${c} = ${N}</small>`, 2600); }
@@ -184,7 +184,7 @@ YER.pastane = {
           if (pr.length === kisi && es) { sv.querySelectorAll('.dost').forEach(zipla); ctx.dogru(lvl === 0 ? 'İki eşit parça! Her biri yarım.' : 'Dört eşit parça! Her biri çeyrek.', lvl === 0 ? `1 bütün = <b>2 yarım</b><small>Bütünü 2 eşit parçaya böldük.</small>` : `1 bütün = <b>4 çeyrek</b><small>2 çeyrek = 1 yarım</small>`); }
           else { const m = pr.length !== kisi ? `${pr.length} parça oldu. ${kisi} arkadaş var.` : 'Parçalar eşit değil. Biri büyük, biri küçük kaldı.'; sec = []; zaman(() => { ciz(); }, 1400); ctx.yanlis(m + (lvl === 1 ? ' Pastanın tam ortasından geçen iki çizgi seç.' : ' Pastanın tam ortasından geçen çizgiyi seç.')); } }); }
       ciz();
-      setInstr(lvl === 0 ? (k === 0 ? 'İki arkadaş pastayı eşit paylaşacak. Bıçak hangi çizgiden geçsin? Bir çizgiye dokun.' : 'Pastayı iki arkadaşa eşit böl. Bir çizgi seç.') : (k === 0 ? 'Dört arkadaş pastayı eşit paylaşacak. İki kesim çizgisi seç.' : 'Pastayı dört arkadaşa eşit böl. İki çizgi seç.'));
+      setInstr(lvl === 0 ? (k === 0 ? 'İki arkadaş pastayı eşit paylaşacak. Bıçak hangi çizgiden geçsin?' : 'Pastayı iki arkadaşa eşit böl. Bir çizgi seç.') : (k === 0 ? 'Dört arkadaş pastayı eşit paylaşacak. İki kesim çizgisi seç.' : 'Pastayı dört arkadaşa eşit böl. İki çizgi seç.'));
       if (window.__TEST) window.__coz = () => { sec = secenek.map((c, i) => c.ok ? i : -1).filter(i => i >= 0); if (lvl === 0) kes(); else zaman(kes, 10); };
     } else {
       const tur = ['yarım', 'çeyrek', 'bütün', 'yarım', 'çeyrek', 'yarım'][k], R0 = 100;

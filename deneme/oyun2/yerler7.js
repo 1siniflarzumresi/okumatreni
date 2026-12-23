@@ -35,7 +35,7 @@ YER.hikaye = {
       const ciz = () => { $('hkK').innerHTML = D.filter(q => kon[q[0]]).map(([ad, z]) => im2(R(ad), HB[z][0], HB[z][1], z === 'agacAlt' ? 120 : 100)).join(''); };
       const koy = (i, h) => { const ad = L[i], q = D.find(q => q[0] === ad), z = Z[h]; if (!q) { ctx.yanlis('Metinde bu yok. Cümleleri bir daha oku.'); return false; } if (q[1] !== z) { ctx.yanlis('Bu, metinde var. Ama nerede olduğunu bir daha oku.'); return false; } kon[ad] = 1; sPop(); bildirimKapat(); ciz(); if (Object.keys(kon).length === D.length) { yildizPatla(860, 400); ctx.dogru('Harika! Sahne metindeki gibi oldu.', '', 2600); } return true; };
       const G = tasima($('hkL'), L.map((ad, i) => ({ x: 92 + i * 97, y: 626, svg: `<rect x="-45" y="-62" width="90" height="124" rx="18" fill="#fff" stroke="#7048e8" stroke-width="3"/>${im2(R(ad), 0, 0, 80)}` })), (x, y) => { const a = Z.map((z, i) => [Math.hypot(x - HB[z][0], y - HB[z][1]), i]).sort((p, q) => p[0] - q[0])[0]; return x > 560 && a[0] < 115 ? a[1] : -1; }, koy);
-      setInstr(k === 0 ? 'Önce metni kendin oku. Sonra metinde geçenleri resimdeki yerlerine sürükle. Metinde olmayanlara dokunma.' : 'Metni oku, sahneyi kur.'); eylem('<button class="cta alt" id="hkOku">Birlikte okuyalım</button>'); $('hkOku').onclick = () => speak(metin);
+      setInstr(k === 0 ? 'Metni oku. Metinde geçenleri resimdeki yerlerine sürükle.|Metinde olmayanlara dokunma.' : 'Metni oku, sahneyi kur.'); eylem('<button class="cta alt" id="hkOku">Birlikte okuyalım</button>'); $('hkOku').onclick = () => speak(metin);
       if (window.__TEST) window.__coz = () => G.forEach((g, i) => { const q = D.find(q => q[0] === L[i]); if (q && koy(i, Z.indexOf(q[1]))) g.remove(); });
       return;
     }
@@ -55,7 +55,7 @@ YER.hikaye = {
     const T = shuffle(B); sv.innerHTML = gece + pano2(60, 110, 480, 600, .9) + `<image href="oyun2/k/kitap.webp" x="620" y="110" width="560" height="600" preserveAspectRatio="none"/><rect x="705" y="210" width="370" height="130" rx="16" fill="#fff7e0" stroke="#8a6a3a" stroke-width="4" stroke-dasharray="14 9"/><g id="bsB">${yz('Başlık?', 890, 288, 38, '#8a6a3a')}</g>${kis('oyun4/k/baykus-kutuphaneci.webp', 890, 640, 230)}<g id="bsT"></g>`;
     const koy = i => { if (T[i] !== B[0]) { ctx.yanlis(ip); return false; } $('bsB').innerHTML = yz(T[i], 890, 290, _olcT(T[i], 46, 340), '#5f3dc4'); yildizPatla(890, 280); kartKapat(); ctx.dogru(`Evet! En uygun başlık: ${T[i]}.`, '', 2800); return true; };
     const G = tasima($('bsT'), T.map((t, i) => ({ x: 300, y: 230 + i * 180, svg: `<rect x="-200" y="-54" width="400" height="118" rx="24" fill="#7048e8" opacity=".35"/><rect x="-200" y="-60" width="400" height="118" rx="24" fill="#fff" stroke="#7048e8" stroke-width="4"/>${yz(t, 0, 12, _olcT(t, 36, 370))}` })), (x, y) => icinde(x, y, [620, 110, 1180, 710]) ? 0 : -1, koy);
-    setInstr('Az önce okuduğun hikâyeye bir başlık bulalım. En uygun başlığı kitabın kapağına sürükle.'); metneBak();
+    setInstr('Hikâyeye en uygun başlığı kitabın kapağına sürükle.'); metneBak();
     if (window.__TEST) window.__coz = () => { const i = T.indexOf(B[0]); if (koy(i)) G[i].remove(); };
   },
 };

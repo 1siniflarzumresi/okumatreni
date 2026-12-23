@@ -75,9 +75,9 @@ YER.firin = {
         else { mesgul = false; sonra(top); } };
       adim(); }
     ciz();
-    if (lvl === 0) setInstr(k === 0 ? `${musteri} ${hedef} simit istiyor. Dolu sırıkları ve tek simitleri teslim kasasına taşı. Hazır olunca Gönder'e bas.` : `${musteri} ${hedef} simit istiyor.`);
-    else if (lvl === 2) setInstr(k === 0 ? `${musteri} ${hedef} simit istiyor. Tepside az simit var. Gerekirse kırmızı düğüme dokunup bir sırığı çöz.` : `${musteri} ${hedef} simit istiyor.`);
-    else setInstr(k === 0 ? 'Kasada kaç simit var? Sırıkları ve tek simitleri say. Etikete onlar ve birler basamağını yaz.' : (kt >= 10 ? 'Kasada çok tek simit var. Onlarını sırığa dizebilirsin. Etiketi yaz.' : 'Kasadaki simitleri say ve etiketi yaz.'));
+    if (lvl === 0) setInstr(k === 0 ? `${musteri} ${hedef} simit istiyor. Sırıkları ve tek simitleri kasaya taşı, sonra Gönder'e bas.` : `${musteri} ${hedef} simit istiyor.`);
+    else if (lvl === 2) setInstr(k === 0 ? `${musteri} ${hedef} simit istiyor. Gerekirse kırmızı düğüme dokun, bir sırığı çöz.|Tepside az tek simit var.` : `${musteri} ${hedef} simit istiyor.`);
+    else setInstr(k === 0 ? 'Kasada kaç simit var? Etikete onlar ve birler basamağını yaz.|Sırıkları ve tek simitleri say.' : (kt >= 10 ? 'Kasada çok tek simit var. Onlarını sırığa dizebilirsin. Etiketi yaz.' : 'Kasadaki simitleri say ve etiketi yaz.'));
     eylem(lvl === 1 ? '<button class="cta" id="fGo">Etiketi yapıştır</button>' : '<button class="cta alt" id="fBos">Kasayı boşalt</button><button class="cta" id="fGo">Gönder 🚲</button>');
     if ($('fBos')) $('fBos').onclick = () => { if (KILIT || mesgul) return; raf += kp; tepsi += kt; kp = 0; kt = 0; ciz(); };
     $('fGo').onclick = () => { if (KILIT || mesgul) return;
@@ -144,7 +144,7 @@ YER.teleferik = {
         if (kuyruk.length) { ciz(); const g2 = $('tKabin'); tween(700, t => g2.setAttribute('transform', `translate(${1300 - 460 * ease(t)} 385)`)); }
         else soru(); }); }
     function soru(){ soruAcik = true; ciz(); const top = ust0 + a + b;
-      setInstr(lvl === 1 ? `Bütün yolcular tepeye çıktı. Tepede önceden ${ust0} yolcu vardı. Şimdi kaç yolcu var?` : 'Bütün yolcular tepeye çıktı. Tepeye kaç yolcu çıktı?');
+      setInstr(lvl === 1 ? `Tepede önceden ${ust0} yolcu vardı. Şimdi kaç yolcu var?` : 'Bütün yolcular tepeye çıktı. Tepeye kaç yolcu çıktı?');
       const se = shuffle([...new Set([top, top + 1, top - 1, top + 10, top - 10].filter(x => x > 0))]).slice(0, 3); if (!se.includes(top)) se[0] = top;
       eylem(shuffle(se).map(v => `<button class="cta sec" data-v="${v}">${v}</button>`).join(''));
       $('eylem').querySelectorAll('.sec').forEach(bt => bt.onclick = () => { if (KILIT) return;
@@ -162,9 +162,9 @@ YER.teleferik = {
         if (+bt.dataset.v === top) ctx.dogru(`Evet! ${sayiSoz(top)} yolcu kaldı.`, `${10 + r} − ${c} = ${10 + r} − ${r} − ${c - r} = 10 − ${c - r} = <b>${top}</b><small>Önce mavi kabini boşalttık, sonra kırmızı kabinden aldık.</small>`);
         else { bt.disabled = true; ctx.yanlis('Kabinlerdeki yolcuları say.'); } }); }
     ciz();
-    if (lvl === 0) setInstr(`Kabinde ${a} yolcu var. Durakta ${b} yolcu bekliyor. Teleferik dolunca kalkar. Yolcuları kabine bindir.`);
-    else if (lvl === 1) setInstr(`Tepede ${ust0} yolcu var. Kabinde ${a} yolcu, durakta ${b} yolcu var. Yolcuları bindir.`);
-    else setInstr(`İki kabin indi: kırmızı kabinde 10, mavi kabinde ${r} yolcu var. ${c} yolcu kafeteryaya gidecek. Gidecek yolculara dokun.`);
+    if (lvl === 0) setInstr(`Kabinde ${a}, durakta ${b} yolcu var. Yolcuları kabine bindir.|Teleferik dolunca kalkar.`);
+    else if (lvl === 1) setInstr(`Tepede ${ust0}, kabinde ${a}, durakta ${b} yolcu var. Yolcuları bindir.`);
+    else setInstr(`${c} yolcu kafeteryaya gidecek. Gidecek yolculara dokun.|Kırmızı kabinde 10, mavi kabinde ${r} yolcu var.`);
     if (window.__TEST) window.__coz = () => { const cevap = () => { const top = lvl < 2 ? ust0 + a + b : 10 + r - c; const bt = $('eylem').querySelector(`[data-v="${top}"]`); if (bt) bt.click(); };
       if (lvl < 2) { const adim = () => { if (soruAcik) return cevap(); if (!mesgul && kuyruk.length) bin(0); zaman(adim, 60); }; adim(); }
       else { for (let i = 0; i < r && gitti < c; i++) in_('B', i); for (let i = 0; gitti < c; i++) if (A[i]) in_('A', i); cevap(); } };
@@ -212,7 +212,7 @@ YER.saat = {
     kad.addEventListener('pointermove', e => { if (!suruyor) return; const a = aci(nokta(e)); let d = a - a0; if (d > 180) d -= 360; if (d < -180) d += 360; a0 = a; const eski = Math.floor(T / 5); T = (T + d / 6 + 720) % 720; if (Math.floor(T / 5) !== eski) sTik(); cizIbre(); });
     const birak = () => { if (!suruyor) return; suruyor = false; T = (Math.round(T / 5) * 5) % 720; cizIbre(); };
     kad.addEventListener('pointerup', birak); kad.addEventListener('pointercancel', birak);
-    setInstr(k === 0 ? `${cumle} Mavi uzun yelkovanı parmağınla çevir. Kırmızı kısa akrep de onunla döner. Hazır olunca çanı çal.` : cumle);
+    setInstr(k === 0 && lvl === 0 ? `${cumle} Mavi yelkovanı çevir, sonra çanı çal.|Kırmızı kısa akrep de onunla döner.` : `${cumle}|Mavi uzun yelkovanı parmağınla çevir. Hazır olunca çanı çal.`);
     let hataSay = 0;
     eylem('<button class="cta" id="sCan">Çanı çal 🔔</button>');
     $('sCan').onclick = () => { if (KILIT) return; const t = Math.round(T) % 720;
@@ -277,16 +277,16 @@ YER.postane = {
     function kontrol(){ const ok = dogruSira.includes(dizi.map(j => KUCUK(pullar[j].o)).join(' '));
       if (!ok) { mood = 'uzgun'; ciz(); sBad(); speak(cumleMetni()); afterSay(() => ctx.yanlis('Bu cümle anlamlı mı? Kartın resmine bak. Yanlış yerdeki sözcüğe dokunup geri al.'), 200); return; }
       mood = 'mutlu'; adim = 'buyuk';
-      if (C.w.some((_, i) => gerek[i] && pullar[dizi[i]].w !== (i === 0 ? BUYUK(C.w[i]) : C.w[i]))) { ciz(); setInstr(lvl === 2 ? 'Sözcükler doğru sırada. Şimdi büyük harfle başlaması gereken sözcüklere dokun.' : 'Sözcükler doğru sırada. Cümlenin ilk harfi nasıl yazılır? İlk sözcüğe dokun.'); }
+      if (C.w.some((_, i) => gerek[i] && pullar[dizi[i]].w !== (i === 0 ? BUYUK(C.w[i]) : C.w[i]))) { ciz(); setInstr(lvl === 2 ? 'Şimdi büyük harfle başlaması gereken sözcüklere dokun.' : 'Cümlenin ilk harfi nasıl yazılır? İlk sözcüğe dokun.'); }
       else { gerek.forEach((g, i) => g && buyuk.add(i)); adim = 'isaret'; ciz(); isaretSor(); } }
-    function isaretSor(){ setInstr(lvl === 1 ? 'Kartın üstündeki cümleye bak. Bu cümle soru mu soruyor, sevinç ya da korku mu anlatıyor, yoksa bilgi mi veriyor? Doğru mührü bas.' : 'Cümlenin sonuna hangi işaret gelir? Doğru mührü bas.');
+    function isaretSor(){ setInstr(lvl === 1 ? 'Cümleyi oku. Sonuna hangi işaret gelir? Doğru mührü bas.|Cümle soru mu soruyor, sevinç ya da korku mu anlatıyor, yoksa bilgi mi veriyor?' : 'Cümlenin sonuna hangi işaret gelir? Doğru mührü bas.');
       eylem(Object.entries(ISARET).map(([m, a]) => `<button class="cta muhur-b" data-m="${m}"><b>${m}</b> ${a}</button>`).join(''));
       $('eylem').querySelectorAll('.muhur-b').forEach(b => b.onclick = () => { if (KILIT || adim !== 'isaret') return; const m = b.dataset.m; isaret = m; adim = 'bekle'; ciz(); speak(cumleMetni());
         if (m === C.s) { KILIT = true; afterSay(() => { const g = $('guv'); if (g) { konum(g, 1090, 545); git(g, 1500, 300, 900); }
             ctx.dogru(null, `${esc(cumleMetni())}<small>${C.s === '.' ? 'Bilgi veren cümlenin sonuna nokta konur.' : C.s === '?' ? 'Soru soran cümlenin sonuna soru işareti konur.' : 'Sevinç, korku, şaşkınlık anlatan cümlenin sonuna ünlem konur.'}</small>`, 2400); }, 300); }
         else afterSay(() => { isaret = null; adim = 'isaret'; mood = 'uzgun'; ciz(); ctx.yanlis(C.s === '?' ? 'Bu cümle bir şey soruyor. Soru soran cümlenin sonuna ne konur?' : C.s === '!' ? 'Bu cümlede güçlü bir duygu var. Sevinç ya da korku anlatan cümlenin sonuna ne konur?' : 'Bu cümle bir bilgi veriyor. Bilgi veren cümlenin sonuna ne konur?'); }, 300); }); }
     ciz();
-    setInstr(k === 0 ? 'Sözcük pullarına doğru sırayla dokun ya da onları kartpostala sürükle. Kartın resmine bak, anlamlı bir cümle kur.' : 'Sözcük pullarıyla resme uygun cümleyi kur.');
+    setInstr(k === 0 ? 'Resme bak. Sözcük pullarına sırayla dokun, cümle kur.|Pulları kartpostala da sürükleyebilirsin.' : 'Sözcük pullarıyla resme uygun cümleyi kur.');
     if (window.__TEST) window.__coz = () => { dizi = []; pullar.forEach(p => p.k = false); C.w.forEach(w => { const j = pullar.findIndex(p => !p.k && p.o === w); pullar[j].k = true; dizi.push(j); }); kontrol(); if (adim === 'buyuk') { gerek.forEach((g, i) => g && buyuk.add(i)); adim = 'isaret'; ciz(); isaretSor(); } zaman(() => $('eylem').querySelector(`[data-m="${C.s}"]`).click(), 50); };
   },
 };
@@ -339,7 +339,7 @@ YER.kutuphane = {
         const i = yanlis.indexOf(true); const a = liste[raf[i]][1], b = sira[i][1];
         ctx.yanlis(a[0] === b[0] ? `${a} ile ${b} aynı harfle başlıyor. İkinci harflerine bak.` : 'Sallanan kitapların yeri yanlış. Alfabe şeridine bak: hangi harf önce geliyor?'); }
       ciz();
-      setInstr(lvl === 0 ? (k === 0 ? 'Kitapları arabadan rafa taşı. Alfabede önce gelen harfle başlayan kitap başa gelir. Kitabı tutunca harfi şeritte yanar.' : 'Kitapları alfabetik sırayla rafa diz.') : (k === 0 ? 'Bu kitapların ilk harfleri aynı. İlk harfler aynıysa ikinci harfe bakarız. Kitapları sıraya diz.' : k >= 2 ? 'Kitapları alfabetik sırayla rafa diz. Biri farklı harfle başlıyor.' : 'Kitapları alfabetik sırayla rafa diz.'));
+      setInstr(lvl === 0 ? (k === 0 ? 'Kitapları alfabetik sırayla rafa diz.|Alfabede önce gelen harfle başlayan kitap başa gelir. Kitabı tutunca harfi şeritte yanar.' : 'Kitapları alfabetik sırayla rafa diz.') : (k === 0 ? 'İlk harfler aynı, ikinci harfe bak. Kitapları sıraya diz.' : k >= 2 ? 'Kitapları alfabetik sırayla rafa diz. Biri farklı harfle başlıyor.' : 'Kitapları alfabetik sırayla rafa diz.'));
       if (window.__TEST) window.__coz = () => { sira.forEach((x, i) => { const j = liste.indexOf(x); yerlestir(j, i); }); kontrol(); };
     } else {
       // Sözlük avı: kılavuz sözcükler arasındaki sözcüğü bul
@@ -364,7 +364,7 @@ YER.kutuphane = {
       const sec = w => { if (KILIT) return; if (w === dogru) { mood = 'mutlu'; bulundu = w; ciz(); ctx.dogru(`Evet! ${w} bu sayfada.`, `${g1} · <b>${w}</b> · ${g2}<small>Sayfanın başındaki ve sonundaki kılavuz sözcüklere baktık.</small>`); }
         else { mood = 'uzgun'; ciz(); ctx.yanlis(alfKarsi(w, g1) < 0 ? `${w} sözcüğü ${g1} sözcüğünden önce gelir. Bu sayfada değil.` : `${w} sözcüğü ${g2} sözcüğünden sonra gelir. Bu sayfada değil.`); } };
       ciz();
-      setInstr(k === 0 ? `Sözlükte her sayfanın başında ve sonunda kılavuz sözcük yazar. Bu sayfa ${g1} ile başlıyor, ${g2} ile bitiyor. Hangi sözcük bu sayfadadır? Doğru kartı sayfaya taşı.` : `Sayfa ${g1} ile başlıyor, ${g2} ile bitiyor. Hangi sözcük bu sayfada?`);
+      setInstr(k === 0 ? `Sayfa ${g1} ile başlıyor, ${g2} ile bitiyor. Hangi sözcük bu sayfada?|Bunlar kılavuz sözcükler. Doğru kartı sayfaya taşı.` : `Sayfa ${g1} ile başlıyor, ${g2} ile bitiyor. Hangi sözcük bu sayfada?`);
       if (window.__TEST) window.__coz = () => sec(dogru);
     }
   },

@@ -63,7 +63,7 @@ function kanitOyun(ctx, k, veri, arka, kar){
   const ciz = () => { $('knM').innerHTML = P.map((p, i) => { const [x, r, w] = YR[i], y = Y0 + r * 70; return `<g class="knP" data-i="${i}" style="cursor:pointer"><rect x="${120 + x - 5}" y="${y - 45}" width="${w}" height="62" rx="12" fill="${bul[i] !== undefined ? RK[bul[i]] : 'transparent'}"/>${yz(p, 120 + x + 2, y, px, '#1f2a24', 'start')}</g>`; }).join(''); $('knM').querySelectorAll('.knP').forEach(g => g.addEventListener('click', () => sec(+g.dataset.i)));
     $('knS').innerHTML = S_.map(([q], i) => i > s ? '' : `<g transform="translate(70 ${520 + i * 74})"><rect width="880" height="62" rx="20" fill="${i < s ? RK[i] : '#fff'}" stroke="${i < s ? renkKoyu(RK[i]) : '#7048e8'}" stroke-width="4"/>${yz(q, 26, 41, 30, '#1f2a24', 'start')}${i < s ? yz('✓', 846, 43, 34, '#2f9e44') : ''}</g>`).join(''); };
   const sec = i => { if (KILIT || s >= S_.length) return; if (i !== S_[s][1]) { ctx.yanlis(S_[s][2]); return; } bul[i] = s; s++; sOk(); bildirimKapat(); ciz(); if (s >= S_.length) ctx.dogru('Harika! Bütün cevapları metinde buldun.', '', 2600); else { const q = S_[s][0]; zaman(() => setInstr(q), 500); } };
-  ciz(); setInstr((k === 0 ? 'Metni kendin oku. Sorunun cevabı metnin içinde. Cevabı bulunca o söze dokun. ' : 'Metni oku. ') + S_[0][0]);
+  ciz(); setInstr((k === 0 ? 'Metni oku, cevabı bulunca o söze dokun. ' : 'Metni oku. ') + S_[0][0]);
   if (window.__TEST) window.__coz = () => S_.forEach(q => sec(q[1]));
 }
 /* ---------- Örüntü / ritmik sayma: D sayıları, bos = boş yerlerin sırası; tas(i, v, bosMu) bir basamağın SVG'si ---------- */

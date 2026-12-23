@@ -76,8 +76,8 @@ YER.orman = {
       ciz();
       $('orC').querySelectorAll('.orKart').forEach(g => surukle(g, { basla: () => { }, hareket: (x, y) => { const h = hedef(x, y); if (h !== hl) { hl = h; ciz(); } },
         dokun: () => { secili = secili === g ? null : g; sTik(); isaret(); }, birak: (x, y) => { const n = hedef(x, y); hl = 0; ciz(); secili = null; isaret(); if (!n) return false; return koy(g, n); } }));
-      setInstr(lvl === 0 ? (k === 0 ? 'Tabloda yalnız mavi karedeki sayı görünüyor. Fındık palamuda giden sarı yoldan yürüyecek. Sayı kartlarını yoldaki karelere sürükle.' : 'Sarı yoldaki karelere doğru sayıları sürükle.')
-        : (k === 0 ? 'Rüzgâr haritayı yırttı. Elimizde yüzlük tablonun yalnız bu parçası kaldı. Mavi sayıya bak ve boş kareleri tamamla.' : 'Haritanın bu parçasını tamamla.'));
+      setInstr(lvl === 0 ? (k === 0 ? 'Fındık palamuda gidecek. Sayı kartlarını sarı karelere sürükle.|Yalnız mavi karedeki sayı görünüyor. Ona bakarak bul.' : 'Sarı yoldaki karelere doğru sayıları sürükle.')
+        : (k === 0 ? 'Rüzgâr tabloyu yırttı, bu parça kaldı. Boş kareleri tamamla.|Mavi sayıya bakarak bul.' : 'Haritanın bu parçasını tamamla.'));
       if (window.__TEST) window.__coz = () => { const f = () => { const n = N.find(n => !dolu.has(n)); if (!n) return; koy($('orC').querySelector(`.orKart[data-n="${n}"]`), n); f(); }; f(); };
       return;
     }
@@ -107,7 +107,7 @@ YER.orman = {
       const P = [[kx(a), ky(a)]]; let r = sat(a), c = sut(a); for (let i = 0; i < A; i++) { r += Math.sign(dr); P.push([kx(no(r, c)), ky(no(r, c))]); } for (let i = 0; i < B; i++) { c += Math.sign(dc); P.push([kx(no(r, c)), ky(no(r, c))]); } let i = 0;
       const adim = () => { if (i >= P.length - 1) { yildizPatla(...P[P.length - 1]); return; } const [x0, y0] = P[i], [x1, y1] = P[i + 1]; tween(280, t => { $('orF').innerHTML = findik(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t - Math.sin(Math.PI * t) * C * .5 + C * .48, C * 1.1); }, () => { i++; sTik(); zaman(adim, 80); }); }; adim(); }
     eylem('<button class="cta" id="orGo" disabled>Tamam</button>'); $('orGo').onclick = bak; yuva(); rakam();
-    setInstr(k === 0 ? 'Palamut uzaktaki sarı karede. Mavi sayıdan oraya nasıl gidersin? Palamudun numarasını rakamlarla kur, sonra Tamam düğmesine bas.' : k === 3 ? 'Şimdi tablo yok, yalnız oklar var. Mavi sayıdan başla, okları izle. Hangi sayıya gelirsin?' : tabloda ? 'Palamut hangi numaralı ağacın altında?' : 'Okları izle. Hangi sayıya gelirsin?');
+    setInstr(k === 0 ? 'Palamut hangi numaralı ağacın altında? Numarasını kur, sonra Tamam düğmesine bas.|Mavi sayıdan sarı kareye nasıl gidersin?' : k === 3 ? 'Tablo yok, oklar var. Mavi sayıdan başla. Hangi sayıya gelirsin?' : tabloda ? 'Palamut hangi numaralı ağacın altında?' : 'Okları izle. Hangi sayıya gelirsin?');
     if (window.__TEST) window.__coz = () => { dolu[0] = Math.floor(b / 10); dolu[1] = b % 10; yuva(); bak(); };
   },
 };

@@ -111,15 +111,17 @@ function sincap(){ return `<g class="karakter">${golge(0, 4, 50)}<image href="${
 
 /* ---------- uygulama: üst çubuk, yönerge, eylem çubuğu ---------- */
 const app = $('app');
-let INSTR = '', KILIT = false;
-function setInstr(t){ KILIT = false; INSTR = t; $('yonerge').innerHTML = kes(t); sayAfter(t); }
+let INSTR = '', KILIT = false, EK = '', YNL = 0, SONY = '';
+// "kısa yönerge|ayrıntı": yazılan ve söylenen kısa olandır; ayrıntı hoparlöre basınca ya da ikinci yanlışta söylenir.
+// Bir önceki turun aynısı olan uzunca yönerge yeniden okunmaz (yazısı durur).
+function setInstr(m){ const [t, ek = ''] = String(m).split('|'); KILIT = false; EK = ek; YNL = 0; INSTR = ek ? `${t} ${ek}` : t; $('yonerge').innerHTML = kes(t); if (t !== SONY || t.split(' ').length < 5) sayAfter(t); SONY = t; }
 $('dinle').onclick = () => speak(INSTR);
 const SESI = [`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>`, `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>`];
 $('sesac').onclick = () => { SES = !SES; $('sesac').innerHTML = SES ? SESI[0] : SESI[1]; if (!SES) try { speechSynthesis.cancel(); } catch(e){} };
 function eylem(html){ $('eylem').innerHTML = html || ''; }
 function ilerleme(n, k){ $('ilerleme').innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i < k ? 'd' : ''}"></i>`).join(''); }
 // Geri bildirim: doğruysa kilitlenir (çift dokunma turu atlatmaz)
-function FB(t, iyi){ if (iyi) { KILIT = true; sOk(); } else sBad(); speak(t); const f = $('bildirim'); f.innerHTML = kes(t); f.className = iyi ? 'iyi' : 'kotu'; clearTimeout(FB.t); FB.t = setTimeout(() => { f.className = ''; }, 2600); }
+function FB(t, iyi){ if (iyi) { KILIT = true; sOk(); } else sBad(); speak(t); if (!iyi && ++YNL === 2 && EK) sayAfter(EK); const f = $('bildirim'); f.innerHTML = kes(t); f.className = iyi ? 'iyi' : 'kotu'; clearTimeout(FB.t); FB.t = setTimeout(() => { f.className = ''; }, 2600); }
 function kart(html, yer){ const k = $('kart'); k.innerHTML = html.replace(/'/g, '<span class="kesme">\'</span>'); k.className = yer || ''; k.hidden = false; }
 function bildirimKapat(){ clearTimeout(FB.t); $('bildirim').className = ''; }
 function kartKapat(){ $('kart').hidden = true; }
@@ -138,7 +140,7 @@ const NG = () => { const Y = AKTIF && YER[AKTIF.id]; return (Y && Y.gorevSay && 
 let AKTIF = null;
 function seviyeBasla(id, lvl){
   GEN++; try { speechSynthesis.cancel(); } catch(e){}
-  const Y = YER[id]; AKTIF = { id, lvl, k: 0, hata: 0 };
+  const Y = YER[id]; AKTIF = { id, lvl, k: 0, hata: 0 }; SONY = '';
   $('baslik').textContent = `${Y.ad} · ${Y.seviyeler[lvl][0]}`; kartKapat(); $('secim').hidden = true; $('sonuc').hidden = true;
   bildirimKapat(); ilerleme(NG(), 0); gorevCiz();
 }
