@@ -10,8 +10,12 @@ function gorus(ad){ DK = dikMi(); DONUS = null; sv.setAttribute('viewBox', (DK ?
 const ortaG = () => { const v = sv.viewBox.baseVal; return [v.x + v.width / 2, v.y + v.height / 2]; };
 addEventListener('resize', () => setTimeout(() => { if (!app.hidden && DONUS && dikMi() !== DK) { const f = DONUS; f(); DONUS = DONUS || f; } }, 60));
 if (typeof YON_GEC !== 'undefined') YON_GEC = true; // "telefonu çevir" uyarısı bu bölümde gerekmez
-// Zemin 1920×1080 = x -360…1560, y -160…920; geniş ekranda iki yana aynalanır, dik ekranda bütün alanı kaplar
-const zemin = (ad, renk) => { if (DK) { const [x, y, w, h] = GOR[ad], H = Math.max(h, w * 2) * 1.15; return `<g id="zm" pointer-events="none"><rect x="-3000" y="-1900" width="7200" height="4600" fill="${renk}"/><image href="${zg('arka-' + ad)}" x="${x + w / 2 - H * 8 / 9}" y="${y + h / 2 - H / 2}" width="${H * 16 / 9}" height="${H}" preserveAspectRatio="none"/></g>`; } return `<g id="zm"><rect x="-3000" y="-1200" width="7200" height="3200" fill="${renk}"/><g pointer-events="none"><image href="${zg('arka-' + ad)}" x="-360" y="-160" width="1920" height="1080"/><image href="${zg('arka-' + ad)}" x="360" y="-160" width="1920" height="1080" transform="scale(-1 1)"/><image href="${zg('arka-' + ad)}" x="-3480" y="-160" width="1920" height="1080" transform="scale(-1 1)"/></g></g>`; };
+// Zemin 1920×1080, ortası (600, 380); geniş ekranda iki yana aynalanır, dik ekranda bütün alanı kaplar. BK: büyütme (oyun tahtası resmin sade ortasına otursun)
+const BK = { mangala: 1.16 };
+const zemin = (ad, renk) => { const im = (x, y, w, h, ek = '') => `<image href="${zg('arka-' + ad)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" ${ek}/>`; let ic;
+  if (DK) { const [x, y, w, h] = GOR[ad], H = Math.max(h, w * 2) * (ad === 'hanoi' ? 1.28 : 1.15); ic = im(x + w / 2 - H * 8 / 9, ad === 'hanoi' ? 577 - H * .683 : y + h / 2 - H / 2, H * 16 / 9, H); } // Hanoi'nin tabanı tezgâhın üstünde durur
+  else { const k = BK[ad] || 1, w = 1920 * k, h = 1080 * k, x = 600 - w / 2, y = 380 - h / 2, a = 'transform="scale(-1 1)"'; ic = im(x, y, w, h) + im(-x, y, w, h, a) + im(-x - 2 * w, y, w, h, a); }
+  return `<g id="zm" pointer-events="none"><rect x="-3000" y="-1900" width="7200" height="4600" fill="${renk}"/>${ic}</g>`; };
 const zeminYenile = (ad, renk) => { gorus(ad); const z = $('zm'); if (z) z.outerHTML = zemin(ad, renk); };
 const levhaS = (x, y, t, id = '') => { const w = olc(t, 27) + 44; return `<g ${id ? `id="${id}"` : ''} transform="translate(${x} ${y})" pointer-events="none"><rect x="${-w / 2}" y="-24" width="${w}" height="48" rx="24" fill="#fff" opacity=".94"/><text y="10" text-anchor="middle" class="ttkb" font-size="27" fill="#22306E">${kes2(t)}</text></g>`; };
 const kes2 = s => esc(s).replace(/'/g, '<tspan font-family="Andika">\'</tspan>');

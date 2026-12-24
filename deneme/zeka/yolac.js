@@ -4,7 +4,7 @@
 const U = 95, CX = 600, CY = 385, C20 = Math.cos(20 * Math.PI / 180), TON = 'abc';
 const mx = ([x, y, n, d]) => CX + (x + (d === 'h' ? n / 2 : .5) - 3) * U, my = ([x, y, n, d]) => CY + (y + (d === 'h' ? .5 : n / 2) - 3) * U * C20;
 const oku = s => s.split(' ').map(b => [+b[0], +b[1], +b[2], b[3]]);
-class Tepsi { constructor(B){ this.B = B.map(b => b.slice()); gorus('yolac'); DONUS = () => { zeminYenile('yolac', '#7ea5bd'); if (this.lev) this.lev(); }; sv.innerHTML = zemin('yolac', '#7ea5bd') + zr('yolac-tepsi', CX, CY, 8.4 * U, 7.6 * U); this.kat = S(sv, '<g></g>');
+class Tepsi { constructor(B){ this.B = B.map(b => b.slice()); gorus('yolac'); DONUS = () => { zeminYenile('yolac', '#d2b088'); if (this.lev) this.lev(); }; sv.innerHTML = zemin('yolac', '#d2b088') + zr('yolac-tepsi', CX, CY, 8.4 * U, 7.6 * U); this.kat = S(sv, '<g></g>');
     this.g = B.map((b, i) => { const [, , n, d] = b, w = d === 'h' ? n + 1.2 : 2.2, h = d === 'h' ? 2.2 : n + 1.2; const bw = (d === 'h' ? n : 1) * U, bh = (d === 'h' ? 1 : n) * U * C20; const g = S(this.kat, `<g data-b="${i}">${i ? zr(`yolac-${d}${n}${TON[(b[0] * 2 + b[1] + i) % 3]}`, 0, 0, w * U, h * U) : zr('yolac-araba', 0, 0, 3.2 * U, 2.2 * U)}<rect x="${-bw / 2}" y="${-bh / 2 - 6}" width="${bw}" height="${bh}" rx="12" fill="transparent"/></g>`); konum(g, mx(b), my(b)); return g; }); this.sirala(); }
   sirala(){ this.g.map((g, i) => [this.B[i][1] + (this.B[i][3] === 'v' ? this.B[i][2] : 1), g]).sort((a, b) => a[0] - b[0]).forEach(([, g]) => this.kat.appendChild(g)); }
   kay(i, s, ms = 90){ const b = this.B[i], d = b[3] === 'h' ? 0 : 1; b[d] += s; return new Promise(r => git(this.g[i], mx(b), my(b), HIZLI() ? 1 : ms * Math.abs(s) + 60, () => { ahsapSes(); this.sirala(); r(); })); }

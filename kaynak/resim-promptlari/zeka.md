@@ -1,5 +1,7 @@
 # Akıl ve Zekâ Oyunları: 9 çizim
 
+**Hepsi geldi ve yerine kondu (24.12.2026).** Yeniden çizdirilirse: `python3 kaynak/zeka/arka.py <ad> <dosya>`.
+
 Gemini'de tek tek çizdirilir, yatay (16:9), en az 1920 px genişlik. Oyun tahtaları, taşlar, bloklar programda üç boyutlu hazır; bu çizimler yalnız arkalarındaki yerdir. **Orta bölüm boş ve sade kalmalı**, ayrıntı kenarlarda durmalı.
 Gelince: `deneme/zeka/g/arka-<ad>.webp` (1600×900, kalite 80) yerine konur; giriş `deneme/zeka/kapak/giris.webp`. Sonra `node kaynak/zeka/kapak.js` kartları yeniden çeker. Kendoku kâğıdını oyun kendisi çizer; resimde kâğıt olmamalı. Dik telefonda resmin yalnız orta üçte biri görünür, ayrıntılar kenarda kalsın.
 

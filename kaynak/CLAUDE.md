@@ -167,8 +167,8 @@ Kullanıcı her şeye onay verdi; onay sormadan yap, kısa yaz, kota hassas.
 - DİK TELEFON: `gorus(ad)` ekran dikse `DK`'yı açar ve `GOR[ad]` görüş alanını kurar: tahta üstte ve büyük, taşlar altta (`raf-y3…6`); Mangala tahtası dikey (`mangala-dik`, kendi sıran solda). Ekran dönünce `DONUS` oyunu bozmadan yeniden yerleştirir. "Telefonu çevir" uyarısı bu bölümde yok. Yeni oyunda iki düzen de yazılır.
 - Kâğıt sayfaları: `deneme/akil-zeka-kagit.html` (`kagit.js`): Sudoku, Futoşiki, Kendoku, Apartmanlar; her seferinde yeni soru, sonda cevap anahtarı, tarayıcıdan yazdırılır (PDF deposu yok).
 - GÖRSELLER Blender ile çizilir (`kaynak/zeka/*.py`, `pip install bpy`; `CIKTI=<klasör> HIZ=.36`) → `python3 kaynak/zeka/cevir.py <klasör>` → `deneme/zeka/g/*.webp`. Kamera açısı ve ölçek betikte ve oyunda aynı olmalı. Sorular: `yolac-uret.js` → `yolac-veri.js`; `tangram-coz.js [önizleme.svg]` → `tangram-veri.js`.
-- Kart resimleri `node kaynak/zeka/kapak.js [oyun,…]`; bölüm girişi `giris.py` → `kapak/giris.webp` (1600×690).
-- BEKLİYOR: kullanıcının 9 çizimi (giriş + 8 arka plan; promptlar `kaynak/resim-promptlari/zeka.md`). Gelince `g/arka-<oyun>.webp` ve `kapak/giris.webp` değişir, sonra `kapak.js`. Şimdiki tahta zeminler geçici.
+- Kart resimleri `node kaynak/zeka/kapak.js [oyun,…]`.
+- ARKA PLANLAR kullanıcının 9 çizimi (24.12.2026): ham `kaynak/zeka/arka/<ad>.webp`, işleme `python3 kaynak/zeka/arka.py [ad yeni-dosya]` → `g/arka-<ad>.webp`, `kapak/giris.webp`; sonra `kapak.js`. `zemin()` yerleştirir: Mangala `BK` ile 1,16 büyütülür (tahta kilimin sade ortasında), dik telefonda Hanoi tezgâhı tabanın altına hizalanır. Bekleyen çizim yok.
 - Test: `node kaynak/test/zeka.js [oyun,…]` üreticileri ve bütün seviyeleri dener.
 
 ## Gizli Yüzlük Tablo (Aralık 2026'da iki sınıfa da yapıldı)
