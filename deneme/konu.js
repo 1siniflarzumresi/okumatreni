@@ -5,7 +5,7 @@
   window.KONU_BASLIK = function(ders, id){ var b = bul(ders, id); return b ? b.k.baslik : id; };
   // PDF ve önizlemeler Cloudflare R2 kovasında; dosya kapısı (Worker) üzerinden verilir (kaynak/cloudflare/dosya-worker.js)
   window.DOSYA_KOK = "https://ladinormani-dosya.ladinormani.workers.dev/";
-  window.DOSYA = function(y){ return /^materyaller\//.test(y || "") ? window.DOSYA_KOK + y : y; };
+  window.DOSYA = function(y){ return /^materyaller\//.test(y || "") ? window.DOSYA_KOK + y + (/\.pdf$/.test(y) ? "?indir=1" : "") : y; };
   window.KONU_PDF = function(ders, id){ return window.DOSYA("materyaller/konu/" + ders + "/" + id + ".pdf"); };
   window.KONU_CIZ = function(ders, id, no){
     var b = bul(ders, id); if (!b) return "";

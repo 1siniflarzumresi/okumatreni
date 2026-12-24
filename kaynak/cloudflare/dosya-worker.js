@@ -16,7 +16,8 @@ export default {
     h.set('etag', obj.httpEtag);
     h.set('cache-control', key.endsWith('.png') ? 'public, max-age=86400' : 'public, max-age=3600');
     h.set('access-control-allow-origin', '*');
-    if (key.endsWith('.pdf')) h.set('content-disposition', `inline; filename="${key.split('/').pop()}"`);
+    // ?indir=1: tarayıcı önizleme açmaz, dosyayı doğrudan indirir (sitedeki bütün PDF düğmeleri)
+    if (key.endsWith('.pdf')) h.set('content-disposition', `${url.searchParams.has('indir') ? 'attachment' : 'inline'}; filename="${key.split('/').pop()}"`);
     if (!('body' in obj) || !obj.body) return new Response(null, { status: 304, headers: h });
     return new Response(req.method === 'HEAD' ? null : obj.body, { headers: h });
   },
