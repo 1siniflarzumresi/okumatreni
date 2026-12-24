@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zekâ Sayfaları · Ladin Ormanı</title>
+<meta name="description" content="Yazdırılabilir Sudoku, Futoşiki, Kendoku ve Apartmanlar sayfaları: seviyeyi seç, her seferinde yeni sorular ve cevap anahtarı.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1B78B8">
+<link rel="stylesheet" href="ortak.css">
+<link rel="preload" href="fontlar/ttkb.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="gorunum.css">
+<style>
+@font-face{font-family:TTKB;src:url(fontlar/ttkb.ttf) format("truetype");font-display:swap}
+.ayar{background:#fff;border-radius:24px;box-shadow:0 5px 0 #d6e6f2;padding:20px 24px;margin:22px 0}
+.ayar h1{margin:0 0 12px}.secenek{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.secenek button{all:unset;cursor:pointer;padding:9px 18px;border-radius:999px;background:#eaf3fb;color:#22306E;font-weight:700;font-size:16px}
+.secenek button[aria-pressed=true]{background:#22306E;color:#fff}.secenek button:focus-visible,.is button:focus-visible{outline:3px solid #f4a100;outline-offset:2px}
+.is{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}.is button{all:unset;cursor:pointer;padding:12px 26px;border-radius:999px;font-weight:700;font-size:18px;background:#D8432B;color:#fff;box-shadow:0 4px 0 #a12d1a}.is button.alt{background:#fff;color:#22306E;box-shadow:0 0 0 2px #22306E inset}
+#sayfalar{display:flex;flex-direction:column;align-items:center;gap:24px;overflow-x:auto;padding-bottom:30px}
+.a4{width:210mm;height:296mm;box-sizing:border-box;background:#fff;box-shadow:0 6px 24px rgba(34,48,110,.16);padding:11mm 13mm;display:flex;flex-direction:column;flex:none;color:#22306E;font-family:TTKB,Andika,sans-serif}
+.a4 header{display:flex;align-items:center;gap:5mm;border-bottom:1mm solid #ffd34d;padding-bottom:3mm}.a4 header img{height:19mm}.a4 h1{margin:0;font:400 10mm/1 TTKB,Andika,sans-serif;color:#22306E}.a4 header p{margin:1mm 0 0;font-size:4.6mm;font-family:Andika,sans-serif}
+.adi{margin-left:auto;font-size:5.4mm;display:flex;align-items:flex-end;gap:2mm}.adi i{display:block;width:62mm;border-bottom:.4mm solid #22306E;height:7mm}
+.kural{display:flex;align-items:center;gap:7mm;background:#f1f9ff;border-radius:5mm;padding:3mm 5mm;margin:4mm 0}.kural p{margin:0;font-size:4.9mm;line-height:1.45}.orn{display:flex;align-items:center;gap:2mm;flex:none}.orn svg{height:24mm;width:auto}.orn b{font-family:Andika;color:#D8432B;font-size:6mm}
+.sorular{flex:1;min-height:0;display:grid;gap:5mm 8mm;grid-template-columns:1fr 1fr}.t6{grid-template-rows:repeat(3,1fr)}.t4{grid-template-rows:repeat(2,1fr)}
+.sorular figure{margin:0;display:flex;gap:2mm;min-height:0;justify-content:center;align-items:stretch}.sorular figcaption{flex:none;width:7.5mm;height:7.5mm;border-radius:50%;background:#22306E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:4.6mm}.sorular svg{flex:1;min-width:0;height:100%;width:100%}
+.sorular.c{grid-template-columns:repeat(4,1fr);grid-auto-rows:48mm;flex:none;margin-top:6mm}.sorular.c figcaption{width:6mm;height:6mm;font-size:3.6mm}
+@page{size:A4;margin:0}
+@media print{html,body{background:#fff!important}.ust,.ayar,footer,#uye-alani{display:none!important}main{padding:0!important;margin:0!important;max-width:none!important;width:auto!important}#sayfalar{display:block;overflow:visible;padding:0}.a4{box-shadow:none;break-after:page;margin:0}.a4:last-child{break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="ust"><div class="kap">
+  <a class="logo" href="index.html"><img src="../maskot/selam.webp" alt="" width="40" height="54">Ladin Ormanı</a>
+  <nav aria-label="Ana menü"><a class="ders-l" href="index.html#turkce">Türkçe</a><a class="ders-l" href="index.html#matematik">Matematik</a><a class="ders-l" href="index.html#hayat_bilgisi">Hayat Bilgisi</a><a href="konu-anlatimi.html">Konu Anlatımı</a><a href="oyunlar.html">Oyunlar</a><a href="akil-zeka.html" aria-current="page">Zekâ Oyunları</a><a href="takvim.html">Takvim</a><span class="ayrac-m"></span></nav><span id="uye-alani"></span>
+</div></header>
+
+<main class="kap" id="ana">
+  <section class="ayar"><h1>Zekâ sayfaları</h1><div class="secenek" id="oyunS"></div><div class="secenek" id="sevS"></div><div class="secenek" id="adetS"></div><div class="is"><button id="yazdir">Yazdır ya da PDF kaydet</button><button class="alt" id="yeni">Yeni sorular</button></div></section>
+  <div id="sayfalar"></div>
+</main>
+<script src="ortak.js"></script>
+<script type="module" src="uyelik.js"></script>
+<script src="zeka/bulmaca.js"></script>
+<script src="zeka/kagit.js"></script>
+</body>
+</html>

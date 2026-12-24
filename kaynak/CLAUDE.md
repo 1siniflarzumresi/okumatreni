@@ -157,9 +157,15 @@ Kullanıcı her şeye onay verdi; onay sormadan yap, kısa yaz, kota hassas.
 - 2. sınıf: `oyun2/gercek2.js`: Sağlık Ocağı (mikrop ışığıyla el yıkama, diş fırçalama, hapşırık), Mevsim Tepesi (yıl çarkı, havaya göre giydirme, güneşe/Kutup Yıldızına göre dönüp yürüme), Bayram Meydanı (bayrağı göndere çekme), Oyuncak Atölyesi (rampa, kule, cisimle mühür), Limonata Bahçesi (cetvel, şerit metre, baskül: sayıyı ÇOCUK okur, robot söylemez).
 - Kart olarak kalanlar: Türkçe dil seviyeleri ile değer/davranış seviyelerinin bir kısmı (alışkanlık-yarar, bayram-neden, 112, millî-dinî bayram).
 
-## Akıl ve Zekâ Oyunları (BEKLİYOR, kullanıcı: "hafızanda tut, sonra yapacağız", 23.11.2026)
-- Sitede yeni bölüm: "Akıl ve Zekâ Oyunları" (menü + `deneme/akil-zeka.html`). Kullanıcı: ÖNCE OYUNLAR (ekranda oynanan), kâğıt bulmacalar sonra.
-- Önerilen çerçeve: seviyeye göre (sınıfa değil) dizilir; beceriler akıl yürütme, strateji, uzamsal düşünme, sabır. Türler: 4×4/6×6 Sudoku, Futoşiki, Kendoku, yol bulma, mantık tablosu, örüntü; ekran oyunları için Mangala, Hanoi Kulesi, tangram. Her oyunun başında çocuk diliyle "nasıl oynanır" ve tek örnek. Bulmaca üreticisi tek çözümü kendisi doğrular. Ladin Kasabası motoru (`deneme/oyun2/motor.js`) yeniden kullanılabilir.
+## Akıl ve Zekâ Oyunları (24.12.2026'da yapıldı)
+- `deneme/akil-zeka.html` (menüde "Zekâ Oyunları"; Oyunlar sayfasında ayrı kart). Kök veli sayfasında bağlantısı YOK. Tek oyun: `akil-zeka.html?oyun=<ad>`; `#<ad>` o oyunu açar. Kayıt `zk_ilerleme`.
+- 8 oyun, 28 seviye, sınıfa göre değil zorluğa göre: mangala (kuralları öğren, Ladin ile, usta, iki kişilik), hanoi, yolac, tangram, sudoku, futosiki, kendoku, apartman. Kod `deneme/zeka/`: `dunya.js`, `araclar.js`, `bulmaca.js` (üreticiler; tek çözüm doğrulanır), `mangala.js`, `hanoi.js`, `tangram.js`, `yolac.js`, `izgara.js` (dört ızgara oyunu).
+- Motor ortak (`oyun2/motor.js`): seviye sayısı yere göre değişebilir (`SVN(id)`), `DUNYA.haritasiz(yer)` haritasız bölüm, `AKTIF.not` sonuç ekranına ek cümle. İlk açılışta kısa örnek kendiliğinden oynar ("Nasıl oynanır?" ile yeniden).
+- Kâğıt sayfaları: `deneme/akil-zeka-kagit.html` (`kagit.js`): Sudoku, Futoşiki, Kendoku, Apartmanlar; her seferinde yeni soru, sonda cevap anahtarı, tarayıcıdan yazdırılır (PDF deposu yok).
+- GÖRSELLER Blender ile çizilir (`kaynak/zeka/*.py`, `pip install bpy`; `CIKTI=<klasör> HIZ=.36`) → `python3 kaynak/zeka/cevir.py <klasör>` → `deneme/zeka/g/*.webp`. Kamera açısı ve ölçek betikte ve oyunda aynı olmalı. Sorular: `yolac-uret.js` → `yolac-veri.js`; `tangram-coz.js [önizleme.svg]` → `tangram-veri.js`.
+- Kart resimleri `node kaynak/zeka/kapak.js [oyun,…]`; bölüm girişi `giris.py` → `kapak/giris.webp` (1600×690).
+- BEKLİYOR: kullanıcının 9 çizimi (giriş + 8 arka plan; promptlar `kaynak/resim-promptlari/zeka.md`). Gelince `g/arka-<oyun>.webp` ve `kapak/giris.webp` değişir, sonra `kapak.js`. Şimdiki tahta zeminler geçici.
+- Test: `node kaynak/test/zeka.js [oyun,…]` üreticileri ve bütün seviyeleri dener.
 
 ## Gizli Yüzlük Tablo (Aralık 2026'da iki sınıfa da yapıldı)
 - Kaynak fikir (kullanıcı): "Sayılar gizlense de aralarındaki ilişkiler kaybolmaz." Tabloda bir sayı görünür; çocuk komşu kareleri bulur. Kural oyun sırasında SÖYLENMEZ; +1 / −1 / +10 / −10 etiketleri ve kural cümlesi yalnız doğru cevaptan sonra çıkar.

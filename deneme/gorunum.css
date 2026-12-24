@@ -21,6 +21,9 @@ body:not(.yazdir) :is(h1,h2,h3){font-family:var(--bas);font-weight:400;-webkit-t
 .ust nav a[aria-current]{background:var(--sari);color:var(--lac)}
 .ust a.uye-giris{background:var(--mercan);color:#fff;box-shadow:0 4px 0 #A92F1B;font-size:16px;min-height:44px}
 .ust a.uye-giris:hover{background:#C93A23}
+.ust a.uye-giris{white-space:nowrap}
+@media (min-width:761px) and (max-width:1420px){.ust .kap{gap:10px}.ust nav{gap:0}.ust nav a,.ust nav a.ders-l{font-size:15px;padding:8px 10px}.ust nav .ayrac-m{display:none}.ust a.uye-giris{font-size:15px;padding:8px 13px}}
+@media (min-width:761px) and (max-width:1140px){.ust .kap{flex-wrap:wrap;gap:0 10px}.ust nav{order:3;width:100%;margin:0;justify-content:space-between;flex-wrap:nowrap}.ust .logo{margin-right:auto}}
 
 /* manzaralı başlık bandı */
 .manzara{background:#CBE6F2 url(../manzara/ust.webp) 50% 100%/cover;position:relative;overflow:hidden}

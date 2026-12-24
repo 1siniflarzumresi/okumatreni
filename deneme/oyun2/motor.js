@@ -130,7 +130,9 @@ function kartKapat(){ $('kart').hidden = true; }
 let KAYIT = {};
 try { KAYIT = JSON.parse(localStorage.getItem(DUNYA.kayit) || '{}') || {}; } catch(e){ KAYIT = {}; }
 const kaydet = () => { try { localStorage.setItem(DUNYA.kayit, JSON.stringify(KAYIT)); } catch(e){} };
-const yildizlar = id => KAYIT[id] || [0, 0, 0];
+// Bir yerdeki seviye sayısı değişebilir (varsayılan 3)
+const SVN = id => (YER[id] && YER[id].seviyeler.length) || 3;
+const yildizlar = id => Array.from({ length: SVN(id) }, (_, i) => (KAYIT[id] || [])[i] || 0);
 
 /* ---------- yerler ve seviye akışı ---------- */
 const YER = {};
@@ -158,13 +160,13 @@ function seviyeBitti(){
   const s = $('sonuc'); s.hidden = false;
   s.innerHTML = `<div class="sonuc-ic"><div class="konfeti">${Array.from({ length: 40 }, (_, i) => `<i style="left:${Math.random() * 100}%;animation-delay:${Math.random() * 1.2}s;background:${['#ffc93c', '#12b886', '#3a86ff', '#f2546b', '#8b5cf6'][i % 5]}"></i>`).join('')}</div>
     <div class="muhur">${Y.ikon}<span>${esc(Y.ad)}</span></div><h2 class="ttkb">${['Harika!', 'Çok güzel!', 'Süper!'][yz - 1]}</h2>
-    <p class="yildiz3">${'★'.repeat(yz)}<span>${'★'.repeat(3 - yz)}</span></p><p class="ttkb">${kes(Y.seviyeler[lvl][0])} tamam. Pasaportuna bir mühür daha!</p>
-    <div class="satir">${lvl < 2 ? `<button class="cta" id="sonraki">Seviye ${lvl + 2}: ${esc(Y.seviyeler[lvl + 1][0])}</button>` : ''}<button class="cta ${lvl < 2 ? 'alt' : ''}" id="tekrar">Tekrar oyna</button><button class="cta alt" id="haritaya">Haritaya dön</button></div></div>`;
+    <p class="yildiz3">${'★'.repeat(yz)}<span>${'★'.repeat(3 - yz)}</span></p><p class="ttkb">${kes(Y.seviyeler[lvl][0])} tamam${DUNYA.haritasiz ? '.' : '. Pasaportuna bir mühür daha!'}${AKTIF.not ? ` ${kes(AKTIF.not)}` : ''}</p>
+    <div class="satir">${lvl < SVN(id) - 1 ? `<button class="cta" id="sonraki">Seviye ${lvl + 2}: ${esc(Y.seviyeler[lvl + 1][0])}</button>` : ''}<button class="cta ${lvl < SVN(id) - 1 ? 'alt' : ''}" id="tekrar">Tekrar oyna</button><button class="cta alt" id="haritaya">${DUNYA.haritasiz ? 'Seviyelere dön' : 'Haritaya dön'}</button></div></div>`;
   speak(`${['Harika!', 'Çok güzel!', 'Süper!'][yz - 1]} ${yz} yıldız kazandın.`);
   if ($('sonraki')) $('sonraki').onclick = () => seviyeBasla(id, lvl + 1);
   $('tekrar').onclick = () => seviyeBasla(id, lvl); $('haritaya').onclick = harita;
 }
-// Yer kartı: üç seviye; bir seviye bitince sonraki açılır. Kilitli seviyeye 3 kez dokunmak öğretmen kilidini açar.
+// Yer kartı: seviyeler; bir seviye bitince sonraki açılır. Kilitli seviyeye 3 kez dokunmak öğretmen kilidini açar.
 let OGR = 0;
 function yerSec(id){
   const Y = YER[id], st = yildizlar(id), s = $('secim'); s.hidden = false;
@@ -197,6 +199,7 @@ const kasabaArka = () => `<defs><linearGradient id="hGok" x1="0" y1="0" x2="0" y
     ${[[30, 300, .7], [70, 380, .6], [1160, 300, .7], [1130, 380, .55], [900, 250, .5], [960, 230, .45], [300, 250, .5], [380, 230, .4], [80, 720, .6], [1180, 730, .5], [300, 640, .45], [680, 330, .4], [480, 560, .4], [960, 700, .45]].map(([x, y, k]) => agac(x, y, k, ['#2e8b57', '#3a9d63', '#267a4a'][Math.round(x) % 3])).join('')}`;
 let SAYFA = 1;   // harita sayfası: YER.x.sayfa (1, 2, 3 …); adları DUNYA.sayfalar
 function harita(){
+  if (DUNYA.haritasiz) return DUNYA.haritasiz();
   if (AKTIF && YER[AKTIF.id]) SAYFA = YER[AKTIF.id].sayfa || 1;
   GEN++; try { speechSynthesis.cancel(); } catch(e){} AKTIF = null; KILIT = false;
   $('baslik').textContent = DUNYA.ad; app.classList.add('haritada'); ilerleme(0, 0); eylem(''); kartKapat(); bildirimKapat(); $('sonuc').hidden = true; $('secim').hidden = true;
@@ -220,7 +223,7 @@ function harita(){
 /* ---------- aç / kapat, yön uyarısı ---------- */
 function ac(yer){ app.hidden = false; document.body.style.overflow = 'hidden';
   try { const el = document.documentElement; if (matchMedia('(pointer: coarse)').matches && el.requestFullscreen) el.requestFullscreen().catch(() => {}); } catch(e){}
-  yonKontrol(); if (yer && YER[yer]) SAYFA = YER[yer].sayfa || 1; harita(); if (yer && YER[yer]) yerSec(yer); }
+  yonKontrol(); if (yer && YER[yer]) SAYFA = YER[yer].sayfa || 1; if (DUNYA.haritasiz) return DUNYA.haritasiz(yer); harita(); if (yer && YER[yer]) yerSec(yer); }
 function kapat(){ GEN++; try { speechSynthesis.cancel(); } catch(e){} app.hidden = true; document.body.style.overflow = ''; sv.innerHTML = ''; try { if (document.fullscreenElement) document.exitFullscreen(); } catch(e){} }
 let YON_GEC = false;
 function yonKontrol(){ $('cevir').hidden = app.hidden || YON_GEC || !(innerHeight > innerWidth && innerWidth < 760); }
@@ -228,4 +231,4 @@ addEventListener('resize', yonKontrol);
 $('cevirGec').onclick = () => { YON_GEC = true; yonKontrol(); };
 $('haritaD').onclick = () => { if (AKTIF) harita(); else kapat(); };
 $('cikis').onclick = kapat;
-addEventListener('keydown', e => { if (e.key === 'Escape' && !app.hidden) { if (!$('secim').hidden) $('secim').hidden = true; else if (AKTIF) harita(); else kapat(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !app.hidden) { if (!$('secim').hidden) { if (DUNYA.haritasiz) window.kapat(); else $('secim').hidden = true; } else if (AKTIF) harita(); else kapat(); } });
