@@ -24,5 +24,7 @@ function kur(){ const [ad, L, kural] = SEV[oyun]; sev = Math.min(sev, L.length -
   const f = L[sev][1], n0 = f().n, tane = n0 <= 4 ? 6 : 4, S = Array.from({ length: adet }, () => Array.from({ length: tane }, f)), bas = `<header><img src="../maskot/dusun.webp" alt=""><div><h1>${ad}</h1><p>${L[sev][0]}</p></div><div class="adi">Adım: <i></i></div></header>`; let no = 0;
   $('sayfalar').innerHTML = S.map((P, k) => `<section class="a4">${bas}<div class="kural"><div class="orn">${ciz(ORN[oyun])}<b>→</b>${ciz(ORN[oyun], true)}</div><p>${kural(n0)}</p></div><div class="sorular t${tane}">${P.map(p => `<figure><figcaption>${++no}</figcaption>${ciz(p)}</figure>`).join('')}</div></section>`).join('') + (() => { let c = 0; const H = S.flat(), sy = []; for (let i = 0; i < H.length; i += 20) sy.push(H.slice(i, i + 20)); return sy.map(P => `<section class="a4 cevap"><header><div><h1>Cevap anahtarı</h1><p>${ad} · ${L[sev][0]}</p></div></header><div class="sorular c">${P.map(p => `<figure><figcaption>${++c}</figcaption>${ciz(p, true)}</figure>`).join('')}</div></section>`).join(''); })();
   document.title = `${ad} · ${L[sev][0]}`; try { history.replaceState(null, '', `?oyun=${oyun}&seviye=${sev + 1}`); } catch(e){} }
+// Ekranda sayfa, telefonun enine sığacak kadar küçülür; baskıda gerçek boyundadır
+const sigdir = () => $('sayfalar').style.setProperty('--o', Math.min(1, $('sayfalar').clientWidth / (210 * 96 / 25.4)).toFixed(4)); addEventListener('resize', sigdir); sigdir();
 $('yeni').onclick = kur; $('yazdir').onclick = () => window.print(); kur();
 })();

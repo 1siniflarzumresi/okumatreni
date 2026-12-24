@@ -15,7 +15,12 @@ if 'tahta' in is_:
     oy = levha(11.8, 4.2, .7, .1, 1.2, akca, 0); kes(alt, oy); alt.modifiers.move(1, 0); yumusat(alt)
     # ortada ince ceviz çizgi: iki tarafı ayırır
     kutu(0, 0, .945, 9.1, .07, .05, ceviz, .02)
-    kamera(1200 / 90, 2400, 1000, EG, (0, 0, .5)); ciz('mangala-tahta')
+    c = kamera(1200 / 90, 2400, 1000, EG, (0, 0, .5)); ciz('mangala-tahta')
+    # dik ekran için aynı tahta, saat yönünde çeyrek tur dönmüş: 594 × 1200 oyun birimi
+    E = bpy.data.objects.new('E', None); bpy.context.collection.objects.link(E); bpy.data.objects.remove(c)
+    for o in list(bpy.data.objects):
+        if o.type == 'MESH' and not o.is_shadow_catcher: o.parent = E
+    E.rotation_euler = (0, 0, -math.pi / 2); kamera(594 / 90, 990, 2000, EG, (0, 0, .5)); ciz('mangala-dik')
 if 'tas' in is_:
     s = bas(220); isik(1.05); zemin()
     RN = ['#1f7ae0', '#e23b3b', '#12a37a', '#ffc52e', '#8f4fd6', '#ff8a34', '#27b6d9', '#e85a9b']

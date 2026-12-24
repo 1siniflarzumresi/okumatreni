@@ -2,8 +2,17 @@
 "use strict";
 const zg = ad => `zeka/g/${ad}.webp`;
 const zr = (ad, x, y, w, h, ek = '') => `<image href="${zg(ad)}" x="${(x - w / 2).toFixed(1)}" y="${(y - h / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="none" pointer-events="none" ${ek}/>`;
-// Zemin 1920×1080 = x -360…1560, y -160…920; geniş ekranda iki yana aynalanır
-const zemin = (ad, renk) => `<rect x="-3000" y="-1200" width="7200" height="3200" fill="${renk}"/><g pointer-events="none"><image href="${zg('arka-' + ad)}" x="-360" y="-160" width="1920" height="1080"/><image href="${zg('arka-' + ad)}" x="360" y="-160" width="1920" height="1080" transform="scale(-1 1)"/><image href="${zg('arka-' + ad)}" x="-3480" y="-160" width="1920" height="1080" transform="scale(-1 1)"/></g>`;
+// Dik ekran: oyun alanı ince uzunsa sahne ona göre kurulur (tahta üstte ve büyük, taşlar altta). GOR: dik ekranda görünen alan [x, y, en, boy]
+let DK = false, DONUS = null;
+const GOR = { mangala: [230, -190, 740, 1150], hanoi: [50, -150, 1100, 1000], yolac: [225, -75, 760, 900], tangram: [35, -5, 720, 1110], sudoku: [55, 40, 720, 910], futosiki: [55, 40, 720, 910], kendoku: [55, 40, 720, 910], apartman: [55, 40, 720, 930] };
+const dikMi = () => { const r = $('sv').parentNode; return r.clientWidth > 0 && r.clientWidth < r.clientHeight * .95; };
+function gorus(ad){ DK = dikMi(); DONUS = null; sv.setAttribute('viewBox', (DK ? GOR[ad] : [0, 0, 1200, 760]).join(' ')); return DK; }
+const ortaG = () => { const v = sv.viewBox.baseVal; return [v.x + v.width / 2, v.y + v.height / 2]; };
+addEventListener('resize', () => setTimeout(() => { if (!app.hidden && DONUS && dikMi() !== DK) { const f = DONUS; f(); DONUS = DONUS || f; } }, 60));
+if (typeof YON_GEC !== 'undefined') YON_GEC = true; // "telefonu çevir" uyarısı bu bölümde gerekmez
+// Zemin 1920×1080 = x -360…1560, y -160…920; geniş ekranda iki yana aynalanır, dik ekranda bütün alanı kaplar
+const zemin = (ad, renk) => { if (DK) { const [x, y, w, h] = GOR[ad], H = Math.max(h, w * 2) * 1.15; return `<g id="zm" pointer-events="none"><rect x="-3000" y="-1900" width="7200" height="4600" fill="${renk}"/><image href="${zg('arka-' + ad)}" x="${x + w / 2 - H * 8 / 9}" y="${y + h / 2 - H / 2}" width="${H * 16 / 9}" height="${H}" preserveAspectRatio="none"/></g>`; } return `<g id="zm"><rect x="-3000" y="-1200" width="7200" height="3200" fill="${renk}"/><g pointer-events="none"><image href="${zg('arka-' + ad)}" x="-360" y="-160" width="1920" height="1080"/><image href="${zg('arka-' + ad)}" x="360" y="-160" width="1920" height="1080" transform="scale(-1 1)"/><image href="${zg('arka-' + ad)}" x="-3480" y="-160" width="1920" height="1080" transform="scale(-1 1)"/></g></g>`; };
+const zeminYenile = (ad, renk) => { gorus(ad); const z = $('zm'); if (z) z.outerHTML = zemin(ad, renk); };
 const levhaS = (x, y, t, id = '') => { const w = olc(t, 27) + 44; return `<g ${id ? `id="${id}"` : ''} transform="translate(${x} ${y})" pointer-events="none"><rect x="${-w / 2}" y="-24" width="${w}" height="48" rx="24" fill="#fff" opacity=".94"/><text y="10" text-anchor="middle" class="ttkb" font-size="27" fill="#22306E">${kes2(t)}</text></g>`; };
 const kes2 = s => esc(s).replace(/'/g, '<tspan font-family="Andika">\'</tspan>');
 const HIZLI = () => !!window.__TEST;

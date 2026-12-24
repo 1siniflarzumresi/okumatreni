@@ -9,7 +9,6 @@ for ad, (tur, c) in Z.items():
         x = -22 + (r * 5.3) % 6
         while x < 12: w = 6 + (r * 7 + int(x)) % 4; kutu(x + w / 2, r * g, 0, w - .04, g - .05, .3, m[(i * 2 + r) % 5], .035); x += w; i += 1
     if ad == 'kendoku':
-        kg = malz('kg', '#fffdf4', puru=.9, cila=0); a = levha(6.9, 7.1, .06, .16, .175, kg, 0, -2.55, 0); b = levha(6.9, 7.1, .06, .15, .16, kg, 0, -2.5, -.03); b.rotation_euler = (0, 0, -.03)
         # kurşun kalem ve silgi
         sr = malz('sr', '#f2b01e', puru=.3, cila=1); od = malz('od', '#e9c08a', puru=.6); gr = malz('gr', '#2b2b2e', puru=.4); mt = malz('mt', '#cfd4da', puru=.25, Metallic=1.0); pe = malz('pe', '#e8798f', puru=.7, cila=0)
         E = bpy.data.objects.new('k', None); bpy.context.collection.objects.link(E)

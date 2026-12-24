@@ -146,6 +146,8 @@
 .kagitlar img{width:min(280px,34%);height:auto;border-radius:16px}.kagitlar h2{margin:0 0 6px}.kagitlar p{margin:0 0 16px;line-height:1.5;max-width:52ch}
 #z-not[aria-pressed=true]{background:#f4a100;color:#fff}
 @media (max-height:520px){.nasil{position:absolute;right:64px;top:12px;margin:0;font-size:16px}.secim-bas{padding-right:230px}.secim-ic{padding:12px 18px}}
+/* dik telefon: başlık iki satıra iner, düğmeler tek sırada kalır */
+@media (max-width:640px) and (orientation:portrait){body:not(.yazdir) .ustc #baslik{white-space:normal;font-size:20px;line-height:1.12;text-overflow:clip}.ustc button{min-width:46px;padding:0 10px}#eylem{flex-wrap:nowrap;gap:8px;padding:8px 8px calc(10px + env(safe-area-inset-bottom));min-height:64px}#eylem .cta{font-size:16px;padding:10px 14px;white-space:nowrap;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:4px}#eylem .cta svg{width:18px;height:18px}#yonerge{font-size:17px}}
 @media (max-width:640px){.kagitlar{flex-direction:column;align-items:flex-start}.kagitlar img{width:100%}}
 </style>
 </head>

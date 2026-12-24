@@ -1,7 +1,7 @@
 # Akıl ve Zekâ Oyunları: 9 çizim
 
 Gemini'de tek tek çizdirilir, yatay (16:9), en az 1920 px genişlik. Oyun tahtaları, taşlar, bloklar programda üç boyutlu hazır; bu çizimler yalnız arkalarındaki yerdir. **Orta bölüm boş ve sade kalmalı**, ayrıntı kenarlarda durmalı.
-Gelince: `deneme/zeka/g/arka-<ad>.webp` (1600×900, kalite 80) yerine konur; giriş `deneme/zeka/kapak/giris.webp`. Sonra `node kaynak/zeka/kapak.js` kartları yeniden çeker. Kendoku resminde kâğıdın yeri tarife uymalı: orta noktası soldan %37, yüksekliği resmin üçte ikisi.
+Gelince: `deneme/zeka/g/arka-<ad>.webp` (1600×900, kalite 80) yerine konur; giriş `deneme/zeka/kapak/giris.webp`. Sonra `node kaynak/zeka/kapak.js` kartları yeniden çeker. Kendoku kâğıdını oyun kendisi çizer; resimde kâğıt olmamalı. Dik telefonda resmin yalnız orta üçte biri görünür, ayrıntılar kenarda kalsın.
 
 Ortak bölüm (her promptun sonuna eklenir):
 
@@ -14,5 +14,5 @@ Ortak bölüm (her promptun sonuna eklenir):
 5. **yolac** — Top-down view of a child's playroom rug printed with pale roads and tiny trees, a few wooden toy trees, a toy traffic light and a toy bus near the edges.
 6. **sudoku** — Top-down view of a mossy forest floor with a large flat pale stone slab in the center, ferns, small mushrooms, pine cones and a ladybug around the edges.
 7. **futosiki** — Top-down view of a terracotta courtyard floor, with clay flower pots, a sleeping orange cat curled in one corner and olive branches near the edges.
-8. **kendoku** — Top-down view of a warm wooden school desk. A blank white square sheet of paper lies left of center (its center is at 37% of the width, its height is two thirds of the picture), a yellow pencil and a pink eraser lie at the bottom right, a cup with colored pencils in the upper right corner.
+8. **kendoku** — Top-down view of a warm wooden school desk. The desk is completely empty, with no paper on it. A yellow pencil and a pink eraser lie at the bottom right, a cup with colored pencils in the upper right corner.
 9. **apartman** — Top-down view of a painted model-town table: pale green ground, a winding light blue river, tiny round trees, a small bridge and a little train track around the edges only.

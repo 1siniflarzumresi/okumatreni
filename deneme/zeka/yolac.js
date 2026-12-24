@@ -4,7 +4,7 @@
 const U = 95, CX = 600, CY = 385, C20 = Math.cos(20 * Math.PI / 180), TON = 'abc';
 const mx = ([x, y, n, d]) => CX + (x + (d === 'h' ? n / 2 : .5) - 3) * U, my = ([x, y, n, d]) => CY + (y + (d === 'h' ? .5 : n / 2) - 3) * U * C20;
 const oku = s => s.split(' ').map(b => [+b[0], +b[1], +b[2], b[3]]);
-class Tepsi { constructor(B){ this.B = B.map(b => b.slice()); sv.innerHTML = zemin('yolac', '#7ea5bd') + zr('yolac-tepsi', CX, CY, 8.4 * U, 7.6 * U); this.kat = S(sv, '<g></g>');
+class Tepsi { constructor(B){ this.B = B.map(b => b.slice()); gorus('yolac'); DONUS = () => { zeminYenile('yolac', '#7ea5bd'); if (this.lev) this.lev(); }; sv.innerHTML = zemin('yolac', '#7ea5bd') + zr('yolac-tepsi', CX, CY, 8.4 * U, 7.6 * U); this.kat = S(sv, '<g></g>');
     this.g = B.map((b, i) => { const [, , n, d] = b, w = d === 'h' ? n + 1.2 : 2.2, h = d === 'h' ? 2.2 : n + 1.2; const bw = (d === 'h' ? n : 1) * U, bh = (d === 'h' ? 1 : n) * U * C20; const g = S(this.kat, `<g data-b="${i}">${i ? zr(`yolac-${d}${n}${TON[(b[0] * 2 + b[1] + i) % 3]}`, 0, 0, w * U, h * U) : zr('yolac-araba', 0, 0, 3.2 * U, 2.2 * U)}<rect x="${-bw / 2}" y="${-bh / 2 - 6}" width="${bw}" height="${bh}" rx="12" fill="transparent"/></g>`); konum(g, mx(b), my(b)); return g; }); this.sirala(); }
   sirala(){ this.g.map((g, i) => [this.B[i][1] + (this.B[i][3] === 'v' ? this.B[i][2] : 1), g]).sort((a, b) => a[0] - b[0]).forEach(([, g]) => this.kat.appendChild(g)); }
   kay(i, s, ms = 90){ const b = this.B[i], d = b[3] === 'h' ? 0 : 1; b[d] += s; return new Promise(r => git(this.g[i], mx(b), my(b), HIZLI() ? 1 : ms * Math.abs(s) + 60, () => { ahsapSes(); this.sirala(); r(); })); }
@@ -12,7 +12,7 @@ class Tepsi { constructor(B){ this.B = B.map(b => b.slice()); sv.innerHTML = zem
 const G = [[0, 1, 2, 3, 4], [0, 1, 2, 3], [0, 1, 2]], KUM = l => l < 2 ? YOLAC[l] : YOLAC[2];
 let sonlar = [];
 function soru(l, k){ const n = G[l].length, L = l === 2 && k === n - 1 ? YOLAC[3] : KUM(l), a = Math.floor(k * L.length / n), b = Math.floor((k + 1) * L.length / n), h = L === YOLAC[3] ? L : L.slice(a, b), s = h.filter(q => !sonlar.includes(q[1])); const q = pick(s.length ? s : h); sonlar.push(q[1]); if (sonlar.length > 40) sonlar.shift(); return q; }
-function gorev(l, k, ctx){ const [en, yaz] = soru(l, k), B0 = oku(yaz), T = new Tepsi(B0); let say = 0, gec = [], bitti = false; const sy = S(sv, `<g transform="translate(170 0)">${levhaS(0, 330, 'Hamle: 0').replace('</text>', '</text>')}${levhaS(0, 390, `En az: ${en}`)}</g>`).querySelector('text');
+function gorev(l, k, ctx){ const [en, yaz] = soru(l, k), B0 = oku(yaz), T = new Tepsi(B0); let say = 0, gec = [], bitti = false; const lv = S(sv, `<g pointer-events="none">${levhaS(0, 0, 'Hamle: 0')}${levhaS(0, 0, `En az: ${en}`)}</g>`), sy = lv.querySelector('text'); T.lev = () => { const [a, b] = lv.children; a.setAttribute('transform', DK ? 'translate(500 5) scale(1.25)' : 'translate(170 330)'); b.setAttribute('transform', DK ? 'translate(700 5) scale(1.25)' : 'translate(170 390)'); }; T.lev();
   setInstr('Blokları kaydır, kırmızı arabaya yol aç.|Yatık bloklar sağa sola, dik bloklar yukarı aşağı kayar. Bloklar havaya kalkmaz.');
   const yaz_ = () => { sy.textContent = `Hamle: ${say}`; };
   const bak = async () => { if (T.B[0][0] !== 4 || bitti) return; bitti = true; KILIT = true; AKTIF.hata += say > en * 3 ? 2 : say > en * 2 ? 1 : 0; await T.cik(); ctx.dogru(say <= en ? 'En az hamleyle yolu açtın!' : 'Yol açıldı, araba çıktı!', `${say} hamle<small>En az ${en} hamleyle olur.</small>`, 1900); };

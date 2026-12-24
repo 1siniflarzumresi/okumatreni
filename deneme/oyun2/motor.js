@@ -222,7 +222,7 @@ function harita(){
 
 /* ---------- aç / kapat, yön uyarısı ---------- */
 function ac(yer){ app.hidden = false; document.body.style.overflow = 'hidden';
-  try { const el = document.documentElement; if (matchMedia('(pointer: coarse)').matches && el.requestFullscreen) el.requestFullscreen().catch(() => {}); } catch(e){}
+  try { const el = document.documentElement; if (matchMedia('(pointer: coarse)').matches && el.requestFullscreen && !(DUNYA.haritasiz && innerHeight > innerWidth)) el.requestFullscreen().catch(() => {}); } catch(e){}
   yonKontrol(); if (yer && YER[yer]) SAYFA = YER[yer].sayfa || 1; if (DUNYA.haritasiz) return DUNYA.haritasiz(yer); harita(); if (yer && YER[yer]) yerSec(yer); }
 function kapat(){ GEN++; try { speechSynthesis.cancel(); } catch(e){} app.hidden = true; document.body.style.overflow = ''; sv.innerHTML = ''; try { if (document.fullscreenElement) document.exitFullscreen(); } catch(e){} }
 let YON_GEC = false;
