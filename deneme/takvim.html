@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Haftalık Takvim · Ladin Ormanı</title>
-<meta name="description" content="1. sınıf 2026-2027 haftalık takvimi: MEB yıllık planlarına göre Türkçe, Matematik ve Hayat Bilgisi konuları.">
+<meta name="description" content="1, 2, 3 ve 4. sınıf 2026-2027 haftalık takvimi: MEB yıllık planlarına göre derslerin konuları ve o haftanın çalışma kâğıtları.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ladin Ormanı">
 <meta property="og:title" content="Haftalık Takvim · Ladin Ormanı">
-<meta property="og:description" content="1. sınıf 2026-2027 haftalık takvimi: MEB yıllık planlarına göre Türkçe, Matematik ve Hayat Bilgisi konuları.">
+<meta property="og:description" content="1, 2, 3 ve 4. sınıf 2026-2027 haftalık takvimi: MEB yıllık planlarına göre derslerin konuları ve o haftanın çalışma kâğıtları.">
 <meta property="og:url" content="https://1siniflarzumresi.github.io/okumatreni/deneme/takvim.html">
 <meta property="og:image" content="https://1siniflarzumresi.github.io/okumatreni/deneme/paylasim.png">
 <meta property="og:locale" content="tr_TR">
@@ -41,6 +41,10 @@
 .tatil{background:var(--kum);text-align:center;padding:14px;border-radius:18px;border:2px dashed var(--ahsap-2);font-weight:900;color:var(--vurgu-yazi)}
 .tatil .gunler{justify-content:center}
 .tatil.simdi{border-style:solid}
+.sekmeler{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 0}.sekmeler .sekme{cursor:pointer;font-family:inherit;font-weight:700;background:#fff;border-radius:999px;padding:8px 24px}
+.dersler{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.dersler .ders{display:flex;flex-direction:column}
+.kagida{margin-top:auto;padding-top:6px;font-weight:700;color:var(--lac,#22306E);min-height:36px;display:inline-flex;align-items:center;align-self:flex-start}
+.ders .konu a.harf{text-decoration:none;padding:4px 10px;min-width:40px;box-sizing:border-box}
 </style>
 <link rel="stylesheet" href="gorunum.css">
 </head>
@@ -50,11 +54,12 @@
   <nav aria-label="Ana menü"><a class="ders-l" href="index.html#turkce">Türkçe</a><a class="ders-l" href="index.html#matematik">Matematik</a><a class="ders-l" href="index.html#hayat_bilgisi">Hayat Bilgisi</a><a href="konu-anlatimi.html">Konu Anlatımı</a><a href="oyunlar.html">Oyunlar</a><a href="akil-zeka.html">Zekâ Oyunları</a><a href="takvim.html" aria-current="page">Takvim</a><span class="ayrac-m"></span></nav><span id="uye-alani"></span>
 </div></header>
 
-<section class="manzara"><div class="kap"><div class="yazi"><h1>Haftalık Takvim</h1><br><p>1. sınıf · 2026-2027 · MEB yıllık planlarına göre Türkçe, Matematik ve Hayat Bilgisi</p></div><img class="mas" src="../maskot/goster.webp" alt=""></div></section>
+<section class="manzara"><div class="kap"><div class="yazi"><h1>Haftalık Takvim</h1><br><p id="aciklama">2026-2027 · MEB yıllık planlarına göre her haftanın konuları</p></div><img class="mas" src="../maskot/goster.webp" alt=""></div></section>
 
 <main class="kap">
+  <div class="sekmeler" id="siniflar" role="group" aria-label="Sınıf"></div>
   <div class="arac">
-    <a class="dugme" href="#simdi">Bu haftaya git</a>
+    <button type="button" class="dugme" id="bugun">Bu haftaya git</button>
     <label class="dugme ikincil" style="cursor:pointer"><input type="checkbox" id="kodgoster" style="margin:0"> Öğrenme çıktısı kodlarını göster</label>
   </div>
   <div class="haftalar" id="haftalar"><div class="bos">Takvim yükleniyor…</div></div>
@@ -70,14 +75,18 @@
   function e(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function kodlar(c){ return kg.checked && L(c).length ? '<div class="kodlar">' + L(c).map(function(k){ return '<span class="kod" title="'+e(k.ad||"")+'">'+e(k.kod)+'</span>'; }).join("") + '</div>' : ""; }
   function gunler(g){ return L(g).length ? '<div class="gunler">' + L(g).map(function(x){ return '<span class="gun">'+e(x)+'</span>'; }).join("") + '</div>' : ""; }
-  function ders(sinif, ad, x, harfli){
+  // Planda konu yazmayan haftada o haftanın kâğıdındaki konu gösterilir
+  function kagit(d, h){ return MATS.filter(function(m){ return (m.sinif || 1) === SINIF && m.ders === d && m.hafta === h && !m.harfler && !/paket/.test(m.id); })[0]; }
+  function ders(sinif, ad, x, d, hafta){
     if (!x) return "";
+    var harfli = SINIF === 1 && d === "turkce", K = kagit(d, hafta);
     var u = L(x.unite || x.tema).map(LADIN.baslik).join(" → ");
-    var h = harfli && L(x.harfler).length ? '<p class="konu">' + L(x.harfler).map(function(c){ return '<span class="harf">'+e(c)+'</span>'; }).join("") + '</p>' : "";
-    var k = L(x.konu).length ? '<p class="konu">' + e(L(x.konu).join(" · ")) + '</p>' : "";
-    return '<div class="ders '+sinif+'"><h3>'+ad+'</h3><p class="unite">'+e(u)+'</p>'+h+k+kodlar(x.ciktilar)+'</div>';
+    var h = harfli && L(x.harfler).length ? '<p class="konu">' + L(x.harfler).map(function(c){ return '<a class="harf" href="index.html#1-turkce-'+encodeURIComponent(c)+'" title="'+e(c)+' harfinin çalışma kâğıdı">'+e(c)+'</a>'; }).join("") + '</p>' : "";
+    var ko = L(x.konu).length ? L(x.konu).join(" · ") : K && K.konu || "", k = ko ? '<p class="konu">' + e(ko) + '</p>' : "";
+    if (K && !harfli) h += '<a class="kagida" href="index.html#'+SINIF+'-'+d+'-'+hafta+'">'+(SINIF > 1 ? 'Konu ve çalışma kâğıdı' : 'Çalışma kâğıdı')+'</a>';
+    return '<div class="ders '+sinif+'"><h3>'+ad+'</h3>'+(u ? '<p class="unite">'+e(u)+'</p>' : '')+(harfli ? h+k : k)+kodlar(x.ciktilar)+(harfli ? '' : h)+'</div>';
   }
-  var TK = null;
+  var TK = null, MATS = [], SINIF = 1, DERS = [["turkce","tr","Türkçe"],["matematik","mat","Matematik"],["hayat_bilgisi","hb","Hayat Bilgisi"],["fen_bilimleri","fen","Fen Bilimleri"],["sosyal_bilgiler","sos","Sosyal Bilgiler"]];
   function ciz(){
     var bu = LADIN.buHafta(TK);
     kutu.innerHTML = TK.haftalar.map(function(h){
@@ -85,16 +94,28 @@
       if (h.tatil) return '<div class="tatil'+s+'">'+e(h.etiket)+' · '+e(h.tarih)+gunler(h.belirli_gunler)+'</div>';
       var d = h.dersler;
       return '<article class="kart hafta'+s+'"><div class="hafta-ust"><h2>'+h.hafta+'. hafta</h2><span class="tarih">'+e(h.tarih)+'</span>'+(h===bu?'<span class="etiket">Bu hafta</span>':'')+'</div>'
-        + '<div class="dersler">' + ders("tr","Türkçe",d.turkce,true) + ders("mat","Matematik",d.matematik) + ders("hb","Hayat Bilgisi",d.hayat_bilgisi) + '</div>'
+        + '<div class="dersler">' + DERS.map(function(q){ return ders(q[1], q[2], d[q[0]], q[0], h.hafta); }).join("") + '</div>'
         + gunler(h.belirli_gunler) + '</article>';
     }).join("");
   }
   kg.checked = LADIN.oku("ladin_kodlar", false);
   kg.addEventListener("change", function(){ LADIN.sakla("ladin_kodlar", kg.checked); if (TK) ciz(); });
-  LADIN.takvimYukle().then(function(tk){
-    TK = tk; ciz();
-    var s = document.getElementById("simdi"); if (s && !location.hash) s.scrollIntoView({block:"start"});
-  }).catch(function(){ kutu.innerHTML = '<div class="bos">Takvim yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.</div>'; });
+  var sek = document.getElementById("siniflar");
+  sek.innerHTML = [1,2,3,4].map(function(n){ return '<button type="button" class="sekme" data-n="'+n+'">'+n+'. Sınıf</button>'; }).join("");
+  function gitSimdi(yumusak){ var s = document.getElementById("simdi"); if (s) s.scrollIntoView({block:"start", behavior: yumusak ? "smooth" : "auto"}); }
+  function ac(n, git){
+    SINIF = n; LADIN.sakla("ladin_sinif", n); history.replaceState(null, "", "#" + n);
+    sek.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", +b.dataset.n === n); });
+    Promise.all([LADIN.takvimYukle(n), LADIN.materyalYukle()]).then(function(r){
+      if (SINIF !== n) return;
+      TK = r[0]; MATS = r[1] || []; ciz();
+      if (git) gitSimdi();
+    }).catch(function(){ kutu.innerHTML = '<div class="bos">Takvim yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.</div>'; });
+  }
+  sek.addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) ac(+b.dataset.n); });
+  document.getElementById("bugun").addEventListener("click", function(){ gitSimdi(true); });
+  var ilk = +location.hash.slice(1) || +LADIN.oku("ladin_sinif", 1);
+  ac(ilk >= 1 && ilk <= 4 ? ilk : 1, false);
 })();
 </script>
 </body>

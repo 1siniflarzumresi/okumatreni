@@ -144,23 +144,28 @@
     3:["oyunlar-3.html","Kâşif Adası","Matematik, Türkçe, Fen Bilimleri ve Hayat Bilgisi oyunları"], 4:["oyunlar-4.html","Balon Yolculuğu","Matematik, Türkçe, Fen ve Sosyal Bilgiler oyunları"]};
   function oyunCiz(){ var o = OYUN[sinif], a = $("oyun-serit"); a.href = o[0];
     a.innerHTML = '<img src="kapak/'+sinif+'.webp" alt=""><span><b>'+o[1]+'</b><small>'+sinif+'. sınıf · '+o[2]+'</small></span><span class="dugme">Oyunlara git</span>'; }
+  function buHarf(){ var h = TK ? LADIN.buHafta(TK) : null; return h && !h.tatil && h.dersler.turkce ? LADIN.liste(h.dersler.turkce.harfler) : []; }
+  // Adres seçimi tutar (#3-matematik-15): geri tuşu bir adım geri götürür, girişten dönünce aynı kâğıt açılır
+  var kur = false;
+  function adres(){ if (kur) return; var h = "#" + [sinif, ders, sec].filter(function(x){ return x != null; }).map(encodeURIComponent).join("-"); if (h !== location.hash) history.pushState(null, "", h); }
   function sinifSec(s){
-    sinif = s; ders = null; oyunCiz();
+    sinif = s; ders = null; sec = null; oyunCiz(); LADIN.sakla("ladin_sinif", s);
     document.querySelectorAll("[data-sinif]").forEach(function(b){ b.setAttribute("aria-pressed", +b.dataset.sinif === s); });
     dersleriCiz();
     ["a3","a4"].forEach(function(i){ $(i).classList.add("kilitli"); }); $("serit").innerHTML = ""; $("kagitlar").innerHTML = ""; $("konu-alan").innerHTML = "";
+    if (!kur) { adres(); $("a2").scrollIntoView({behavior:"smooth", block:"start"}); }
   }
   var $ = function(id){ return document.getElementById(id); };
 
   function dersSec(d){
-    ders = d; sec = null;
+    ders = d; sec = null; adres();
     document.querySelectorAll("[data-ders]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.ders === d); });
     document.body.style.setProperty("--renk", RENK[d][0]); document.body.style.setProperty("--renk-a", RENK[d][1]);
     $("a3").classList.remove("kilitli");
     var s = $("serit");
     if (harfli()) {
-      $("a3-baslik").textContent = "Sınıfın hangi harfte?"; $("a3-not").textContent = "";
-      s.innerHTML = '<div class="durak-serit">' + HARF.map(function(h){ return '<button class="durak" data-s="'+h+'">'+h+'</button>'; }).join("") + '</div>';
+      var hw = buHarf(); $("a3-baslik").textContent = "Sınıfın hangi harfte?"; $("a3-not").textContent = hw.length ? "Sarı olan bu haftanın harfi." : "";
+      s.innerHTML = '<div class="durak-serit">' + HARF.map(function(h){ return '<button class="durak'+(hw.indexOf(h) >= 0 ? ' bu' : '')+'" data-s="'+h+'">'+h+'</button>'; }).join("") + '</div>';
     } else {
       $("a3-baslik").textContent = "Konunu seç"; $("a3-not").textContent = buHafta ? "Sarı olan bu haftanın konusu." : "";
       var L = MATS.filter(function(m){ return (m.sinif || 1) === sinif && m.ders === d && m.hafta; }), html = "", son = null;
@@ -169,7 +174,8 @@
         var ad = m.baslik.replace(/^\d+\. Hafta · /, "");
         html += '<button class="konu-sec'+(m.hafta === buHafta ? ' bu' : '')+'" data-s="'+m.hafta+'"><b>'+(m.konu || ad)+'</b><small>'+m.hafta+'. hafta'+(m.konu && m.konu !== ad ? ' · '+ad : '')+'</small></button>';
       });
-      s.innerHTML = html + (son !== null ? '</div></div>' : '');
+      var bm = L.filter(function(m){ return m.hafta === buHafta; })[0];
+      s.innerHTML = (bm ? '<button class="bu-hafta" data-s="'+bm.hafta+'"><small>Bu hafta</small><b>'+(bm.konu || bm.baslik.replace(/^\d+\. Hafta · /, ""))+'</b><span>Aç</span></button>' : "") + html + (son !== null ? '</div></div>' : '');
     }
     $("a4").classList.add("kilitli"); $("kagitlar").innerHTML = ""; $("konu-alan").innerHTML = "";
     $("a3").scrollIntoView({behavior:"smooth", block:"start"});
@@ -179,7 +185,7 @@
     return '<div class="on"><img src="'+DOSYA(m.resim)+'" alt="" loading="lazy"></div><b>'+m.baslik.replace(/^\d+\. Hafta · /,"")+'</b><a class="indir" href="'+DOSYA(m.dosya)+'">Çalışma kâğıdını indir (PDF)</a>';
   }
   function adimSec(v){
-    sec = v;
+    sec = v; adres();
     document.querySelectorAll("#serit [data-s]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.s === String(v)); });
     var l = MATS.filter(function(m){ return (m.sinif || 1) === sinif && m.ders === ders && !m.harfler && !/paket/.test(m.id) && (harfli() ? m.harf === v : String(m.hafta) === String(v)); });
     var m0 = l[0] || {};
@@ -208,14 +214,24 @@
   $("dersler").addEventListener("click", function(e){ var b = e.target.closest("[data-ders]"); if (b) dersSec(b.dataset.ders); });
   $("serit").addEventListener("click", function(e){ var b = e.target.closest("[data-s]"); if (b) adimSec(harfli() ? b.dataset.s : +b.dataset.s); });
   $("siniflar").addEventListener("click", function(e){ var b = e.target.closest("[data-sinif]"); if (b) sinifSec(+b.dataset.sinif); });
-  oyunCiz();
+  kur = true; sinifSec(Math.min(4, Math.max(1, +LADIN.oku("ladin_sinif", 1) || 1))); kur = false;
   Promise.all([LADIN.takvimYukle().catch(function(){ return null; }), LADIN.materyalYukle()]).then(function(r){
     TK = r[0]; MATS = r[1] || []; var h = TK ? LADIN.buHafta(TK) : null; buHafta = h && !h.tatil ? h.hafta : null;
     dersleriCiz(); hashAc();
   });
   // Menüden gelen ders: index.html#turkce / #matematik
-  function hashAc(){ var d = location.hash.slice(1); if (RENK[d] && MATS.length) { if (!DERS_AD[sinif][d]) sinifSec(1); dersSec(d); } }
-  addEventListener("hashchange", hashAc);
+  // ya da doğrudan seçim: #3-matematik-15, #1-turkce-A
+  function hashAc(){
+    if (!MATS.length) return; var p = location.hash.slice(1).split("-").map(decodeURIComponent), s = /^[1-4]$/.test(p[0]) ? +p.shift() : sinif, d = p[0], v = p[1];
+    if (d && !RENK[d]) return;
+    kur = true;
+    if (d && !DERS_AD[s][d]) s = d === "hayat_bilgisi" ? 3 : 4;
+    if (s !== sinif || !d) sinifSec(s);
+    if (d) { dersSec(d); if (v && $("serit").querySelector('[data-s="'+CSS.escape(v)+'"]')) adimSec(harfli() ? v : +v); }
+    else if (location.hash) $("a2").scrollIntoView({block:"start"});
+    kur = false;
+  }
+  addEventListener("popstate", hashAc);
 })();
 </script>
 </body>

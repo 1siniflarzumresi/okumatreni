@@ -31,11 +31,13 @@
 .dizin ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:3px}
 .dizin a{color:var(--yazi);text-decoration:none;font-weight:700}.dizin a:hover{color:var(--g);text-decoration:underline}
 .dizin .s{font-size:12px;color:var(--soluk);font-weight:400;margin-left:4px}
+.suzgec{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.suzgec button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:999px;background:#fff;color:#22306E;padding:8px 18px;min-height:44px;cursor:pointer;box-shadow:0 0 0 2px #CDE3F2 inset}.suzgec button[aria-pressed="true"]{background:#22306E;color:#fff;box-shadow:none}
+.dizin li{padding:3px 0}.basa{position:fixed;right:16px;bottom:18px;z-index:5;border:0;border-radius:999px;background:#22306E;color:#fff;font:inherit;font-weight:700;padding:12px 18px;min-height:46px;cursor:pointer;box-shadow:0 4px 0 #121b45}.basa[hidden]{display:none}
 .konular{display:flex;flex-direction:column;gap:12px;padding-bottom:40px}
 .konu-pdf{margin:0 0 20px;text-align:right}
-body.yazdir .ust,body.yazdir .manzara,body.yazdir .alt,body.yazdir .baslik,body.yazdir .sekmeler,body.yazdir .dizin{display:none}body.yazdir{background:#fff}body.yazdir .konu{box-shadow:none;border:2px solid #e3ecf5}
+body.yazdir .ust,body.yazdir .manzara,body.yazdir .alt,body.yazdir .baslik,body.yazdir .sekmeler,body.yazdir .suzgec,body.yazdir .basa,body.yazdir .dizin{display:none}body.yazdir{background:#fff}body.yazdir .konu{box-shadow:none;border:2px solid #e3ecf5}
 
-@media print{.ust,.manzara,.alt,.dizin,.sekmeler,.baslik{display:none}}
+@media print{.suzgec,.basa,.ust,.manzara,.alt,.dizin,.sekmeler,.baslik{display:none}}
 </style>
 <link rel="stylesheet" href="gorunum.css">
 </head>
@@ -49,9 +51,11 @@ body.yazdir .ust,body.yazdir .manzara,body.yazdir .alt,body.yazdir .baslik,body.
 
 <main class="kap">
   <div class="sekmeler" id="sekmeler"></div>
+  <div class="suzgec" id="suzgec" role="group" aria-label="Sınıf"></div>
   <div class="dizin" id="dizin"></div>
   <div class="konular" id="konular"></div>
 </main>
+<button type="button" class="basa" id="basa" hidden>Konu listesi</button>
 
 <footer class="alt"><div class="kap"><span>Ladin Ormanı · MEB programlarına uygun materyaller</span><a href="kvkk.html">KVKK Aydınlatma Metni</a></div></footer>
 
@@ -68,27 +72,37 @@ body.yazdir .ust,body.yazdir .manzara,body.yazdir .alt,body.yazdir .baslik,body.
   var SEKME = [["dil","Dil Bilgisi","Aa"],["mat","Matematik","12"],["hb","Hayat Bilgisi",'<img src="oyun2/r/yaprak.webp" alt="">'],["fen","Fen Bilimleri",'<img src="oyun2/h/mikroskop.webp" alt="">'],["sb","Sosyal Bilgiler",'<img src="oyun4/k/parsomen.webp" alt="">']];
   var sek = document.getElementById("sekmeler"), dizin = document.getElementById("dizin"), konular = document.getElementById("konular");
   sek.innerHTML = SEKME.map(function(s){ return '<button type="button" class="sekme" data-s="'+s[0]+'"><span>'+s[2]+'</span>'+s[1]+'</button>'; }).join("");
+  // Sınıf süzgeci: "1-2. sınıf" yazan konu iki sınıfta da görünür
+  var suz = document.getElementById("suzgec"), SIN = +LADIN.oku("ladin_konu_sinif", 0) || 0, simdiki = "dil";
+  function sinifta(k, n){ var m = String(k.sinif).match(/\d/g) || []; return !n || (n >= +m[0] && n <= +m[m.length - 1]); }
   function ciz(ad){
-    var D = window.KONU[ad]; if (!D) return;
+    var D = window.KONU[ad]; if (!D) return; simdiki = ad;
+    var VAR = [1,2,3,4].filter(function(n){ return D.K.some(function(k){ return sinifta(k, n); }); }), n = VAR.indexOf(SIN) >= 0 ? SIN : 0, LISTE = D.K.filter(function(k){ return sinifta(k, n); });
+    suz.innerHTML = VAR.length < 2 ? "" : [0].concat(VAR).map(function(x){ return '<button type="button" data-n="'+x+'" aria-pressed="'+(x === n)+'">'+(x ? x + ". sınıf" : "Hepsi")+'</button>'; }).join("");
     sek.querySelectorAll(".sekme").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.s === ad); });
     document.getElementById("aciklama").textContent = D.aciklama;
-    var dz = {}; D.K.forEach(function(k){ (dz[k.grup] = dz[k.grup] || []).push('<li><a href="#'+k.id+'">'+k.baslik+'</a><span class="s">'+k.sinif+'</span></li>'); });
+    var dz = {}; LISTE.forEach(function(k){ (dz[k.grup] = dz[k.grup] || []).push('<li><a href="#'+k.id+'">'+k.baslik+'</a><span class="s">'+k.sinif+'</span></li>'); });
     dizin.innerHTML = Object.keys(D.GRUP).filter(function(g){ return dz[g]; }).map(function(g){
       return '<section style="--g:'+D.GRUP[g].g+'"><h2>'+D.GRUP[g].ad+'</h2><ol>'+dz[g].join("")+'</ol></section>'; }).join("");
-    konular.innerHTML = D.K.map(function(k, i){ return KONU_CIZ(ad, k.id, i + 1) + '<p class="konu-pdf"><a class="dugme ikincil" href="'+KONU_PDF(ad, k.id)+'">Bu konuyu PDF olarak indir</a></p>'; }).join("");
+    konular.innerHTML = LISTE.map(function(k, i){ return KONU_CIZ(ad, k.id, i + 1) + '<p class="konu-pdf"><a class="dugme ikincil" href="'+KONU_PDF(ad, k.id)+'">Bu konuyu PDF olarak indir</a></p>'; }).join("");
   }
   sek.addEventListener("click", function(e){ var b = e.target.closest(".sekme"); if (b) { history.replaceState(null, "", "#" + b.dataset.s); ciz(b.dataset.s); } });
+  suz.addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) { SIN = +b.dataset.n; LADIN.sakla("ladin_konu_sinif", SIN); ciz(simdiki); } });
+  var basa = document.getElementById("basa"); basa.onclick = function(){ sek.scrollIntoView({behavior:"smooth", block:"start"}); };
+  addEventListener("scroll", function(){ basa.hidden = konular.getBoundingClientRect().top > 0; }, {passive:true});
   // #dil, #mat, bir konunun kimliği (#hece) ya da ?yazdir=mat:toplama (PDF üretimi için tek konu)
   var y = new URLSearchParams(location.search).get("yazdir");
   if (y) { var p = y.split(":"); document.body.classList.add("yazdir"); konular.innerHTML = KONU_CIZ(p[0], p[1], 0); return; }
   function hashAc(){
     var h = location.hash.slice(1);
     if (window.KONU[h]) return ciz(h);
-    var sahip = KONU_SAHIP(h);
+    var sahip = KONU_SAHIP(h); if (sahip) SIN = 0;
     ciz(sahip || "dil");
     if (sahip) { var el = document.getElementById(h); if (el) el.scrollIntoView(); }
   }
   hashAc();
+  // Açık sayfada başka bir konunun bağlantısı gelirse; listedeki konuya dokunmak süzgeci bozmaz
+  addEventListener("hashchange", function(){ if (!document.getElementById(location.hash.slice(1))) hashAc(); });
 })();
 </script>
 </body>

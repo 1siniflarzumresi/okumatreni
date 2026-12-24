@@ -88,7 +88,7 @@ export function girisAdresi(ek) {
 }
 
 // ---- işlemler ----
-function gerek() { if (!auth) throw Object.assign(new Error("kapali"), { code: "ladin/kapali" }); }
+function gerek() { if (!auth) throw Object.assign(new Error("kapali"), { code: D.hata ? "ladin/baglanti" : "ladin/kapali" }); }
 function yeniBelge(ad, eposta, ogretmenTalebi) {
   // "rol" bilerek YOK: istemci rol yazamaz, Firestore kuralları da reddeder.
   return { ad: String(ad).trim().slice(0, 60), eposta, ogretmenTalebi: !!ogretmenTalebi, kvkkOnay: F.serverTimestamp(), olusturma: F.serverTimestamp() };
@@ -163,6 +163,7 @@ const HATA = {
   "auth/unauthorized-domain": "Bu site adresi giriş için yetkilendirilmemiş.",
   "permission-denied": "Bu işlem için yetkiniz yok.",
   "unavailable": "Sunucuya ulaşılamadı. Biraz sonra yeniden deneyin.",
+  "ladin/baglanti": "Giriş hizmetine ulaşılamadı. Okul ağı engelliyor olabilir; başka bir ağdan ya da biraz sonra yeniden deneyin.",
   "ladin/kapali": "Üyelik henüz açılmadı.",
   "ladin/oturum-yok": "Önce giriş yapın."
 };
@@ -202,6 +203,8 @@ export function indirmeEngeli() {
 }
 
 document.addEventListener("click", async ev => {
+  // Giriş düğmesi, tıklandığı andaki sayfaya (seçili sınıf, ders ve konuya) döndürür
+  const gd = ev.target.closest && ev.target.closest("#uye-alani a.uye-giris"); if (gd) gd.href = girisAdresi(D.asama === "eksik" ? "tamamla" : undefined);
   const cikisDugme = ev.target.closest && ev.target.closest("[data-uye-cikis]");
   if (cikisDugme) { ev.preventDefault(); try { await cikis(); } catch (e) { console.error(e); } return; }
   const a = ev.target.closest && ev.target.closest("a[href]");

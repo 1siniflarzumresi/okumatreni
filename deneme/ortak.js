@@ -19,11 +19,12 @@ var LADIN = (function(){
     return null;
   }
 
-  var _takvim = null;
-  function takvimYukle(){
-    if (_takvim) return _takvim;
-    _takvim = fetch("veri/takvim.json?t=" + Date.now(), {cache: "no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); });
-    return _takvim;
+  var _takvim = {};
+  function takvimYukle(sinif){
+    var s = sinif > 1 ? "-" + sinif : "";
+    if (_takvim[s]) return _takvim[s];
+    _takvim[s] = fetch("veri/takvim" + s + ".json?t=" + Date.now(), {cache: "no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); });
+    return _takvim[s];
   }
   function materyalYukle(){
     return fetch("veri/materyaller.json?t=" + Date.now(), {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; });

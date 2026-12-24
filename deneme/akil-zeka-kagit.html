@@ -13,7 +13,7 @@
 <style>
 @font-face{font-family:TTKB;src:url(fontlar/ttkb.ttf) format("truetype");font-display:swap}
 .ayar{background:#fff;border-radius:24px;box-shadow:0 5px 0 #d6e6f2;padding:20px 24px;margin:22px 0}
-.ayar h1{margin:0 0 12px}.secenek{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.ayar h1{margin:0 0 12px}@media (max-width:640px){.ayar{padding:16px}body:not(.yazdir) .secenek button{padding:7px 14px 9px;min-height:44px;font-size:15px;border-radius:14px}.is button{font-size:16px;padding:11px 20px}}.secenek{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .secenek button{all:unset;cursor:pointer;padding:9px 18px;border-radius:999px;background:#eaf3fb;color:#22306E;font-weight:700;font-size:16px}
 .secenek button[aria-pressed=true]{background:#22306E;color:#fff}.secenek button:focus-visible,.is button:focus-visible{outline:3px solid #f4a100;outline-offset:2px}
 .is{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}.is button{all:unset;cursor:pointer;padding:12px 26px;border-radius:999px;font-weight:700;font-size:18px;background:#D8432B;color:#fff;box-shadow:0 4px 0 #a12d1a}.is button.alt{background:#fff;color:#22306E;box-shadow:0 0 0 2px #22306E inset}

@@ -80,6 +80,8 @@ footer.alt .kap{padding-block:14px 26px;font-size:15px}footer.alt a{color:#1E4A2
 .oyun-serit .dugme{margin-left:auto;background:var(--mercan);box-shadow:0 5px 0 #A92F1B;font-size:18px;padding:12px 26px;white-space:nowrap}
 .durak-serit{flex-wrap:wrap;overflow:visible;gap:12px 10px;padding:4px 2px 12px}
 .durak{border:0;min-width:64px;height:66px;border-radius:20px;font:400 36px/1 var(--bas);-webkit-text-stroke:.02em currentColor;color:var(--lac);padding:0 12px 6px;box-shadow:inset 0 -7px 0 #D5E8F5,0 0 0 2px #E3F0F9}
+.durak.bu{background:var(--sari-a);box-shadow:inset 0 -7px 0 #EFD27A,0 0 0 3px var(--sari)}
+.bu-hafta{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;width:100%;background:var(--sari-a);border-radius:22px;padding:14px 18px 18px;margin:0 0 24px;box-shadow:0 0 0 3px var(--sari),0 7px 0 1px #E3B02F;color:var(--lac)}.bu-hafta small{font-size:15px;font-weight:700;width:100%}.bu-hafta b{flex:1;min-width:0;font-size:20px;line-height:1.3}.bu-hafta span{background:var(--kirmizi,#D8432B);color:#fff;font-weight:700;border-radius:999px;padding:9px 22px}.bu-hafta:focus-visible{outline:3px solid var(--lac);outline-offset:5px}
 .durak[aria-pressed="true"]{background:var(--sari);color:var(--lac);box-shadow:inset 0 -7px 0 #E3B02F}
 .konu-grup{margin-bottom:26px}
 .konu-grup h3{font-size:26px;color:var(--lac);margin-bottom:12px}
@@ -99,7 +101,7 @@ footer.alt .kap{padding-block:14px 26px;font-size:15px}footer.alt a{color:#1E4A2
 .panel .indir{background:var(--mercan);box-shadow:0 5px 0 #A92F1B;font-size:17px;padding:12px 24px}
 
 /* konu anlatımı */
-.sekmeler{gap:12px;margin:26px 0 8px}
+.sekmeler{gap:12px;margin:26px 0 8px;scroll-margin-top:92px}
 .sekme{border:0;font-size:18px;padding:8px 24px 8px 10px;min-height:60px;color:var(--lac);box-shadow:0 5px 0 #CDE3F2}
 .sekme span{width:44px;height:44px;border-radius:50%;font:400 24px/1 var(--bas);color:#17659D}.sekme span img{width:34px;height:34px;object-fit:contain}
 .sekme[aria-pressed="true"]{background:var(--sari);color:var(--lac);box-shadow:0 5px 0 #E3B02F}
@@ -114,8 +116,9 @@ body:not(.yazdir) .konu-ust .no{width:54px;height:54px;border-radius:18px;font:4
 body:not(.yazdir) .konu-ust h3{font-size:clamp(26px,3.4vw,36px)}
 body:not(.yazdir) .ornek{border-radius:24px}
 body:not(.yazdir) .dikkat{border:0;border-radius:20px;padding:14px 18px}
-body:not(.yazdir) .secenek button{border:0;border-radius:18px;padding:10px 22px 12px;min-height:54px;color:var(--lac);background:var(--mavi-a);box-shadow:0 4px 0 #BBD9EC}
-body:not(.yazdir) .secenek button:hover{background:#D3EAF9}
+body:not(.yazdir) .secenek button{box-sizing:border-box;border:0;border-radius:18px;padding:10px 22px 12px;min-height:54px;color:var(--lac);background:var(--mavi-a);box-shadow:0 4px 0 #BBD9EC}
+body:not(.yazdir) .secenek button[aria-pressed="true"],body:not(.yazdir) .secenek button[aria-pressed="true"]:hover{background:var(--lac);color:#fff;box-shadow:0 4px 0 #121b45}
+body:not(.yazdir) .secenek button:not([aria-pressed="true"]):hover{background:#D3EAF9}
 body:not(.yazdir) .secenek button.dogru{background:#D9F3DF;color:#176B3A;box-shadow:0 4px 0 #9BD9A5}
 body:not(.yazdir) .secenek button.yanlis{background:#FFE1DA;color:#A93A22;box-shadow:0 4px 0 #F3B3A5}
 
@@ -126,7 +129,7 @@ body:not(.yazdir) .secenek button.yanlis{background:#FFE1DA;color:#A93A22;box-sh
 .hafta-ust h2{font-size:30px}
 .hafta.simdi{border:0;box-shadow:0 0 0 5px var(--sari),0 11px 0 4px #E3B02F}
 .dersler{gap:14px}
-.dersler .ders{border:0;border-radius:20px;padding:14px 18px;background:#FFE9E3}.dersler .ders.mat{background:var(--mavi-a)}.dersler .ders.hb{background:#E2F5E5}
+.dersler .ders{border:0;border-radius:20px;padding:14px 18px;background:#FFE9E3}.dersler .ders.mat{background:var(--mavi-a)}.dersler .ders.hb{background:#E2F5E5}.dersler .ders.fen{background:#EFE8FB}.dersler .ders.sos{background:#FFF3D1}
 body:not(.yazdir) .ders h3{font-size:21px;margin-bottom:4px}
 .ders .unite{font-weight:700}
 .harf{background:var(--sari);color:var(--lac);font:400 24px/1 var(--bas);border-radius:12px;padding:5px 10px 8px;min-width:40px}
@@ -196,7 +199,8 @@ body:not(.yazdir) .sonuc-ic h2{color:var(--lac)}
 @media (max-width:760px){
   .ust a.uye-giris{font-size:14px;padding:6px 12px;min-height:40px}
   .ust .kap{min-height:0;gap:0 8px}.logo{font-size:24px;height:50px;gap:5px}.logo img{width:34px;height:46px}
-  .ust nav a,.ust nav a.ders-l{font-size:15px;padding:7px 13px;min-height:40px}
+  /* telefonda ders bağlantıları ana sayfadaki 2. adımda; menü kaydırmadan sığar */
+  .ust nav{justify-content:space-between;gap:0}.ust nav a.ders-l{display:none}.ust nav a:not(.ders-l){font-size:clamp(12.5px,3.65vw,16px);padding:7px clamp(4px,1.7vw,14px);min-height:44px;white-space:nowrap}.ust nav .ayrac-m{display:none}
   .adim{scroll-margin-top:120px}
   .manzara .kap{gap:8px;min-height:170px}.manzara .yazi{padding:16px 0 34px}.manzara p{font-size:15px;padding:7px 13px}.manzara .mas{height:132px;margin-bottom:12px}
   .dunyalar{grid-template-columns:1fr 1fr;gap:18px 12px}.dunya{border-radius:26px;padding:7px 7px 14px}.dunya img{border-radius:20px}.dunya b{font-size:26px;padding:9px 7px 0}.dunya span{font-size:14px;padding:4px 7px 0}
@@ -205,7 +209,7 @@ body:not(.yazdir) .sonuc-ic h2{color:var(--lac)}
   .yerler{grid-template-columns:1fr 1fr;gap:18px 12px}.yerk{border-radius:26px;padding:7px 7px 13px}.yerk>img{border-radius:20px}.yerk .ic{padding:9px 6px 0}.yerk b{font-size:24px}.yerk small{font-size:14px}.yerk .yil{font-size:14px;letter-spacing:0}
   .kahraman .fon{aspect-ratio:1.5}.kahraman .mas{height:44%}.kahraman .yazi{max-width:92%}
   .sekme{font-size:16px;min-height:52px;padding:6px 16px 6px 7px}.sekme span{width:38px;height:38px}
-  .hafta{padding:16px}
+  .hafta{padding:16px;scroll-margin-top:128px}body:not(.yazdir) .konular .konu{scroll-margin-top:124px}.sekmeler{scroll-margin-top:128px}
 }
 @media (max-height:520px){.ustc{padding-block:4px}body:not(.yazdir) .ustc #baslik{font-size:20px}.yonc{padding-top:4px}#yonerge{font-size:15px}.seviye{padding:10px 14px}.seviye b{font-size:24px}.seviye span{font-size:15px}.secim-ic{padding:12px 16px}}
 @media (prefers-reduced-motion:reduce){.dunya,.yerk,.oyun-serit,.dugme{transition:none}.dunya:hover,.yerk:hover,.oyun-serit:hover{transform:none}}
