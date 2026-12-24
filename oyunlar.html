@@ -33,6 +33,8 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 img{max-width:100%}
+/* ?oyun=gizli: yalnız o oyun açılır; öbür oyunlar ve çıkış düğmesi görünmez */
+.tek body>.gok,.tek body>main,.tek body>footer,.tek #backBtn,.tek #home{display:none!important}
 html,body{background:var(--bg)}
 body{color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
@@ -674,6 +676,7 @@ footer .tepe{display:block;width:100%;height:clamp(50px,8vw,110px);background:va
 <body>
 
 
+<script>if (/[?&]oyun=/.test(location.search)) document.documentElement.classList.add('tek');</script>
 <div class="gok">
 <picture><source media="(max-width:760px)" srcset="manzara/telefon.webp"><img class="fon" src="manzara/ust.webp" alt=""></picture>
 <svg class="dalga" viewBox="0 0 1600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22Q420-14 820 16T1600 6V41H0z" fill="#F1F9FF"/></svg>
@@ -1285,7 +1288,9 @@ function openGame(id, arg){
   if (RUN && RUN.stop) RUN.stop();
   RUN = GAMES[id](arg); RUN.id = id;
 }
+let TEK = '';   // ?oyun=<ad>: tek oyun bağlantısı, oyundan çıkılmaz
 function closeGame(){
+  if (TEK) return;
   GEN++;
   try { const d = document; if (AUTOFS && (d.fullscreenElement || d.webkitFullscreenElement)) (d.exitFullscreen || d.webkitExitFullscreen).call(d); } catch(e){}
   AUTOFS = false;
@@ -4767,6 +4772,14 @@ showTab(['cocuk','veli'].includes(startTab) ? startTab : 'cocuk');
 drawKidRail(); drawKidStop(); drawLetterCards();
 requestAnimationFrame(centerKid);
 window.addEventListener('resize', centerKid);
+// tek oyun bağlantısı (oyunlar.html?oyun=gizli). Tarayıcı ilk dokunuştan önce ses çıkarmaz: bekleyen sözü ilk dokunuşta bırak, sıra tıkanmasın
+(function(){
+  const id = new URLSearchParams(location.search).get('oyun');
+  if (!id || !document.querySelector(`.game[data-game="${CSS.escape(id)}"]`) || !Object.hasOwn(GAMES, id)) return document.documentElement.classList.remove('tek');
+  TEK = id; document.title = GNAME[id];
+  document.addEventListener('pointerdown', sesKes, {once: true, capture: true});
+  openGame(id, document.querySelector(`.game[data-game="${id}"]`).dataset.arg);
+})();
 </script>
 
 </body>
