@@ -291,6 +291,7 @@ main{padding-block:22px 40px}
 .kulewrap #fb{position:absolute;left:50%;top:12%;transform:translateX(-50%);width:max-content;max-width:88%;background:rgba(255,255,255,.93);border-radius:16px;padding:6px 16px;box-shadow:0 3px 0 rgba(0,0,0,.08);pointer-events:none;min-height:0}
 .kulewrap #fb:empty{display:none}
 .shw #fb{top:3%;font-size:clamp(19px,2.6vw,28px);z-index:2}
+.shw.fbalt #fb{top:auto;bottom:3%}
 .shSVG{touch-action:none;user-select:none;-webkit-user-select:none}
 .shSVG image{pointer-events:none}
 .shopt{margin-top:12px;display:flex;flex-direction:column;gap:8px;align-items:center}
@@ -811,14 +812,16 @@ function sesSonra(){
   // calm voice: slower rate, each sentence spoken separately so there is a short pause between them
   const cihaz = () => { if (n !== SESN) return; clearTimeout(bek);
     if (!('speechSynthesis' in window)) return bitti();
-    try { const u = new SpeechSynthesisUtterance(t); u.lang = 'tr-TR'; if (VOICE) u.voice = VOICE; u.rate = .72; u.pitch = 1; u.onend = u.onerror = bitti; speechSynthesis.speak(u); } catch(e){ return bitti(); }
+    try { const u = new SpeechSynthesisUtterance(sesOku(t)); u.lang = 'tr-TR'; if (VOICE) u.voice = VOICE; u.rate = .72; u.pitch = 1; u.onend = u.onerror = bitti; speechSynthesis.speak(u); } catch(e){ return bitti(); }
     const bak = () => { if (n !== SESN) return; let k = false; try { k = speechSynthesis.speaking || speechSynthesis.pending; } catch(e){} if (k) bek = setTimeout(bak, 300); else bitti(); }; bek = setTimeout(bak, 500); };
   if (!SESV.has(k)) return cihaz();
   SESC.onended = bitti; SESC.onerror = cihaz; SESC.src = `ses/${k}.mp3`; bek = setTimeout(() => { if (n === SESN && !SESC.currentTime) { SESC.onerror = null; SESC.pause(); cihaz(); } else bek = setTimeout(bitti, 12000); }, 3500);
   try { const p = SESC.play(); if (p) p.catch(e => { if (e.name !== 'AbortError') cihaz(); }); } catch(e){ cihaz(); }
   const s = SESQ[0] && sesK(SESQ[0]); if (s && SESV.has(s) && location.protocol !== 'file:') fetch(`ses/${s}.mp3`).catch(() => {});
 }
-function queueSay(t){ SESQ.push(...String(t).split(/(?<=[.!?])\s+/).map(x => x.trim()).filter(Boolean)); if (!SESS) sesSonra(); }
+// "5. katta" bölünmez (sıra sayısı); cümle sayıyla biterse ("öbür elde 2.") nokta cihaza verilmez, yoksa "ikinci" okur
+const sesBol = t => String(t).split(/(?<=[.!?])(?!(?<=\d\.)\s+[a-zçğıöşü])\s+/).map(x => x.trim()).filter(Boolean), sesOku = t => t.replace(/(\d)\.$/, '$1');
+function queueSay(t){ SESQ.push(...sesBol(t)); if (!SESS) sesSonra(); }
 // speak = the child just did something: stop what is being said and answer
 function speak(t){ sesKes(); queueSay(t); }
 // sayAfter = automatic speech: wait in line, never cut the sentence being read

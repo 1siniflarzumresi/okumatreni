@@ -32,7 +32,9 @@ let VOICE = null, AC = null, SES = true;
 function loadVoice(){ try { const v = speechSynthesis.getVoices().filter(x => /^tr/i.test(x.lang));
   VOICE = v.find(x => /tolga|ahmet|erkek|male(?!.*female)/i.test(x.name + ' ' + x.voiceURI)) || v.find(x => x.localService) || v[0] || null; } catch(e){} }
 if ('speechSynthesis' in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
-function queueSay(t){ if (!SES) return; String(t).split(/(?<=[.!?])\s+/).filter(Boolean).forEach(part => { const u = new SpeechSynthesisUtterance(part); u.lang = 'tr-TR'; if (VOICE) u.voice = VOICE; u.rate = .72; speechSynthesis.speak(u); }); }
+// "5. katta" bölünmez (sıra sayısı); cümle sayıyla biterse ("toplam 7.") nokta okunmaz, yoksa cihaz "yedinci" der
+const sesBol = t => String(t).split(/(?<=[.!?])(?!(?<=\d\.)\s+[a-zçğıöşü])\s+/).filter(Boolean), sesOku = t => t.replace(/(\d)\.\s*$/, '$1');
+function queueSay(t){ if (!SES) return; sesBol(t).forEach(part => { const u = new SpeechSynthesisUtterance(sesOku(part)); u.lang = 'tr-TR'; if (VOICE) u.voice = VOICE; u.rate = .72; speechSynthesis.speak(u); }); }
 function speak(t){ if (!('speechSynthesis' in window)) return; try { speechSynthesis.cancel(); queueSay(t); } catch(e){} }
 function sayAfter(t){ if (!('speechSynthesis' in window)) return; try { queueSay(t); } catch(e){} }
 let GEN = 0;

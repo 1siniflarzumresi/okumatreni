@@ -12,6 +12,8 @@ SES, MODEL = 'TX3LPaxmHKxFdv7VOQHJ', 'eleven_multilingual_v2'   # 5. ses, "resmi
 SOZ = os.path.join(K, 'ses', 'sozler.json'); OKU = os.path.join(K, 'ses', 'okunus.json')
 B = ['sıfır', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz']; O = ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan']
 def sayi(n): return 'yüz' if n == 100 else B[n] if n < 10 else (O[n // 10] + (' ' + B[n % 10] if n % 10 else ''))
+SIRA = {'bir': 'birinci', 'iki': 'ikinci', 'üç': 'üçüncü', 'dört': 'dördüncü', 'beş': 'beşinci', 'altı': 'altıncı', 'yedi': 'yedinci', 'sekiz': 'sekizinci', 'dokuz': 'dokuzuncu', 'on': 'onuncu', 'yirmi': 'yirminci'}
+def sira(n): w = sayi(n).split(' '); return ' '.join(w[:-1] + [SIRA.get(w[-1], w[-1])])
 def anahtar(t):   # oyunlar-sablon.html sesK() ile aynı
     h = 2166136261
     for c in t: h = ((h ^ ord(c)) * 16777619) & 0xFFFFFFFF
@@ -20,6 +22,7 @@ def anahtar(t):   # oyunlar-sablon.html sesK() ile aynı
     return s or '0'
 def okunus(t):
     t = re.sub(r'\bTL\b', 'lira', t).replace('−', 'eksi').replace('+', 'artı').replace('=', 'eşittir')
+    t = re.sub(r'(\d+)\.(?=\s+[a-zçğıöşü])', lambda m: sira(int(m[1])) if int(m[1]) <= 20 else m[0], t)   # "5. katta" = beşinci katta
     t = re.sub(r'\d+', lambda m: sayi(int(m[0])) if int(m[0]) <= 100 else m[0], t)
     return t if re.search(r'[.!?…]$', t) else t + '.'
 class Kota(Exception): pass
