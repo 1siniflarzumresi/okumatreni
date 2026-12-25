@@ -1,5 +1,5 @@
 """oyunlar.html'i üretir: python3 kaynak/derle.py  (deponun kök klasöründen ya da kaynak/ içinden çalışır)"""
-import json, pathlib
+import hashlib, json, pathlib, re
 K = pathlib.Path(__file__).resolve().parent
 s = (K / 'oyunlar-sablon.html').read_text(encoding='utf-8')
 A = json.loads((K / 'veri' / 'gorseller.json').read_text(encoding='utf-8'))
@@ -30,6 +30,9 @@ RES = {w.translate(SL) for w in re.search(r'const SS = \{\}; `([^`]+)`', s).grou
 RD = K.parent / 'oyun-resim'; RD.mkdir(exist_ok=True)
 KEL = {f.stem for f in (K / 'gorsel-kelime').glob('*.webp')}   # kelime resimleri (resim-isle.py kelime)
 s = s.replace('__KELIME__', ' '.join(sorted(KEL)))
+# kart resmi değişince adresi de değişir; tarayıcı eskisini göstermez
+KART = K.parent / 'kart'; sur = lambda *f: hashlib.md5(b''.join(x.read_bytes() for x in f)).hexdigest()[:6]
+s = re.sub(r'src="(kart/[\w-]+\.webp)"', lambda m: f'src="{m[1]}?v={sur(K.parent / m[1])}"', s).replace('__KARTV__', sur(*sorted(KART.glob('*-0.webp')), *sorted(KART / f.name.replace('-0.', '.') for f in KART.glob('*-0.webp'))))
 s = s.replace('__SESLER__', ' '.join(sorted(f.stem for f in (K.parent / 'ses').glob('*.mp3'))))   # maskotun hazır ses kayıtları (ses-uret.py)
 for f in RD.glob('*.webp'):
     if f.stem not in RES | KEL | {'tilki-teyze'}: f.unlink()

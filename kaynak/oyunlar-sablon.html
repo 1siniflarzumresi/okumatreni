@@ -901,7 +901,7 @@ function drawLetterCards(){
   const L = SELL, l = lower(L);
   const bil = upTo(L);
   document.querySelectorAll('.game[data-game]').forEach(c => { const g = c.dataset.game; if (['sepet', 'hece', 'kelime', 'hafiza', 'iz', 'balon'].includes(g)) c.dataset.arg = L;
-    if (KHARF[g]) c.querySelector('.art img').src = `kart/${g}${[...KHARF[g]].every(h => bil.includes(h)) ? '' : '-0'}.webp`; });
+    if (KHARF[g]) c.querySelector('.art img').src = `kart/${g}${[...KHARF[g]].every(h => bil.includes(h)) ? '' : '-0'}.webp?v=__KARTV__`; });
   const tag = document.getElementById('trLetter'); if (tag) tag.textContent = L + l;
   const fc = document.getElementById('fastCard');
   const ac = document.getElementById('akiciCard'); if (ac) ac.href = 'akici-okuma.html?harfler=' + encodeURIComponent(upTo(L).map(lower).join(''));
